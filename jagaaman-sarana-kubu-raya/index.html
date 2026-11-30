@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/jagaaman-sarana-kubu-raya/logo.png">
+<title>PT Jagaaman Sarana — Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g:#007F02; --g-d:#05590A; --g-dd:#0B2A0E; --g-l:#E8F3E8; --r:#E8231A; --y:#FFC20E;
+    --ink:#121814; --grey:#5A6660; --line:#DFE6E0; --bg:#F5F7F5; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.cond{font-family:"Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+
+  nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:4px solid var(--g)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:48px;height:48px;display:block;object-fit:contain}
+  .logo b{font-family:"Barlow Condensed";font-weight:800;font-size:23px;line-height:1;display:block;color:var(--g-d)}
+  .logo small{display:block;font-size:11px;letter-spacing:1.6px;color:var(--grey);font-weight:600;margin-top:2px}
+  .links{display:flex;gap:24px;font-size:14.5px;font-weight:600;color:#33403a}
+  .links a:hover{color:var(--g)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:4px;cursor:pointer;border:0;font-family:inherit;white-space:nowrap}
+  .btn-g{background:var(--g);color:#fff}
+  .btn-g:hover{background:var(--g-d)}
+  .btn-y{background:var(--y);color:#1b1500}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+  .btn-wa{background:var(--wa);color:#fff}
+  @media(max-width:900px){.links{display:none}}
+  @media(max-width:520px){.logo small{display:none}.logo b{font-size:20px}.logo img{width:42px;height:42px}nav .btn{padding:10px 14px;font-size:13.5px}.hm{display:none}}
+
+  /* HERO */
+  .hero{background:linear-gradient(160deg,var(--g-dd) 0%,#12391a 60%,#0d2d12 100%);color:#fff;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:66px;padding-bottom:40px;position:relative;z-index:1}
+  .since{display:inline-flex;gap:10px;align-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:18px;letter-spacing:1.5px;color:var(--y);margin-bottom:12px}
+  .since:before{content:"";width:34px;height:3px;background:var(--y)}
+  .hero h1{font-size:clamp(46px,6.6vw,84px);font-weight:800;line-height:.95}
+  .hero h1 span{color:var(--y)}
+  .hero p{color:#c9d8cc;font-size:17px;max-width:520px;margin:18px 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+  .stats b{font-family:"Barlow Condensed";font-size:40px;line-height:1;display:block;color:#fff}
+  .stats span{font-size:13px;color:#a9bfae;font-weight:600}
+  .exc{width:100%;max-width:460px;margin:0 auto;display:block}
+  .arm{transform-origin:178px 168px;animation:arm 5s ease-in-out infinite}
+  .stick{transform-origin:292px 92px;animation:stick 5s ease-in-out infinite}
+  .bucket{transform-origin:330px 186px;animation:bucket 5s ease-in-out infinite}
+  @keyframes arm{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(12deg)}}
+  @keyframes stick{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(-16deg)}}
+  @keyframes bucket{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-28deg)}}
+  .dust{animation:dust 5s ease-out infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes dust{0%,40%{opacity:0;transform:scale(.4)}50%{opacity:.7}75%,100%{opacity:0;transform:scale(1.6)}}
+  .tape{height:18px;background:repeating-linear-gradient(-45deg,#111 0 18px,var(--y) 18px 36px);background-size:51px 100%;animation:tape 2s linear infinite}
+  @keyframes tape{to{background-position:51px 0}}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}}
+
+  section{padding:80px 0}
+  .head{max-width:660px;margin-bottom:34px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--g);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .eyebrow:before{content:"";width:14px;height:14px;background:var(--r);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  .head h2{font-size:clamp(34px,4.6vw,52px);font-weight:800;line-height:1;color:var(--g-dd)}
+  .head p{color:var(--grey);margin-top:12px;font-size:16px}
+  .note{font-size:12.5px;color:#89958d;margin-top:18px;font-style:italic}
+
+  /* ARMADA */
+  .fleet{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .unit{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .unit:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,60,10,.14)}
+  .unit .ill{height:150px;background:linear-gradient(180deg,#eef4ee 0 72%,#d9e3d9 72%);display:grid;place-items:center;border-bottom:3px solid var(--y)}
+  .unit .bd{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .unit h3{font-size:25px;font-weight:800;color:var(--g-dd);line-height:1}
+  .unit p{font-size:14px;color:var(--grey);flex:1}
+  .unit a{font-weight:700;font-size:14px;color:var(--g)}
+  @media(max-width:960px){.fleet{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.fleet{grid-template-columns:1fr}}
+
+  /* LAYANAN */
+  .svc{background:var(--g-dd);color:#fff}
+  .svc .head h2{color:#fff}
+  .svc .head p{color:#a9bfae}
+  .svc .eyebrow{color:var(--y)}
+  .sg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .sbox{border:1px solid #2a4a2e;border-radius:6px;padding:30px;background:#123617;position:relative;overflow:hidden}
+  .sbox h3{font-size:34px;font-weight:800;margin-bottom:8px}
+  .sbox p{color:#c9d8cc;margin-bottom:14px}
+  .sbox ul{list-style:none;display:grid;gap:8px}
+  .sbox li{display:flex;gap:10px;font-size:14.5px}
+  .sbox li:before{content:"";width:8px;height:8px;margin-top:7px;background:var(--y);flex:none}
+  .sbox .num{position:absolute;right:20px;top:6px;font-family:"Barlow Condensed";font-weight:800;font-size:90px;color:rgba(255,255,255,.06);line-height:1}
+  @media(max-width:800px){.sg{grid-template-columns:1fr}}
+
+  /* FORM */
+  .rent{background:#fff}
+  .rg{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+  .rg-l ul{list-style:none;display:grid;gap:10px;margin-top:16px}
+  .rg-l li{display:flex;gap:10px;font-size:14.5px}
+  form{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--g);border-radius:6px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .full{grid-column:1/-1}
+  label{font-size:13px;font-weight:700;color:#33403a;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;padding:11px 13px;border:1.5px solid var(--line);border-radius:4px;background:#fff;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--g)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{margin:0;display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:4px;padding:8px 12px;font-weight:600;cursor:pointer;background:#fff}
+  .chips input{width:auto;accent-color:var(--g)}
+  .chips label:has(input:checked){border-color:var(--g);background:var(--g-l)}
+  .seg{display:flex;gap:8px}
+  .seg label{margin:0;flex:1;display:flex;gap:6px;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:4px;padding:10px;font-weight:700;cursor:pointer;background:#fff}
+  .seg input{width:auto;accent-color:var(--g)}
+  .seg label:has(input:checked){border-color:var(--g);background:var(--g-l)}
+  @media(max-width:900px){.rg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+  /* KONTAK */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px}
+  .row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-of-type{border-bottom:0}
+  .row .ic{width:40px;height:40px;flex:none;border-radius:4px;background:var(--g-l);display:grid;place-items:center}
+  .row b{display:block;font-size:14.5px}
+  .row span{font-size:14px;color:var(--grey)}
+  .map{border-radius:6px;overflow:hidden;border:1px solid var(--line);min-height:400px}
+  .map iframe{width:100%;height:100%;min-height:400px;border:0;display:block}
+  @media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+  footer{background:var(--g-dd);color:#a9bfae;padding:44px 0 30px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer b{color:#fff}
+  footer .credit{grid-column:1/-1;border-top:1px solid #2a4a2e;padding-top:20px;font-size:13px;text-align:center}
+  footer .credit a{color:#F2B233;font-weight:700}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@media (prefers-reduced-motion:reduce){.arm,.stick,.bucket,.dust,.tape{animation:none!important}}</style></head>
+<body>
+
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk PT Jagaaman Sarana — bukan situs resmi.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="/jagaaman-sarana-kubu-raya/logo.png" alt="Logo PT Jagaaman Sarana">
+      <span><b>PT Jagaaman Sarana</b><small>HEAVY EQUIPMENT RENTAL &amp; CONTRACTOR</small></span>
+    </a>
+    <div class="links">
+      <a href="#armada">Armada</a><a href="#layanan">Layanan</a><a href="#sewa">Sewa Alat</a><a href="#kontak">Kontak</a>
+    </div>
+    <a href="#sewa" class="btn btn-g"><span class="hm">Minta </span>Penawaran</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="since">Sejak 1992 · Kalimantan Barat</div>
+      <h1>Sewa alat berat <span>untuk proyek Anda.</span></h1>
+      <p>Excavator, bulldozer, motor grader, dan vibro roller dari PT Jagaaman Sarana, penyedia rental alat berat dan general contractor yang berbasis di Kubu Raya sejak 1992.</p>
+      <div class="cta">
+        <a href="#sewa" class="btn btn-y">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Ajukan sewa alat
+        </a>
+        <a href="tel:0561576111" class="btn btn-o">Telepon kantor</a>
+      </div>
+      <div class="stats">
+        <div><b>1992</b><span>Tahun berdiri</span></div>
+        <div><b>4</b><span>Jenis alat berat</span></div>
+        <div><b>Kubu Raya</b><span>Basis operasi</span></div>
+      </div>
+    </div>
+    <svg class="exc" viewBox="0 0 460 300" aria-hidden="true">
+      <rect x="0" y="262" width="460" height="38" fill="#3b2f1f"/>
+      <path d="M330 262c10-18 40-20 60-8 14 9 20 8 30 8z" fill="#5a4630"/>
+      <g class="dust" ><circle cx="352" cy="250" r="14" fill="#a08a66"/><circle cx="372" cy="244" r="10" fill="#a08a66"/></g>
+      <rect x="60" y="228" width="190" height="30" rx="15" fill="#222"/>
+      <g fill="#444"><circle cx="80" cy="243" r="10"/><circle cx="118" cy="243" r="10"/><circle cx="156" cy="243" r="10"/><circle cx="194" cy="243" r="10"/><circle cx="232" cy="243" r="10"/></g>
+      <rect x="80" y="196" width="170" height="34" rx="4" fill="#FFC20E"/>
+      <rect x="90" y="150" width="70" height="50" rx="4" fill="#FFC20E"/>
+      <rect x="100" y="158" width="50" height="30" rx="3" fill="#bfe3ff" opacity=".85"/>
+      <rect x="170" y="176" width="80" height="22" fill="#e0a800"/>
+      <rect x="84" y="206" width="160" height="6" fill="#007F02"/>
+      <g class="arm">
+        <path d="M170 172 L292 86 L302 98 L182 184 Z" fill="#FFC20E" stroke="#c99600" stroke-width="2"/>
+        <g class="stick">
+          <path d="M288 84 L300 94 L340 188 L326 194 Z" fill="#FFC20E" stroke="#c99600" stroke-width="2"/>
+          <g class="bucket"><path d="M322 184 L352 182 L360 214 L326 214 Z" fill="#555"/><path d="M326 214 l6 6 6-6 6 6 6-6 6 6" stroke="#333" stroke-width="3" fill="none"/></g>
+        </g>
+        <circle cx="178" cy="178" r="7" fill="#333"/><circle cx="294" cy="92" r="6" fill="#333"/>
+      </g>
+    </svg>
+  </div>
+  <div class="tape" aria-hidden="true"></div>
+</header>
+
+<section id="armada">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Armada</div>
+      <h2>Alat berat yang siap disewa.</h2>
+      <p>Kontraktor dan pemilik proyek langsung tahu jenis alat yang tersedia, lalu mengajukan sewa dalam satu klik.</p>
+    </div>
+    <div class="fleet">
+      <div class="unit"><div class="ill"><svg width="130" height="90" viewBox="0 0 130 90"><rect x="10" y="66" width="74" height="14" rx="7" fill="#222"/><rect x="18" y="48" width="64" height="18" fill="#FFC20E"/><rect x="22" y="28" width="28" height="22" fill="#FFC20E"/><rect x="26" y="32" width="18" height="12" fill="#bfe3ff"/><path d="M60 50 L96 18 L100 22 L66 54Z" fill="#FFC20E"/><path d="M96 18 L112 54 L106 56 L92 22Z" fill="#FFC20E"/><path d="M104 52 L118 52 L120 64 L106 64Z" fill="#555"/></svg></div><div class="bd"><h3>Excavator</h3><p>Galian, pemindahan material, dan pekerjaan tanah.</p><a href="https://wa.me/628997399939?text=Halo%20PT%20Jagaaman%20Sarana%2C%20saya%20ingin%20tanya%20sewa%20EXCAVATOR." target="_blank" rel="noopener">Tanya ketersediaan →</a></div></div>
+      <div class="unit"><div class="ill"><svg width="130" height="90" viewBox="0 0 130 90"><rect x="24" y="62" width="80" height="18" rx="9" fill="#222"/><rect x="34" y="40" width="62" height="22" fill="#FFC20E"/><rect x="46" y="20" width="30" height="22" fill="#FFC20E"/><rect x="50" y="24" width="20" height="12" fill="#bfe3ff"/><path d="M8 44 L20 44 L22 80 L6 80 Z" fill="#555"/><path d="M20 58 L34 52" stroke="#c99600" stroke-width="5"/></svg></div><div class="bd"><h3>Bulldozer</h3><p>Perataan, pembukaan lahan, dan dorong material.</p><a href="https://wa.me/628997399939?text=Halo%20PT%20Jagaaman%20Sarana%2C%20saya%20ingin%20tanya%20sewa%20BULLDOZER." target="_blank" rel="noopener">Tanya ketersediaan →</a></div></div>
+      <div class="unit"><div class="ill"><svg width="140" height="90" viewBox="0 0 140 90"><circle cx="26" cy="72" r="10" fill="#222"/><circle cx="96" cy="72" r="10" fill="#222"/><circle cx="118" cy="72" r="10" fill="#222"/><rect x="14" y="48" width="118" height="12" fill="#FFC20E"/><rect x="86" y="26" width="30" height="24" fill="#FFC20E"/><rect x="90" y="30" width="20" height="12" fill="#bfe3ff"/><path d="M50 60 L76 60 L74 74 L52 74 Z" fill="#555"/></svg></div><div class="bd"><h3>Motor Grader</h3><p>Perataan dan pembentukan permukaan jalan.</p><a href="https://wa.me/628997399939?text=Halo%20PT%20Jagaaman%20Sarana%2C%20saya%20ingin%20tanya%20sewa%20MOTOR%20GRADER." target="_blank" rel="noopener">Tanya ketersediaan →</a></div></div>
+      <div class="unit"><div class="ill"><svg width="130" height="90" viewBox="0 0 130 90"><rect x="10" y="50" width="44" height="30" rx="15" fill="#666"/><circle cx="98" cy="70" r="12" fill="#222"/><rect x="40" y="40" width="74" height="18" fill="#FFC20E"/><rect x="74" y="18" width="28" height="24" fill="#FFC20E"/><rect x="78" y="22" width="18" height="12" fill="#bfe3ff"/></svg></div><div class="bd"><h3>Vibro Roller</h3><p>Pemadatan tanah dan lapisan jalan.</p><a href="https://wa.me/628997399939?text=Halo%20PT%20Jagaaman%20Sarana%2C%20saya%20ingin%20tanya%20sewa%20VIBRO%20ROLLER." target="_blank" rel="noopener">Tanya ketersediaan →</a></div></div>
+    </div>
+    <p class="note">Pada website final, isi mengikuti daftar unit, spesifikasi, dan foto asli PT Jagaaman Sarana.</p>
+  </div>
+</section>
+
+<section id="layanan" class="svc">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Layanan</div>
+      <h2>Rental alat berat &amp; general contractor.</h2>
+      <p>Dua layanan utama, dijelaskan dengan jelas untuk calon klien proyek.</p>
+    </div>
+    <div class="sg">
+      <div class="sbox"><span class="num">01</span><h3>Rental alat berat</h3><p>Sewa unit untuk proyek konstruksi, jalan, dan pembukaan lahan.</p><ul><li>Pilihan unit sesuai kebutuhan proyek</li><li>Durasi sewa harian, mingguan, atau bulanan</li><li>Dengan atau tanpa operator</li></ul></div>
+      <div class="sbox"><span class="num">02</span><h3>General contractor</h3><p>Pelaksanaan pekerjaan konstruksi dan pekerjaan tanah.</p><ul><li>Pekerjaan tanah dan pematangan lahan</li><li>Pekerjaan jalan</li><li>Daftar proyek diisi dari portofolio resmi</li></ul></div>
+    </div>
+    <p class="note" style="color:#7f9a86">Rincian layanan contoh. Pada website final, isi mengikuti layanan dan ketentuan asli PT Jagaaman Sarana.</p>
+  </div>
+</section>
+
+<section id="sewa" class="rent">
+  <div class="wrap rg">
+    <div class="rg-l">
+      <div class="head" style="margin-bottom:0">
+        <div class="eyebrow">Pengajuan sewa</div>
+        <h2>Ajukan sewa alat dalam satu pesan.</h2>
+        <p>Detail proyek langsung tersusun rapi, sehingga tim bisa segera mengecek ketersediaan unit dan menyiapkan penawaran.</p>
+      </div>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007F02" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>Untuk kontraktor, developer, dan pemilik proyek</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007F02" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>Ketersediaan dan harga dikonfirmasi oleh tim</li>
+      </ul>
+    </div>
+    <form onsubmit="return kirim(event)">
+      <div><label for="nm">Nama</label><input id="nm" required placeholder="Nama Anda"></div>
+      <div><label for="pr">Perusahaan / proyek</label><input id="pr" placeholder="cth. Proyek jalan desa"></div>
+      <div class="full"><label>Alat yang dibutuhkan</label>
+        <div class="chips">
+          <label><input type="checkbox" name="al" value="Excavator" checked> Excavator</label>
+          <label><input type="checkbox" name="al" value="Bulldozer"> Bulldozer</label>
+          <label><input type="checkbox" name="al" value="Motor grader"> Motor grader</label>
+          <label><input type="checkbox" name="al" value="Vibro roller"> Vibro roller</label>
+        </div>
+      </div>
+      <div><label for="dr">Perkiraan durasi</label><select id="dr"><option>Harian</option><option>Mingguan</option><option>Bulanan</option><option>Sesuai proyek</option></select></div>
+      <div><label for="mu">Rencana mulai</label><input id="mu" type="date"></div>
+      <div><label>Operator</label><div class="seg"><label><input type="radio" name="op" value="Dengan operator" checked> Dengan</label><label><input type="radio" name="op" value="Tanpa operator"> Tanpa</label></div></div>
+      <div><label for="lk">Lokasi proyek</label><input id="lk" required placeholder="Kabupaten / kota"></div>
+      <div class="full"><label for="ct">Catatan</label><textarea id="ct" rows="2" placeholder="Jenis pekerjaan, akses lokasi, dll."></textarea></div>
+      <div class="full"><button class="btn btn-wa" style="width:100%;justify-content:center" type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+        Kirim pengajuan via WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Kontak &amp; kantor</div><h2>Kantor kami di Sungai Raya, Kubu Raya.</h2></div>
+    <div class="contact">
+      <div class="card">
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007F02" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Alamat</b><span>Jl. Jenderal Ahmad Yani No. 2, Sungai Raya, Kubu Raya, Kalimantan Barat 78121</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007F02" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><b>Telepon</b><span>(0561) 576111 · 0899-7399-939</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007F02" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><b>Email</b><span>jagaamansarana[at]gmail.com</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007F02" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Jam kantor</b><span>Buka mulai 08.00 · jadwal lengkap diisi sesuai info resmi</span></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn btn-g" href="tel:0561576111">Telepon kantor</a>
+          <a class="btn btn-wa" href="https://wa.me/628997399939?text=Halo%20PT%20Jagaaman%20Sarana." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Peta PT Jagaaman Sarana" src="https://www.google.com/maps?q=PT.+Jagaaman+Sarana,+Jl.+Jenderal+Ahmad+Yani+No.2+Sungai+Raya+Kubu+Raya&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:12px"><img src="/jagaaman-sarana-kubu-raya/logo.png" alt="PT Jagaaman Sarana" style="background:#fff;border-radius:4px"><span><b style="color:#fff">PT Jagaaman Sarana</b></span></div>
+      <p>Heavy equipment rental &amp; general contractor. Kubu Raya, Kalimantan Barat. Berdiri sejak 1992.</p>
+    </div>
+    <div><b>Menu</b><p style="margin-top:10px;display:grid;gap:6px"><a href="#armada">Armada</a><a href="#layanan">Layanan</a><a href="#sewa">Ajukan sewa</a><a href="#kontak">Kontak</a></p></div>
+    <div><b>Kontak</b><p style="margin-top:10px">Jl. Jend. Ahmad Yani No. 2, Sungai Raya, Kubu Raya<br>(0561) 576111</p></div>
+    <div class="credit">Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/628997399939?text=Halo%20PT%20Jagaaman%20Sarana%2C%20saya%20ingin%20tanya%20sewa%20alat%20berat." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+function kirim(e){
+  e.preventDefault();
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var al=[].map.call(document.querySelectorAll('input[name=al]:checked'),function(x){return x.value}).join(', ')||'-';
+  var op=document.querySelector('input[name=op]:checked').value;
+  var t='Halo PT Jagaaman Sarana, saya ingin mengajukan SEWA ALAT BERAT.\n\nNama: '+v('nm')+'\nPerusahaan/proyek: '+(v('pr')||'-')+'\nAlat: '+al+'\nDurasi: '+v('dr')+'\nRencana mulai: '+(v('mu')||'-')+'\nOperator: '+op+'\nLokasi proyek: '+v('lk')+'\nCatatan: '+(v('ct')||'-');
+  window.open('https://wa.me/628997399939?text='+encodeURIComponent(t),'_blank');
+  return false;
+}
+</script>
+<script>window.KL_ANIM={"bar":"#FFC20E","hero":[".hero .wrap > div:first-child"],"reveal":[[".exc","rv-s"],[".head",""],[".unit",""],[".sbox","rv-s"],[".rg-l","rv-l"],["form","rv-r"],[".card","rv-l"],[".map","rv-r"],["footer .wrap > *",""]],"float":[]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
