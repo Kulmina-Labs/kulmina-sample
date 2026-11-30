@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/jojo-juice-pontianak/logo.jpg">
+<title>Jojo Juice — Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --r:#E32728; --r-d:#B81B1C; --r-l:#FDECEC; --cream:#FFF8F1; --ink:#2A1414;
+    --grey:#6E5F5F; --line:#F0E2DE; --y:#FFC93C; --g:#3DBB5B; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.disp{font-family:"Baloo 2",sans-serif;line-height:1.05}
+
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+
+  nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo img{width:48px;height:48px;border-radius:50%;display:block}
+  .logo b{font-family:"Baloo 2";font-weight:800;font-size:24px;color:var(--r);line-height:1}
+  .logo small{display:block;font-size:11px;color:var(--grey);font-weight:700;letter-spacing:.5px}
+  .links{display:flex;gap:24px;font-size:15px;font-weight:800;color:#5a4646}
+  .links a:hover{color:var(--r)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px;cursor:pointer;border:0;font-family:inherit}
+  .btn-r{background:var(--r);color:#fff}
+  .btn-r:hover{background:var(--r-d)}
+  .btn-w{background:#fff;color:var(--r)}
+  .btn-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .btn-wa{background:var(--wa);color:#fff}
+  @media(max-width:900px){.links{display:none}}
+  @media(max-width:520px){.logo small{display:none}nav .btn{padding:10px 16px;font-size:14px}}
+
+  /* HERO */
+  .hero{background:var(--r);color:#fff;position:relative;overflow:hidden}
+  .bubbles span{position:absolute;bottom:-40px;border-radius:50%;background:rgba(255,255,255,.16);animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-720px);opacity:0}}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:60px;padding-bottom:40px}
+  .hash{display:inline-block;background:#fff;color:var(--r);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:16px;transform:rotate(-2deg)}
+  .hero h1{font-size:clamp(46px,7vw,84px);font-weight:800}
+  .hero h1 span{color:var(--y)}
+  .hero p{font-size:18px;max-width:500px;margin:14px 0 26px;color:#ffe3e3}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .counts{display:flex;gap:26px;margin-top:28px}
+  .counts b{font-family:"Baloo 2";font-size:36px;display:block;line-height:1}
+  .counts span{font-size:13.5px;color:#ffd5d5;font-weight:700}
+  .cupstage{display:grid;place-items:center;position:relative;min-height:380px}
+  .cup{width:230px}
+  .wave{animation:wave 3s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+  .fill{animation:fill 6s ease-in-out infinite}
+  @keyframes fill{0%,100%{transform:translateY(16px)}50%{transform:translateY(-6px)}}
+  .fruit{position:absolute}
+  .fruit.a{left:4%;top:40px}.fruit.b{right:6%;top:30px}.fruit.c{right:2%;bottom:50px}.fruit.d{left:8%;bottom:30px}
+  .scallop{height:34px;background:radial-gradient(circle at 20px -6px,transparent 22px,var(--cream) 23px) 0 0/40px 34px repeat-x;margin-top:-1px}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.cupstage{min-height:320px}}
+
+  section{padding:76px 0}
+  .head{max-width:660px;margin-bottom:30px}
+  .eyebrow{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--r);margin-bottom:8px}
+  .head h2{font-size:clamp(34px,4.4vw,50px);font-weight:800}
+  .head p{color:var(--grey);margin-top:10px;font-size:16.5px}
+  .note{font-size:12.5px;color:#9b8a8a;margin-top:18px;font-style:italic}
+
+  /* ORDER BAR */
+  .order{margin-top:-10px}
+  .obox{background:#fff;border-radius:24px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;box-shadow:0 14px 40px rgba(227,39,40,.12)}
+  .obox h3{font-size:26px;color:var(--r)}
+  .obox p{font-size:14px;color:var(--grey)}
+  .plat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .plat a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid var(--line);border-radius:16px;padding:14px 8px;font-weight:800;font-size:14.5px;transition:.2s;text-align:center}
+  .plat a small{font-weight:700;font-size:11.5px;color:var(--grey)}
+  .plat a:hover{border-color:var(--r);transform:translateY(-3px)}
+  .plat .d{width:12px;height:12px;border-radius:50%}
+  @media(max-width:860px){.obox{grid-template-columns:1fr}.plat{grid-template-columns:1fr 1fr}}
+
+  /* MENU */
+  .tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-weight:800;font-size:15px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;color:#5a4646}
+  .tabs button.on{background:var(--r);border-color:var(--r);color:#fff}
+  .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .mi{background:#fff;border-radius:22px;padding:18px;text-align:center;border:2px solid transparent;transition:.25s}
+  .mi:hover{border-color:var(--r);transform:translateY(-5px) rotate(-1deg)}
+  .mi .glass{height:130px;display:grid;place-items:center}
+  .mi h3{font-size:21px;margin-top:6px}
+  .mi p{font-size:13.5px;color:var(--grey)}
+  .mi.hide{display:none}
+  @media(max-width:900px){.menu{grid-template-columns:1fr 1fr}}
+
+  /* OUTLET */
+  .loc{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px}
+  .lbox{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;max-height:560px}
+  .search{display:flex;gap:8px;margin-bottom:12px}
+  .search input{flex:1;font:inherit;font-size:15px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;outline:none}
+  .search input:focus{border-color:var(--r)}
+  .cities{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .cities button{font:inherit;font-weight:800;font-size:13px;border:0;background:var(--r-l);color:var(--r-d);border-radius:999px;padding:6px 12px;cursor:pointer}
+  .cities button.on{background:var(--r);color:#fff}
+  .list{overflow:auto;display:grid;gap:8px;padding-right:4px}
+  .ol{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;transition:.2s}
+  .ol:hover,.ol.on{border-color:var(--r);background:var(--r-l)}
+  .ol b{display:block;font-size:15px}
+  .ol small{color:var(--grey);font-weight:700}
+  .ol a{font-size:13px;font-weight:800;color:var(--r);white-space:nowrap}
+  .count{font-size:13px;color:var(--grey);font-weight:700;margin-bottom:8px}
+  .map{border-radius:24px;overflow:hidden;min-height:560px;background:#fff}
+  .map iframe{width:100%;height:100%;min-height:560px;border:0;display:block}
+  @media(max-width:860px){.loc{grid-template-columns:1fr}.map,.map iframe{min-height:340px}}
+
+  /* EVENT FORM */
+  .ev{background:var(--r);color:#fff;border-radius:32px;padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;position:relative;overflow:hidden}
+  .ev h2{font-size:clamp(34px,4.4vw,50px)}
+  .ev p{color:#ffe3e3;margin:12px 0 18px}
+  .ev ul{list-style:none;display:grid;gap:8px;font-weight:700}
+  form{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .full{grid-column:1/-1}
+  label{font-size:13px;font-weight:800;color:#5a4646;display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;padding:11px 13px;border:2px solid var(--line);border-radius:12px;background:#fffdfb;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--r)}
+  @media(max-width:860px){.ev{grid-template-columns:1fr;padding:26px}form{grid-template-columns:1fr}}
+
+  /* DAILY BAR + KARIER */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .db{background:#2A1414;color:#fff;border-radius:28px;padding:32px;position:relative;overflow:hidden}
+  .db h3{font-size:34px;color:var(--y)}
+  .db p{color:#e8d6d6;margin:8px 0 18px}
+  .kr{background:#fff;border-radius:28px;padding:32px;border:2px dashed #f2c9c6}
+  .kr h3{font-size:34px;color:var(--r)}
+  .kr p{color:var(--grey);margin:8px 0 18px}
+  .roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .roles span{background:var(--r-l);color:var(--r-d);font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px}
+  @media(max-width:800px){.two{grid-template-columns:1fr}}
+
+  footer{background:var(--r-d);color:#ffd9d9;padding:44px 0 30px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer b{color:#fff}
+  footer .credit{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:20px;font-size:13px;text-align:center}
+  footer .credit a{color:#F2B233;font-weight:800}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@media (prefers-reduced-motion:reduce){.bubbles span,.wave,.fill{animation:none!important}.bubbles{display:none}}</style></head>
+<body>
+
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Jojo Juice — bukan situs resmi.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="/jojo-juice-pontianak/logo.jpg" alt="Logo Jojo Juice">
+      <span><b>Jojo Juice</b><small>Smoothie &amp; Juice Bar</small></span>
+    </a>
+    <div class="links">
+      <a href="#menu">Menu</a><a href="#outlet">Outlet</a><a href="#acara">Pesan Acara</a><a href="#karier">Karier</a>
+    </div>
+    <a href="#pesan" class="btn btn-r">Pesan Online</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="bubbles" aria-hidden="true" id="bub"></div>
+  <div class="wrap">
+    <div>
+      <span class="hash">#UntungAdaJojo</span>
+      <h1>Feel Fresh,<br><span>Live Fun.</span></h1>
+      <p>Jus buah dan smoothie favorit Kalimantan Barat. Mampir ke outlet terdekat, atau pesan online dari mana saja.</p>
+      <div class="cta">
+        <a href="#outlet" class="btn btn-w">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Cari outlet
+        </a>
+        <a href="#pesan" class="btn btn-o">Pesan online</a>
+      </div>
+      <div class="counts">
+        <div><b>18+</b><span>outlet</span></div>
+        <div><b>4</b><span>kota &amp; kabupaten</span></div>
+        <div><b>20,6 rb</b><span>pengikut IG</span></div>
+      </div>
+    </div>
+    <div class="cupstage" aria-hidden="true">
+      <svg class="fruit a" width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="36" r="26" fill="#FFC93C"/><circle cx="33" cy="36" r="18" fill="#FFE08A"/><path d="M33 18v36M15 36h36M20 23l26 26M46 23L20 49" stroke="#FFC93C" stroke-width="2"/></svg>
+      <svg class="fruit b" width="60" height="70" viewBox="0 0 60 70"><path d="M30 18c14-8 28 6 24 24-3 16-14 26-24 26S9 58 6 42C2 24 16 10 30 18z" fill="#fff"/><path d="M30 18c0-8 4-14 12-16" stroke="#3DBB5B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <svg class="fruit c" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="30" r="22" fill="#3DBB5B"/><circle cx="28" cy="30" r="14" fill="#A6E7B5"/><circle cx="28" cy="30" r="5" fill="#2A1414"/></svg>
+      <svg class="fruit d" width="50" height="50" viewBox="0 0 50 50"><path d="M25 46C10 40 4 26 8 16c4-8 12-8 17-2 5-6 13-6 17 2 4 10-2 24-17 30z" fill="#fff"/><g fill="#E32728"><circle cx="18" cy="22" r="1.6"/><circle cx="26" cy="28" r="1.6"/><circle cx="32" cy="20" r="1.6"/><circle cx="22" cy="34" r="1.6"/></g></svg>
+      <svg class="cup" viewBox="0 0 230 320">
+        <defs><clipPath id="cc"><path d="M40 70h150l-16 230H56z"/></clipPath></defs>
+        <rect x="128" y="0" width="14" height="110" rx="7" fill="#FFC93C" transform="rotate(14 135 55)"/>
+        <path d="M40 70h150l-16 230H56z" fill="#fff"/>
+        <g clip-path="url(#cc)">
+          <g class="fill"><g class="wave"><path d="M0 130 Q30 112 60 130 T120 130 T180 130 T240 130 T300 130 V320 H0Z" fill="#FF8A3D"/><path d="M0 150 Q30 134 60 150 T120 150 T180 150 T240 150 T300 150 V320 H0Z" fill="#FF6A2B" opacity=".75"/></g></g>
+        </g>
+        <rect x="30" y="56" width="170" height="20" rx="10" fill="#fff" stroke="#f3d0cd" stroke-width="2"/>
+        <circle cx="115" cy="210" r="34" fill="#fff"/>
+        <text x="115" y="218" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="22" fill="#E32728">JOJO</text>
+      </svg>
+    </div>
+  </div>
+  <div class="scallop"></div>
+</header>
+
+<section id="pesan" class="order" style="padding-top:20px">
+  <div class="wrap">
+    <div class="obox">
+      <div><h3>Pesan online</h3><p>Pilih cara yang paling praktis.</p></div>
+      <div class="plat">
+        <a href="https://linktr.ee/jojojuiceid" target="_blank" rel="noopener"><i class="d" style="background:#E32728"></i>Online Order<small>pesan langsung</small></a>
+        <a href="https://linktr.ee/jojojuiceid" target="_blank" rel="noopener"><i class="d" style="background:#00AA13"></i>GoFood<small>Gojek</small></a>
+        <a href="https://linktr.ee/jojojuiceid" target="_blank" rel="noopener"><i class="d" style="background:#EE4D2D"></i>ShopeeFood<small>Shopee</small></a>
+        <a href="https://linktr.ee/jojojuiceid" target="_blank" rel="noopener"><i class="d" style="background:#00B14F"></i>GrabFood<small>Grab</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="padding-top:56px">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Menu</div>
+      <h2>Langsung dibaca di HP, tanpa unduh file.</h2>
+      <p>Menu Jojo Juice dan Jojo Daily Bar tampil sebagai halaman, bukan file Google Drive. Lebih cepat dibuka dan mudah dibagikan.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="on" data-t="jj">Jojo Juice</button>
+      <button data-t="db">Jojo Daily Bar</button>
+    </div>
+    <div class="menu">
+      <div class="mi" data-t="jj"><div class="glass"><svg width="70" height="110" viewBox="0 0 70 110"><path d="M8 20h54l-6 86H14z" fill="#FF8A3D"/><rect x="4" y="12" width="62" height="10" rx="5" fill="#fff" stroke="#f0d0cc" stroke-width="2"/><rect x="40" y="0" width="7" height="30" rx="3" fill="#FFC93C"/></svg></div><h3>Jus Buah</h3><p>Nama menu dari menu resmi</p></div>
+      <div class="mi" data-t="jj"><div class="glass"><svg width="70" height="110" viewBox="0 0 70 110"><path d="M8 20h54l-6 86H14z" fill="#E94B7A"/><rect x="4" y="12" width="62" height="10" rx="5" fill="#fff" stroke="#f0d0cc" stroke-width="2"/><rect x="40" y="0" width="7" height="30" rx="3" fill="#FFC93C"/></svg></div><h3>Smoothie</h3><p>Nama menu dari menu resmi</p></div>
+      <div class="mi" data-t="jj"><div class="glass"><svg width="70" height="110" viewBox="0 0 70 110"><path d="M8 20h54l-6 86H14z" fill="#7BC74D"/><rect x="4" y="12" width="62" height="10" rx="5" fill="#fff" stroke="#f0d0cc" stroke-width="2"/><rect x="40" y="0" width="7" height="30" rx="3" fill="#FFC93C"/></svg></div><h3>Menu Favorit</h3><p>Nama menu dari menu resmi</p></div>
+      <div class="mi" data-t="jj"><div class="glass"><svg width="70" height="110" viewBox="0 0 70 110"><path d="M8 20h54l-6 86H14z" fill="#FFC93C"/><rect x="4" y="12" width="62" height="10" rx="5" fill="#fff" stroke="#f0d0cc" stroke-width="2"/><rect x="40" y="0" width="7" height="30" rx="3" fill="#E32728"/></svg></div><h3>Menu Baru</h3><p>Nama menu dari menu resmi</p></div>
+      <div class="mi hide" data-t="db"><div class="glass"><svg width="80" height="100" viewBox="0 0 80 100"><path d="M10 20h60l-8 76H18z" fill="#6B3A2A"/><rect x="6" y="12" width="68" height="10" rx="5" fill="#fff"/></svg></div><h3>Minuman</h3><p>Dari menu Jojo Daily Bar</p></div>
+      <div class="mi hide" data-t="db"><div class="glass"><svg width="90" height="80" viewBox="0 0 90 80"><ellipse cx="45" cy="56" rx="40" ry="14" fill="#f0d0cc"/><path d="M12 50c0-20 15-34 33-34s33 14 33 34z" fill="#E9A23B"/></svg></div><h3>Makanan</h3><p>Dari menu Jojo Daily Bar</p></div>
+      <div class="mi hide" data-t="db"><div class="glass"><svg width="80" height="90" viewBox="0 0 80 90"><rect x="10" y="30" width="60" height="50" rx="10" fill="#fff" stroke="#E32728" stroke-width="3"/><path d="M20 30c0-14 40-14 40 0" fill="#FFC93C"/></svg></div><h3>Dessert</h3><p>Dari menu Jojo Daily Bar</p></div>
+      <div class="mi hide" data-t="db"><div class="glass"><svg width="80" height="90" viewBox="0 0 80 90"><circle cx="40" cy="45" r="34" fill="#E32728"/><text x="40" y="52" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="18" fill="#fff">PAKET</text></svg></div><h3>Paket</h3><p>Dari menu Jojo Daily Bar</p></div>
+    </div>
+    <p class="note">Pada website final, isi mengikuti foto dan menu asli Jojo Juice.</p>
+  </div>
+</section>
+
+<section id="outlet" style="background:var(--r-l)">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Outlet</div>
+      <h2>18+ outlet, cari yang paling dekat.</h2>
+      <p>Ketik nama jalan atau pilih kota. Klik outlet untuk melihatnya di peta.</p>
+    </div>
+    <div class="loc">
+      <div class="lbox">
+        <div class="search"><input id="q" placeholder="Cari outlet, cth. Ayani" aria-label="Cari outlet"><a class="btn btn-r" style="padding:12px 16px" href="https://www.google.com/maps/search/Jojo+Juice/" target="_blank" rel="noopener" title="Buka Google Maps di sekitar lokasi Anda">Terdekat</a></div>
+        <div class="cities" id="cities"></div>
+        <div class="count" id="count"></div>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="map"><iframe id="mapf" loading="lazy" title="Peta outlet Jojo Juice" src="https://www.google.com/maps?q=Jojo+Juice+Pontianak&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section id="acara">
+  <div class="wrap">
+    <div class="ev">
+      <div>
+        <div class="eyebrow" style="color:#FFC93C">Pesanan acara &amp; kantor</div>
+        <h2>Rapat, arisan, atau event kantor? Jojo siap.</h2>
+        <p>Isi formulir singkat, dan detailnya langsung terkirim ke WhatsApp Jojo. Tidak perlu menebak harus menghubungi outlet yang mana.</p>
+        <ul><li>✓ Untuk kantor, sekolah, komunitas, dan acara keluarga</li><li>✓ Pilih outlet pengambilan atau minta diantar</li><li>✓ Ketersediaan dan harga dikonfirmasi tim Jojo</li></ul>
+      </div>
+      <form onsubmit="return kirim(event)">
+        <div><label for="nm">Nama</label><input id="nm" required placeholder="Nama Anda"></div>
+        <div><label for="in">Instansi / acara</label><input id="in" placeholder="cth. Rapat kantor"></div>
+        <div><label for="jm">Jumlah gelas</label><input id="jm" type="number" min="1" placeholder="cth. 40"></div>
+        <div><label for="tg">Tanggal &amp; jam</label><input id="tg" type="datetime-local"></div>
+        <div class="full"><label for="ot">Outlet terdekat</label><select id="ot"></select></div>
+        <div class="full"><label for="ct">Catatan</label><textarea id="ct" rows="2" placeholder="Menu yang diinginkan, diantar ke mana, dll."></textarea></div>
+        <div class="full"><button class="btn btn-wa" style="width:100%;justify-content:center" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+          Kirim pesanan acara via WhatsApp</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="karier" style="padding-top:0">
+  <div class="wrap two">
+    <div class="db">
+      <h3>Jojo Daily Bar</h3>
+      <p>Konsep Jojo yang hadir di Singkawang, dengan menu tersendiri. Di website, Daily Bar punya halaman sendiri: menu dan lokasi, plus info acara Jojo seperti Sunday Events.</p>
+      <a class="btn btn-r" href="#menu" onclick="document.querySelector('[data-t=db]').click()">Lihat menu Daily Bar</a>
+    </div>
+    <div class="kr">
+      <h3>Jadi Crew Jojo</h3>
+      <p>Satu tempat untuk mengumumkan lowongan di semua outlet, lengkap dengan cara melamar. Pelamar tidak perlu lagi bertanya lewat DM.</p>
+      <div class="roles"><span>Posisi dari lowongan resmi</span><span>Outlet penempatan</span><span>Cara melamar</span></div>
+      <a class="btn btn-r" href="https://wa.me/628115617070?text=Halo%20Jojo%20Juice%2C%20saya%20ingin%20tanya%20lowongan%20kerja." target="_blank" rel="noopener">Tanya lowongan</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:12px"><img src="/jojo-juice-pontianak/logo.jpg" alt="Jojo Juice"><span><b style="color:#fff">Jojo Juice</b></span></div>
+      <p>Smoothie &amp; Juice Bar. Feel Fresh, Live Fun. Outlet di Pontianak, Kubu Raya, Mempawah, dan Singkawang.</p>
+    </div>
+    <div><b>Menu</b><p style="margin-top:10px;display:grid;gap:6px"><a href="#menu">Menu</a><a href="#outlet">Outlet</a><a href="#acara">Pesan acara</a><a href="#karier">Karier</a></p></div>
+    <div><b>Ikuti Jojo</b><p style="margin-top:10px;display:grid;gap:6px"><a href="https://www.instagram.com/jojojuiceid/" target="_blank" rel="noopener">Instagram @jojojuiceid</a><a href="https://www.threads.net/@jojojuiceid" target="_blank" rel="noopener">Threads</a><a href="https://www.tiktok.com/@jojojuiceid" target="_blank" rel="noopener">TikTok</a></p></div>
+    <div class="credit">Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/628115617070?text=Halo%20Jojo%20Juice%21" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+// bubbles
+(function(){var b=document.getElementById('bub');for(var i=0;i<16;i++){var s=document.createElement('span');var z=10+Math.random()*34;s.style.cssText='left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:'+(-Math.random()*12)+'s';b.appendChild(s);}})();
+// menu tabs
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.mi'),function(m){m.classList.toggle('hide',m.dataset.t!==b.dataset.t)});});
+// outlets (dari Linktree resmi)
+var O=[["Jojo Juice Merdeka","Pontianak"],["Jojo Juice KS Tubun","Pontianak"],["Jojo Juice Ayani","Pontianak"],["Jojo Juice Tanjung Raya II","Pontianak"],["Jojo Juice Podomoro","Pontianak"],["Jojo Juice Serdam I","Pontianak"],["Jojo Juice Serdam II","Pontianak"],["Jojo Juice Purnama","Pontianak"],["Jojo Juice & JLy Dessert Suwignyo","Pontianak"],["Jojo Juice Dr. Wahidin","Pontianak"],["Jojo Juice GAIA","Pontianak"],["Jojo Juice Siantan","Pontianak"],["Jojo Juice Mega Mall","Pontianak"],["Jojo Juice Suprapto","Pontianak"],["Jojo Juice Citra Garden Aneka","Kubu Raya"],["Jojo Juice Sui Pinyuh","Mempawah"],["Jojo Juice Niaga","Singkawang"],["Jojo Daily Bar","Singkawang"]];
+var city='Semua', q='';
+var cs=['Semua','Pontianak','Kubu Raya','Mempawah','Singkawang'], cb=document.getElementById('cities');
+cs.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c===city)b.className='on';b.onclick=function(){city=c;[].forEach.call(cb.children,function(x){x.classList.toggle('on',x===b)});draw();};cb.appendChild(b);});
+function mq(o){return encodeURIComponent(o[0]+' '+o[1])}
+function draw(){
+  var L=document.getElementById('list');L.innerHTML='';var n=0;
+  O.forEach(function(o){
+    if(city!=='Semua'&&o[1]!==city)return; if(q&&(o[0]+' '+o[1]).toLowerCase().indexOf(q)<0)return; n++;
+    var d=document.createElement('div');d.className='ol';
+    d.innerHTML='<div><b>'+o[0]+'</b><small>'+o[1]+'</small></div><a href="https://www.google.com/maps/search/?api=1&query='+mq(o)+'" target="_blank" rel="noopener">Rute →</a>';
+    d.onclick=function(e){if(e.target.tagName==='A')return;[].forEach.call(L.children,function(x){x.classList.remove('on')});d.classList.add('on');document.getElementById('mapf').src='https://www.google.com/maps?q='+mq(o)+'&output=embed';};
+    L.appendChild(d);
+  });
+  document.getElementById('count').textContent=n+' outlet ditemukan';
+}
+document.getElementById('q').addEventListener('input',function(){q=this.value.trim().toLowerCase();draw();});
+draw();
+var sel=document.getElementById('ot');O.forEach(function(o){var op=document.createElement('option');op.textContent=o[0]+' ('+o[1]+')';sel.appendChild(op);});
+function kirim(e){
+  e.preventDefault();
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var t='Halo Jojo Juice, saya ingin PESAN UNTUK ACARA.\n\nNama: '+v('nm')+'\nInstansi/acara: '+(v('in')||'-')+'\nJumlah gelas: '+(v('jm')||'-')+'\nTanggal & jam: '+(v('tg').replace('T',' ')||'-')+'\nOutlet terdekat: '+v('ot')+'\nCatatan: '+(v('ct')||'-');
+  window.open('https://wa.me/628115617070?text='+encodeURIComponent(t),'_blank');
+  return false;
+}
+</script>
+<script>window.KL_ANIM={"bar":"#FFC93C","hero":[".hero .wrap > div:first-child"],"reveal":[[".cupstage","rv-s"],[".obox","rv-s"],[".head",""],[".mi","rv-s"],[".lbox","rv-l"],[".map","rv-r"],[".ev > div","rv-l"],[".ev form","rv-r"],[".db","rv-l"],[".kr","rv-r"],["footer .wrap > *",""]],"float":[".fruit"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
