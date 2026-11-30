@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/elaia-coffee-pontianak/logo.jpg">
+<title>ELAIA Coffee &amp; Eatery — Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g:#41700A; --g-d:#2C4C07; --g-dd:#1D3205; --g-l:#EEF3E4; --cream:#F8F5EC;
+    --brown:#4A3322; --ink:#1F2614; --grey:#66705A; --line:#E2E6D6; --gold:#C9A24A; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05}
+
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(248,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:12px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:52px;height:52px;border-radius:50%;display:block;object-fit:cover}
+  .logo b{font-family:"Cormorant Garamond";font-size:26px;letter-spacing:4px;color:var(--g);line-height:1;display:block}
+  .logo small{display:block;font-size:11px;letter-spacing:2px;color:var(--grey);font-weight:500;text-transform:uppercase}
+  .links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:#3c4630;letter-spacing:.3px}
+  .links a:hover{color:var(--g)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;padding:13px 24px;border-radius:999px;cursor:pointer;border:0;font-family:inherit;letter-spacing:.3px}
+  .btn-g{background:var(--g);color:#fff}
+  .btn-g:hover{background:var(--g-d)}
+  .btn-c{background:var(--cream);color:var(--g-d)}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+  .btn-wa{background:var(--wa);color:#fff}
+  @media(max-width:900px){.links{display:none}}
+  @media(max-width:520px){.logo small{display:none}.logo b{font-size:22px}.logo img{width:44px;height:44px}nav .btn{padding:10px 16px;font-size:13.5px}}
+
+  /* HERO */
+  .hero{background:radial-gradient(ellipse at 75% 30%,#3a6110 0%,var(--g-dd) 65%);color:#fff;position:relative;overflow:hidden}
+  .leaves{position:absolute;inset:0;pointer-events:none}
+  .leaf{position:absolute;top:-30px;width:16px;height:9px;background:#8DB24A;border-radius:0 100% 0 100%;opacity:.75;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,50vh) rotate(180deg)}100%{transform:translate(-20px,105vh) rotate(360deg)}}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:72px;padding-bottom:84px}
+  .open{display:inline-flex;gap:10px;align-items:center;font-size:13.5px;font-weight:500;letter-spacing:.4px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 16px;margin-bottom:22px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#9BE15D;box-shadow:0 0 0 3px rgba(155,225,93,.25)}
+  .dot.off{background:#F0A35E;box-shadow:0 0 0 3px rgba(240,163,94,.25)}
+  .hero h1{font-size:clamp(46px,6.6vw,82px)}
+  .hero h1 em{color:#C9DD8F;font-style:italic}
+  .hero p{font-size:17.5px;color:#dbe5c6;max-width:500px;margin:18px 0 30px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .trio{display:flex;gap:28px;margin-top:34px;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:#C9DD8F}
+  .trio span:not(:last-child):after{content:"·";margin-left:28px;color:#6f8f3a}
+  .treestage{display:grid;place-items:center;position:relative;min-height:400px}
+  .tree{width:min(360px,80vw);transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+  .cupcard{position:absolute;right:0;bottom:24px;background:var(--cream);color:var(--ink);border-radius:18px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .cupcard b{font-family:"Cormorant Garamond";font-size:20px;display:block;line-height:1}
+  .cupcard small{font-size:12px;color:var(--grey)}
+  .steam path{stroke-dasharray:30;animation:steam 2.6s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:.5s}.steam path:nth-child(3){animation-delay:1s}
+  @keyframes steam{0%{stroke-dashoffset:30;opacity:0}40%{opacity:1}100%{stroke-dashoffset:-30;opacity:0}}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}.treestage{min-height:330px}.trio{gap:14px;font-size:11.5px}.trio span:not(:last-child):after{margin-left:14px}}
+
+  section{padding:84px 0}
+  .head{max-width:640px;margin-bottom:34px}
+  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-bottom:10px;display:flex;gap:10px;align-items:center}
+  .eyebrow:before{content:"";width:26px;height:1.5px;background:var(--g)}
+  .head h2{font-size:clamp(36px,4.6vw,54px);color:var(--g-dd)}
+  .head p{color:var(--grey);margin-top:10px;font-size:16.5px}
+  .note{font-size:12.5px;color:#8f977f;margin-top:18px;font-style:italic}
+
+  /* HOURS STRIP */
+  .hrs{background:var(--g-d);color:#fff}
+  .hrs .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+  .hr{padding:24px 20px;border-right:1px solid rgba(255,255,255,.14)}
+  .hr:last-child{border-right:0}
+  .hr small{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#b7cc8d}
+  .hr b{display:block;font-family:"Cormorant Garamond";font-size:30px;line-height:1.15}
+  .hr span{font-size:13.5px;color:#d6e0c3}
+  @media(max-width:760px){.hrs .wrap{grid-template-columns:1fr}.hr{border-right:0;border-bottom:1px solid rgba(255,255,255,.14);padding:18px 4px}}
+
+  /* MENU */
+  .tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-weight:600;font-size:14.5px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;cursor:pointer;color:#3c4630;letter-spacing:.3px}
+  .tabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 48px}
+  .mrow{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-bottom:1px dashed #cfd6bd}
+  .mrow h3{font-size:24px;color:var(--g-dd)}
+  .mrow p{font-size:13.5px;color:var(--grey)}
+  .mrow .dots{flex:1}
+  .mrow .pr{font-size:13px;color:#9aa38a;font-style:italic;white-space:nowrap}
+  .mrow.hide{display:none}
+  @media(max-width:760px){.mgrid{grid-template-columns:1fr}}
+
+  /* SPECIALS */
+  .specials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .sp{border-radius:24px;padding:30px;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s}
+  .sp:hover{transform:translateY(-6px)}
+  .sp .big{font-family:"Cormorant Garamond";font-size:44px;line-height:1}
+  .sp h3{font-size:30px;margin:6px 0}
+  .sp p{font-size:14px}
+  .sp svg.bg{position:absolute;right:-10px;top:-10px;opacity:.9}
+  .sp.a{background:#F1E3C4;color:var(--brown)}
+  .sp.b{background:var(--g-dd);color:#fff}
+  .sp.b p{color:#cfdcb7}
+  .sp.c{background:#fff;border:1.5px solid var(--line)}
+  .sp small{font-size:12px;opacity:.75;margin-top:8px;display:block}
+  @media(max-width:900px){.specials{grid-template-columns:1fr}}
+
+  /* RESERVASI */
+  .res{background:var(--g-l)}
+  .rg{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+  .rg-l h2{font-size:clamp(36px,4.6vw,54px);color:var(--g-dd)}
+  .rg-l p{color:var(--grey);margin:14px 0 20px}
+  .spaces{display:grid;gap:10px}
+  .space{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;border:1.5px solid transparent;transition:.2s}
+  .space:hover{border-color:var(--g)}
+  .space .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--g-l);display:grid;place-items:center}
+  .space b{display:block;font-weight:600}
+  .space span{font-size:13.5px;color:var(--grey)}
+  form{background:#fff;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(44,76,7,.12);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .full{grid-column:1/-1}
+  label{font-size:13px;font-weight:600;color:#3c4630;display:block;margin-bottom:6px;letter-spacing:.2px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fdfdf9;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--g)}
+  .pax{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+  .pax button{width:44px;height:44px;border:0;background:var(--g-l);font-size:20px;cursor:pointer;color:var(--g-d)}
+  .pax input{border:0;text-align:center;border-radius:0}
+  .warn{font-size:12.5px;color:#9a6a1e;grid-column:1/-1;display:none}
+  @media(max-width:900px){.rg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+  /* KARIER + LOKASI */
+  .loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+  .card h3{font-size:30px;color:var(--g-dd);margin-bottom:8px}
+  .row{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .row b{display:block;font-weight:600}
+  .row span{color:var(--grey)}
+  .map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:420px}
+  .map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+  .hire{margin-top:22px;background:var(--brown);color:#fff;border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .hire h3{font-size:32px}
+  .hire p{color:#e6d6c4;font-size:14.5px}
+  .roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .roles span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px}
+  @media(max-width:860px){.loc{grid-template-columns:1fr}}
+
+  footer{background:var(--g-dd);color:#bccaa3;padding:48px 0 30px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer b{color:#fff;font-weight:600}
+  footer .credit{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px;text-align:center}
+  footer .credit a{color:#F2B233;font-weight:600}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@media (prefers-reduced-motion:reduce){.tree,.steam path,.leaf{animation:none!important}}</style></head>
+<body>
+
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk ELAIA Coffee &amp; Eatery — bukan situs resmi.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="/elaia-coffee-pontianak/logo.jpg" alt="Logo ELAIA Coffee & Eatery">
+      <span><b>ELAIA</b><small>Coffee &amp; Eatery</small></span>
+    </a>
+    <div class="links">
+      <a href="#menu">Menu</a><a href="#spesial">Spesial</a><a href="#reservasi">Reservasi</a><a href="#lokasi">Lokasi</a><a href="#karier">Karier</a>
+    </div>
+    <a href="#reservasi" class="btn btn-g">Reservasi</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="leaves" id="leaves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="open"><i class="dot" id="dot"></i><span id="stat">Memuat jam buka…</span></div>
+      <h1>The Tree of Life,<br><em>The Taste of Coffee.</em></h1>
+      <p>Kopi, makanan, dan musik di Jl. MT Haryono, Pontianak. Buka setiap hari dari pagi sampai dini hari, untuk ngopi pagi, kerja, makan malam, atau main bareng teman.</p>
+      <div class="cta">
+        <a href="#reservasi" class="btn btn-c">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Reservasi meja
+        </a>
+        <a href="#menu" class="btn btn-o">Lihat menu</a>
+      </div>
+      <div class="trio"><span>Coffee</span><span>Food</span><span>Music</span></div>
+    </div>
+    <div class="treestage" aria-hidden="true">
+      <svg class="tree" viewBox="0 0 360 380">
+        <g fill="#6E9A2A"><circle cx="180" cy="120" r="92"/><circle cx="98" cy="150" r="62"/><circle cx="262" cy="150" r="62"/><circle cx="130" cy="78" r="56"/><circle cx="232" cy="78" r="56"/></g>
+        <g fill="#8DB24A" opacity=".85"><circle cx="150" cy="96" r="40"/><circle cx="222" cy="128" r="34"/><circle cx="112" cy="160" r="28"/><circle cx="260" cy="172" r="26"/></g>
+        <path d="M170 370c6-60 2-120-22-170M190 370c-4-58 6-118 34-168M178 230c-30-20-60-30-90-40M186 220c28-18 56-26 86-34" stroke="#3B2A1A" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M120 372c30-14 90-14 120 0" stroke="#3B2A1A" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="cupcard">
+        <svg width="44" height="50" viewBox="0 0 44 50"><g class="steam" stroke="#9aa38a" stroke-width="2" fill="none" stroke-linecap="round"><path d="M12 14c-4-4 4-6 0-12"/><path d="M20 14c-4-4 4-6 0-12"/><path d="M28 14c-4-4 4-6 0-12"/></g><path d="M4 20h30v12a14 14 0 01-14 14h-2A14 14 0 014 32z" fill="#41700A"/><path d="M34 24h4a5 5 0 010 10h-4" stroke="#41700A" stroke-width="3" fill="none"/></svg>
+        <div><b>Favorite drink</b><small>Vietnam Drip</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hrs">
+  <div class="wrap">
+    <div class="hr"><small>Bar</small><b>07.00 – 03.00</b><span>Kopi &amp; minuman, setiap hari</span></div>
+    <div class="hr"><small>Kitchen</small><b>08.00 – 23.30</b><span>Makanan, setiap hari</span></div>
+    <div class="hr"><small>Lokasi</small><b>Jl. MT Haryono No. 1 AB</b><span>Pontianak, Kalimantan Barat</span></div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Menu</div>
+      <h2>Dibaca langsung, tanpa membuka file.</h2>
+      <p>Menu yang selama ini berupa file Google Drive tampil sebagai halaman yang ringan dibuka di HP dan mudah dibagikan.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="on" data-t="cof">Coffee</button>
+      <button data-t="non">Non-Coffee</button>
+      <button data-t="food">Food</button>
+      <button data-t="dim">Dimsum</button>
+    </div>
+    <div class="mgrid">
+      <div class="mrow" data-t="cof"><div><h3>Vietnam Drip</h3><p>Favorit pelanggan</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow" data-t="cof"><div><h3>Espresso based</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow" data-t="cof"><div><h3>Manual brew</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow" data-t="cof"><div><h3>Signature</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow hide" data-t="non"><div><h3>Tea &amp; refresher</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow hide" data-t="non"><div><h3>Milk based</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow hide" data-t="food"><div><h3>Main course</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow hide" data-t="food"><div><h3>Snack &amp; sharing</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+      <div class="mrow hide" data-t="dim"><div><h3>Dimsum O'Clock</h3><p>Pukul 08.00–14.00</p></div><i class="dots"></i><span class="pr">sesuai promo</span></div>
+      <div class="mrow hide" data-t="dim"><div><h3>Pilihan dimsum</h3><p>Nama menu dari menu resmi</p></div><i class="dots"></i><span class="pr">harga dari menu</span></div>
+    </div>
+    <p class="note">Pada website final, isi mengikuti foto dan menu asli ELAIA Coffee &amp; Eatery.</p>
+  </div>
+</section>
+
+<section id="spesial" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Di ELAIA</div>
+      <h2>Lebih dari sekadar ngopi.</h2>
+    </div>
+    <div class="specials">
+      <div class="sp a">
+        <svg class="bg" width="150" height="150" viewBox="0 0 150 150"><g fill="#E4C98E"><ellipse cx="80" cy="70" rx="40" ry="24"/><ellipse cx="100" cy="100" rx="34" ry="20"/></g><g fill="none" stroke="#C9A24A" stroke-width="3"><ellipse cx="80" cy="64" rx="40" ry="10"/><ellipse cx="100" cy="94" rx="34" ry="9"/></g></svg>
+        <span class="big">08.00–14.00</span>
+        <h3>Dimsum O'Clock</h3>
+        <p>Promo dimsum pagi sampai siang. Beli 2 gratis 1.</p>
+        <small>Ketentuan mengikuti info resmi ELAIA.</small>
+      </div>
+      <div class="sp b">
+        <svg class="bg" width="150" height="150" viewBox="0 0 150 150"><g fill="#F8F5EC"><rect x="50" y="30" width="34" height="46" rx="5" transform="rotate(-12 67 53)"/><rect x="86" y="40" width="34" height="46" rx="5" transform="rotate(10 103 63)"/></g><g fill="#41700A"><circle cx="66" cy="50" r="5"/><circle cx="104" cy="62" r="5"/></g></svg>
+        <span class="big">Rp30.000<small style="display:inline;font-size:16px">/jam</small></span>
+        <h3>Sewa meja mahjong</h3>
+        <p>Dine more, play more. Dengan minimal transaksi F&amp;B Rp100.000.</p>
+        <small>Harga sesuai promo yang diumumkan di Instagram ELAIA.</small>
+      </div>
+      <div class="sp c">
+        <svg class="bg" width="150" height="150" viewBox="0 0 150 150"><g fill="#EEF3E4"><rect x="40" y="40" width="80" height="60" rx="10"/></g><path d="M56 100v20M104 100v20M48 66h64" stroke="#41700A" stroke-width="4"/></svg>
+        <span class="big" style="color:var(--g);font-size:38px;position:relative">Space ELAIA</span>
+        <h3>Ruang untuk acara</h3>
+        <p>Ulang tahun, arisan, rapat, atau acara komunitas. Ajukan lewat formulir reservasi.</p>
+        <small>Kapasitas dan ketentuan dari info resmi ELAIA.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reservasi" class="res">
+  <div class="wrap rg">
+    <div class="rg-l">
+      <div class="eyebrow">Reservasi</div>
+      <h2>Simpan meja Anda sebelum datang.</h2>
+      <p>Isi formulir, dan detail reservasi langsung tersusun rapi di WhatsApp Reservasi ELAIA. Tidak perlu tanya-jawab berulang.</p>
+      <div class="spaces">
+        <div class="space"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#41700A" stroke-width="2"><path d="M4 10h16M6 10v10M18 10v10M8 6h8"/></svg></div><div><b>Meja reguler</b><span>Ngopi, kerja, atau makan bersama</span></div></div>
+        <div class="space"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#41700A" stroke-width="2"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="7" width="7" height="9" rx="1.5"/></svg></div><div><b>Meja mahjong</b><span>Main bareng, sewa per jam</span></div></div>
+        <div class="space"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#41700A" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7M16 14c3 0 6 2 6 5"/></svg></div><div><b>Space ELAIA</b><span>Untuk acara dan rombongan</span></div></div>
+      </div>
+    </div>
+    <form onsubmit="return kirim(event)">
+      <div><label for="nm">Nama</label><input id="nm" required placeholder="Nama Anda"></div>
+      <div><label for="hp">No. WhatsApp</label><input id="hp" required placeholder="08xx"></div>
+      <div><label for="tg">Tanggal</label><input id="tg" type="date" required></div>
+      <div><label for="jm">Jam</label><input id="jm" type="time" required value="19:00"></div>
+      <div><label>Jumlah orang</label><div class="pax"><button type="button" onclick="pax(-1)">−</button><input id="px" value="4" inputmode="numeric" aria-label="Jumlah orang"><button type="button" onclick="pax(1)">+</button></div></div>
+      <div><label for="tp">Jenis</label><select id="tp"><option>Meja reguler</option><option>Meja mahjong</option><option>Space ELAIA (acara)</option></select></div>
+      <p class="warn" id="warn">Jam yang dipilih di luar jam kitchen (08.00–23.30). Bar tetap buka sampai 03.00.</p>
+      <div class="full"><label for="ct">Catatan</label><textarea id="ct" rows="2" placeholder="Acara ulang tahun, butuh kue, dll."></textarea></div>
+      <div class="full"><button class="btn btn-wa" style="width:100%;justify-content:center" type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+        Kirim reservasi via WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="lokasi">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Lokasi</div>
+      <h2>Sampai jumpa di ELAIA.</h2>
+    </div>
+    <div class="loc">
+      <div class="card">
+        <h3>ELAIA Coffee &amp; Eatery</h3>
+        <div class="row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#41700A" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Alamat</b><span>Jl. MT Haryono No. 1 AB, Pontianak</span></div></div>
+        <div class="row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#41700A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Buka setiap hari</b><span>Bar 07.00–03.00 · Kitchen 08.00–23.30</span></div></div>
+        <div class="row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#41700A" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><div><b>WhatsApp Reservasi</b><span>0821-9705-5465</span></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn btn-g" href="https://maps.app.goo.gl/fHAf6rXFRQMiRQfn6" target="_blank" rel="noopener">Petunjuk arah</a>
+          <a class="btn" style="border:1.5px solid var(--line)" href="https://www.instagram.com/elaiacoffee/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Peta ELAIA Coffee & Eatery" src="https://www.google.com/maps?q=Elaia+Coffee+%26+Eatery+Jl.+MT+Haryono+Pontianak&output=embed"></iframe></div>
+    </div>
+    <div class="hire" id="karier">
+      <div>
+        <h3>We are hiring</h3>
+        <p>Lowongan diumumkan di satu tempat, lengkap dengan syarat dan cara melamar.</p>
+        <div class="roles"><span>Waiters</span><span>Barista</span><span>Full-time &amp; part-time</span></div>
+      </div>
+      <a class="btn btn-c" href="https://wa.me/6282197055465?text=Halo%20ELAIA%2C%20saya%20ingin%20tanya%20lowongan%20kerja." target="_blank" rel="noopener">Tanya lowongan</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:12px"><img src="/elaia-coffee-pontianak/logo.jpg" alt="ELAIA"><span><b style="color:#fff">ELAIA</b><small style="color:#bccaa3">Coffee &amp; Eatery</small></span></div>
+      <p>The Tree of Life, The Taste of Coffee. Coffee · Food · Music.</p>
+    </div>
+    <div><b>Kunjungi</b><p style="margin-top:10px">Jl. MT Haryono No. 1 AB, Pontianak<br>Bar 07.00–03.00 · Kitchen 08.00–23.30</p></div>
+    <div><b>Hubungi</b><p style="margin-top:10px;display:grid;gap:6px"><a href="https://wa.me/6282197055465" target="_blank" rel="noopener">WA Reservasi 0821-9705-5465</a><a href="https://www.instagram.com/elaiacoffee/" target="_blank" rel="noopener">Instagram @elaiacoffee</a></p></div>
+    <div class="credit">Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/6282197055465?text=Halo%20ELAIA%2C%20saya%20ingin%20reservasi." target="_blank" rel="noopener" aria-label="WhatsApp Reservasi">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+// falling leaves
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var L=document.getElementById('leaves');for(var i=0;i<14;i++){var e=document.createElement('i');e.className='leaf';e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(9+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*16)+'s';e.style.transform='scale('+(.6+Math.random()*.8)+')';L.appendChild(e);}})();
+// live status (WIB): bar 07-03, kitchen 08-23.30
+(function(){
+  var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'})), m=n.getHours()*60+n.getMinutes();
+  var bar=(m>=420)||(m<180), kit=m>=480&&m<1410, t;
+  if(bar&&kit) t='Buka sekarang · kitchen sampai 23.30';
+  else if(bar) t='Bar buka sampai 03.00 · kitchen tutup';
+  else t='Tutup · buka pukul 07.00';
+  document.getElementById('stat').textContent=t; document.getElementById('dot').classList.toggle('off',!bar);
+})();
+// menu tabs
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.mrow'),function(r){r.classList.toggle('hide',r.dataset.t!==b.dataset.t)});});
+// reservasi
+function pax(d){var i=document.getElementById('px');i.value=Math.max(1,(+i.value||1)+d);}
+(function(){var t=document.getElementById('tg');var d=new Date();t.min=d.toISOString().slice(0,10);
+  document.getElementById('jm').addEventListener('input',function(){var p=this.value.split(':'),m=(+p[0])*60+(+p[1]);document.getElementById('warn').style.display=(m>=480&&m<1410)?'none':'block';});})();
+function kirim(e){
+  e.preventDefault();
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var t='Halo ELAIA, saya ingin RESERVASI.\n\nNama: '+v('nm')+'\nNo. WA: '+v('hp')+'\nTanggal: '+v('tg')+'\nJam: '+v('jm')+'\nJumlah orang: '+v('px')+'\nJenis: '+v('tp')+'\nCatatan: '+(v('ct')||'-');
+  window.open('https://wa.me/6282197055465?text='+encodeURIComponent(t),'_blank');
+  return false;
+}
+</script>
+<script>window.KL_ANIM={"bar":"#9BC25A","hero":[".hero .wrap > div:first-child"],"reveal":[[".treestage","rv-s"],[".hr",""],[".head",""],[".tabs",""],[".mrow",""],[".sp","rv-s"],[".rg-l","rv-l"],["form","rv-r"],[".card","rv-l"],[".map","rv-r"],[".hire","rv-s"],["footer .wrap > *",""]],"float":[".cupcard"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
