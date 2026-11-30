@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/zielo-decor-pontianak/logo.png">
+<title>ZIELO Interior Decorations — Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --k:#0B0B0B; --k2:#161616; --w:#FFFFFF; --cream:#F5F2EC; --oak:#A47A4F; --oak-d:#7C5A37; --oak-l:#EFE5D8;
+    --ink:#111; --grey:#666; --line:#E4DFD6; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em}
+
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+
+  nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:52px;height:52px;display:block;object-fit:cover}
+  .logo b{font-family:"Playfair Display";font-weight:800;font-size:22px;letter-spacing:3px;line-height:1;display:block}
+  .logo small{display:block;font-size:10.5px;letter-spacing:2.4px;color:var(--grey);font-weight:600}
+  .links{display:flex;gap:24px;font-size:14.5px;font-weight:600;color:#333}
+  .links a:hover{color:var(--oak)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:13px 24px;border-radius:2px;cursor:pointer;border:0;font-family:inherit;white-space:nowrap;letter-spacing:.3px}
+  .btn-k{background:var(--k);color:#fff}
+  .btn-k:hover{background:#2a2a2a}
+  .btn-oak{background:var(--oak);color:#fff}
+  .btn-oak:hover{background:var(--oak-d)}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+  .btn-line{background:#fff;color:var(--k);border:1.5px solid var(--k)}
+  .btn-wa{background:var(--wa);color:#fff}
+  @media(max-width:920px){.links{display:none}}
+  @media(max-width:520px){.logo small{display:none}.logo b{font-size:19px}.logo img{width:44px;height:44px}nav .btn{padding:10px 14px;font-size:13.5px}.hm{display:none}}
+
+  /* HERO */
+  .hero{background:var(--k);color:#fff;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:70px;padding-bottom:80px;position:relative;z-index:1}
+  .over{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#c9b39a;font-weight:700;margin-bottom:16px}
+  .hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:700;line-height:1.04}
+  .hero h1 em{font-style:italic;color:#d8bf9f}
+  .hero p{color:#bdbdbd;font-size:17px;max-width:500px;margin:18px 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .perks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:#ddd}
+  .perks span{display:inline-flex;gap:8px;align-items:center}
+
+  /* signature: fluted panel reveal + marble shimmer */
+  .room{position:relative;aspect-ratio:4/4.4;max-width:440px;width:100%;margin:0 auto}
+  .wall{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+  .flutes{display:flex;gap:4px;padding:0;overflow:hidden;border-radius:2px}
+  .flutes i{flex:1;background:linear-gradient(90deg,#6e4e30,#b9905f 45%,#8a643f);transform:scaleY(0);transform-origin:top;animation:slat 5.5s cubic-bezier(.6,0,.2,1) infinite}
+  @keyframes slat{0%,6%{transform:scaleY(0)}30%,82%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:.0}}
+  .marble{border-radius:2px;position:relative;overflow:hidden;background:
+    radial-gradient(ellipse at 30% 20%,rgba(0,0,0,.08),transparent 40%),
+    linear-gradient(125deg,transparent 30%,rgba(120,120,120,.35) 31%,transparent 33%),
+    linear-gradient(60deg,transparent 55%,rgba(140,140,140,.3) 56%,transparent 58%),
+    linear-gradient(160deg,#fbfbf9,#e8e6e1)}
+  .marble:after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:shine 5.5s ease-in-out infinite}
+  @keyframes shine{0%,45%{left:-70%}75%,100%{left:130%}}
+  .floor{position:absolute;left:-6%;right:-6%;bottom:-6%;height:22%;background:repeating-linear-gradient(90deg,#3a2a1c 0 2px,#5a412a 2px 70px),#5a412a;transform:perspective(300px) rotateX(40deg);transform-origin:bottom;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+  .card-f{position:absolute;right:-10px;top:22px;background:#fff;color:var(--ink);padding:12px 16px;font-size:13px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+  .card-f small{display:block;font-weight:500;color:var(--grey);font-size:11.5px}
+  @media(max-width:920px){.hero .wrap{grid-template-columns:1fr;padding-top:46px}.room{max-width:360px}.card-f{right:auto;left:8px;top:8px}}
+
+  /* PROMO */
+  .promo{background:var(--oak);color:#fff}
+  .promo .wrap{display:flex;gap:14px 34px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+  .promo b{font-size:15.5px}
+  .promo span{font-size:13.5px;color:#f4e8da}
+
+  section{padding:84px 0}
+  .head{max-width:660px;margin-bottom:34px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--oak);margin-bottom:10px}
+  .head h2{font-size:clamp(32px,4.2vw,48px);font-weight:700;line-height:1.08}
+  .head p{color:var(--grey);margin-top:12px;font-size:16px}
+  .note{font-size:12.5px;color:#958f86;margin-top:18px;font-style:italic}
+
+  /* KATALOG */
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cat{background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .cat:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+  .sw{height:130px;position:relative}
+  .cat .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .cat h3{font-size:19px}
+  .cat p{font-size:13.5px;color:var(--grey);flex:1}
+  .cat a{font-size:13.5px;font-weight:800;color:var(--oak);margin-top:8px;letter-spacing:.3px}
+  @media(max-width:960px){.cats{grid-template-columns:1fr 1fr}}
+  .s-wpc{background:repeating-linear-gradient(90deg,#6e4e30 0 6px,#a47a4f 6px 18px,#8a643f 18px 22px)}
+  .s-wb{background:linear-gradient(135deg,#d9d4cc,#efebe4);box-shadow:inset 0 0 0 1px #ccc}
+  .s-wb:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.08) 58px 60px)}
+  .s-spc{background:repeating-linear-gradient(90deg,#8b6a48 0 2px,#b89268 2px 90px),#b89268}
+  .s-spc:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.15) 30px 32px)}
+  .s-pvc{background:repeating-linear-gradient(0deg,#f4f4f2 0 22px,#dcdcd8 22px 24px)}
+  .s-uv{background:linear-gradient(125deg,transparent 30%,rgba(90,90,90,.4) 31%,transparent 33%),linear-gradient(55deg,transparent 60%,rgba(120,120,120,.35) 61%,transparent 63%),linear-gradient(160deg,#fff,#e9e7e2)}
+  .s-sb{background:#cfe0e6;background-image:radial-gradient(circle at 25% 30%,rgba(255,255,255,.9) 0 10px,transparent 11px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.9) 0 14px,transparent 15px),linear-gradient(160deg,#dbe9ee,#bcd2da)}
+  .s-wp{background:#efe6da;background-image:radial-gradient(circle at 12px 12px,#c9a77f 3px,transparent 4px);background-size:24px 24px}
+  .s-gr{background:repeating-linear-gradient(80deg,#3f8a3a 0 2px,#5fae4f 2px 4px,#4b9a40 4px 6px)}
+
+  /* KALKULATOR */
+  .calc{background:#fff}
+  .cg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .cbox{background:var(--k);color:#fff;padding:30px;position:relative}
+  .cbox label{font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;font-weight:700;display:block;margin-bottom:6px}
+  .cbox input,.cbox select{width:100%;font:inherit;font-size:16px;padding:12px 14px;background:#1d1d1d;border:1px solid #333;color:#fff;outline:none;margin-bottom:14px}
+  .cbox input:focus,.cbox select:focus{border-color:var(--oak)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .res{border-top:1px solid #333;padding-top:16px;margin-top:4px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+  .res b{font-family:"Playfair Display";font-size:42px;line-height:1;display:block}
+  .res span{font-size:13px;color:#bbb}
+  @media(max-width:860px){.cg{grid-template-columns:1fr}}
+
+  /* LAYANAN */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:#fff}
+  .sv{padding:30px;border-right:1px solid var(--line)}
+  .sv:last-child{border-right:0}
+  .sv em{font-style:normal;font-family:"Playfair Display";font-size:40px;color:var(--oak);display:block;line-height:1;margin-bottom:12px}
+  .sv h3{font-size:22px;margin-bottom:6px}
+  .sv p{font-size:14.5px;color:var(--grey)}
+  @media(max-width:860px){.svc{grid-template-columns:1fr}.sv{border-right:0;border-bottom:1px solid var(--line)}}
+
+  /* GALERI */
+  .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px}
+  .gi{position:relative;overflow:hidden;background:#222;color:#fff;display:flex;align-items:flex-end;padding:16px}
+  .gi:first-child{grid-row:span 2}
+  .gi .bg{position:absolute;inset:0;transition:transform .6s}
+  .gi:hover .bg{transform:scale(1.06)}
+  .gi b{position:relative;font-family:"Playfair Display";font-size:19px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  @media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}.gi:first-child{grid-column:span 2;grid-row:auto}}
+
+  /* FORM + KONTAK */
+  .order{background:var(--oak-l)}
+  .og{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+  form{background:#fff;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 20px 50px rgba(124,90,55,.14)}
+  form .full{grid-column:1/-1}
+  form label{font-size:13px;font-weight:700;color:#333;display:block;margin-bottom:6px}
+  form input,form select,form textarea{width:100%;font:inherit;font-size:14.5px;padding:11px 13px;border:1.5px solid var(--line);background:#fdfcfa;outline:none}
+  form input:focus,form select:focus,form textarea:focus{border-color:var(--oak)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{margin:0;display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);padding:7px 12px;font-weight:600;cursor:pointer}
+  .chips input{width:auto;accent-color:var(--oak)}
+  .chips label:has(input:checked){border-color:var(--oak);background:var(--oak-l)}
+  @media(max-width:900px){.og{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+  .ccard{background:#fff;border:1px solid var(--line);padding:28px}
+  .row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-of-type{border-bottom:0}
+  .row .ic{width:40px;height:40px;flex:none;background:var(--k);display:grid;place-items:center}
+  .row b{display:block;font-size:14.5px}
+  .row span{font-size:14px;color:var(--grey)}
+  .map{border:1px solid var(--line);min-height:400px}
+  .map iframe{width:100%;height:100%;min-height:400px;border:0;display:block}
+  @media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+  footer{background:var(--k);color:#aaa;padding:46px 0 30px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer b{color:#fff}
+  footer .credit{grid-column:1/-1;border-top:1px solid #2a2a2a;padding-top:20px;font-size:13px;text-align:center}
+  footer .credit a{color:#F2B233;font-weight:700}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@media (prefers-reduced-motion:reduce){.flutes i{animation:none!important;transform:none!important}.marble:after{display:none}}</style></head>
+<body>
+
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk ZIELO Interior Decorations — bukan situs resmi.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="/zielo-decor-pontianak/logo.png" alt="Logo ZIELO Interior Decorations">
+      <span><b>ZIELO</b><small>INTERIOR DECORATIONS</small></span>
+    </a>
+    <div class="links">
+      <a href="#produk">Produk</a><a href="#hitung">Hitung Luas</a><a href="#layanan">Layanan</a><a href="#galeri">Hasil Pasang</a><a href="#kontak">Kontak</a>
+    </div>
+    <a href="#pesan" class="btn btn-k"><span class="hm">Minta </span>Penawaran</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="over">Wallpanel · Wallboard · Pontianak</div>
+      <h1>Ubah ruangan biasa jadi <em>luar biasa.</em></h1>
+      <p>Wallpanel, wallboard, lantai vinyl SPC, plafon PVC, UV marble, sandblast, wallpaper, sampai karpet rumput. Pilih materialnya di toko kami di Jl. KHW Hasyim, Pontianak.</p>
+      <div class="cta">
+        <a href="#produk" class="btn btn-oak">Lihat material</a>
+        <a href="https://wa.me/6285719004888?text=Halo%20Zielo%20Decor%2C%20saya%20ingin%20konsultasi%20material%20interior." class="btn btn-o" target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+      </div>
+      <div class="perks">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8bf9f" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Layanan desain</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8bf9f" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-7.9 7.9l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 017.9-7.9z"/></svg>Jasa pemasangan</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8bf9f" stroke-width="2"><rect x="1" y="7" width="14" height="10"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Pengiriman Pontianak</span>
+      </div>
+    </div>
+    <div class="room" aria-hidden="true">
+      <div class="wall">
+        <div class="flutes"><i style="animation-delay:0s"></i><i style="animation-delay:.06s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.18s"></i><i style="animation-delay:.24s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.36s"></i><i style="animation-delay:.42s"></i><i style="animation-delay:.48s"></i><i style="animation-delay:.54s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.66s"></i></div>
+        <div class="marble"></div>
+      </div>
+      <div class="floor"></div>
+      <div class="card-f">Wallpanel + UV marble<small>Contoh kombinasi material</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="promo">
+  <div class="wrap">
+    <b>Promo yang sedang berjalan tampil di sini</b>
+    <span>Contoh: gratis ongkir area Pontianak, cashback belanja. Ketentuan mengikuti promo resmi Zielo.</span>
+  </div>
+</div>
+
+<section id="produk">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Material</div>
+      <h2>Delapan kategori material, satu toko.</h2>
+      <p>Setiap tombol membuka WhatsApp Zielo dengan pesan yang sudah terisi, jadi pembeli langsung bisa menanyakan motif, stok, dan harga.</p>
+    </div>
+    <div class="cats">
+      <div class="cat"><div class="sw s-wpc"></div><div class="bd"><h3>Wallpanel</h3><p>Panel dinding WPC untuk aksen ruang tamu, kamar, dan TV.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20motif%20dan%20harga%20WALLPANEL." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+      <div class="cat"><div class="sw s-wb"></div><div class="bd"><h3>Wallboard</h3><p>Papan dinding motif marmer, kayu, dan polos.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20motif%20dan%20harga%20WALLBOARD." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+      <div class="cat"><div class="sw s-spc"></div><div class="bd"><h3>Lantai Vinyl SPC</h3><p>Lantai bermotif kayu untuk rumah dan usaha.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20LANTAI%20VINYL%20SPC." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+      <div class="cat"><div class="sw s-pvc"></div><div class="bd"><h3>Plafon PVC</h3><p>Plafon PVC, termasuk pilihan premium.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20PLAFON%20PVC." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+      <div class="cat"><div class="sw s-uv"></div><div class="bd"><h3>UV Marble</h3><p>Lembaran bermotif marmer untuk dinding.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20UV%20MARBLE." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+      <div class="cat"><div class="sw s-sb"></div><div class="bd"><h3>Sandblast</h3><p>Stiker kaca sandblast untuk jendela dan partisi.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20SANDBLAST." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+      <div class="cat"><div class="sw s-wp"></div><div class="bd"><h3>Wallpaper</h3><p>Wallpaper dinding dengan berbagai motif.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20WALLPAPER." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+      <div class="cat"><div class="sw s-gr"></div><div class="bd"><h3>Karpet Rumput</h3><p>Rumput sintetis untuk taman, teras, dan area main.</p><a href="https://wa.me/6285719004888?text=Halo%20Zielo%2C%20saya%20ingin%20tanya%20KARPET%20RUMPUT." target="_blank" rel="noopener">TANYA HARGA →</a></div></div>
+    </div>
+    <p class="note">Pada website final, isi mengikuti foto dan produk asli ZIELO Interior Decorations, termasuk daftar harga pasang resmi.</p>
+  </div>
+</section>
+
+<section id="hitung" class="calc">
+  <div class="wrap cg">
+    <div class="head" style="margin-bottom:0">
+      <div class="eyebrow">Hitung luas</div>
+      <h2>Ukur dulu, tanya harga kemudian.</h2>
+      <p>Pembeli memasukkan ukuran dinding atau lantai, lalu hasilnya langsung terkirim ke WhatsApp Zielo. Tim Zielo tinggal menghitung kebutuhan material dan biayanya.</p>
+    </div>
+    <div class="cbox">
+      <label for="mat">Material</label>
+      <select id="mat"><option>Wallpanel</option><option>Wallboard</option><option>Lantai Vinyl SPC</option><option>Plafon PVC</option><option>UV Marble</option><option>Wallpaper</option><option>Karpet Rumput</option></select>
+      <div class="two">
+        <div><label for="lb">Lebar (m)</label><input id="lb" type="number" step="0.1" min="0" value="3"></div>
+        <div><label for="tg">Tinggi / panjang (m)</label><input id="tg" type="number" step="0.1" min="0" value="2.8"></div>
+      </div>
+      <div class="res">
+        <div><span>Luas area</span><b id="luas">8,4 m²</b></div>
+        <a class="btn btn-oak" id="hk" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="layanan">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Layanan</div>
+      <h2>Dari ide sampai terpasang.</h2>
+    </div>
+    <div class="svc">
+      <div class="sv"><em>01</em><h3>Desain</h3><p>Bingung memilih motif dan kombinasi? Tim Zielo bantu membuatkan gambaran desainnya.</p></div>
+      <div class="sv"><em>02</em><h3>Pilih material</h3><p>Datang ke toko untuk melihat dan memegang langsung contoh materialnya.</p></div>
+      <div class="sv"><em>03</em><h3>Pemasangan</h3><p>Material dipasang oleh tim Zielo dengan harga pasang yang jelas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeri" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Hasil pemasangan</div>
+      <h2>Inspirasi dari ruangan yang sudah jadi.</h2>
+      <p>Foto hasil pemasangan dan inspirasi yang selama ini ada di highlight Instagram, dikelompokkan per material.</p>
+    </div>
+    <div class="gal">
+      <div class="gi"><div class="bg" style="background:linear-gradient(90deg,#2b2b2b 0 40%,transparent 40%),repeating-linear-gradient(90deg,#6e4e30 0 8px,#a47a4f 8px 20px)"></div><b>Ruang tamu · wallpanel</b></div>
+      <div class="gi"><div class="bg s-uv"></div><b style="color:#222;text-shadow:none">Dinding · UV marble</b></div>
+      <div class="gi"><div class="bg s-spc"></div><b>Lantai · vinyl SPC</b></div>
+      <div class="gi"><div class="bg s-pvc"></div><b style="color:#222;text-shadow:none">Plafon · PVC</b></div>
+      <div class="gi"><div class="bg s-gr"></div><b>Teras · karpet rumput</b></div>
+    </div>
+    <p class="note">Gambar di atas ilustrasi. Pada website final, isi mengikuti foto hasil pemasangan asli ZIELO Interior Decorations.</p>
+  </div>
+</section>
+
+<section id="pesan" class="order">
+  <div class="wrap og">
+    <div class="head" style="margin-bottom:0">
+      <div class="eyebrow">Minta penawaran</div>
+      <h2>Ceritakan ruangan yang ingin diubah.</h2>
+      <p>Isi formulir singkat ini, dan detailnya langsung tersusun rapi di WhatsApp Zielo. Foto ruangan bisa dikirim setelahnya di chat yang sama.</p>
+    </div>
+    <form onsubmit="return kirim(event)">
+      <div><label for="nm">Nama</label><input id="nm" required placeholder="Nama Anda"></div>
+      <div><label for="rg">Ruangan</label><select id="rg"><option>Ruang tamu</option><option>Kamar tidur</option><option>Dapur</option><option>Kamar mandi</option><option>Kantor / toko</option><option>Teras / taman</option></select></div>
+      <div class="full"><label>Material yang diminati</label>
+        <div class="chips">
+          <label><input type="checkbox" name="mt" value="Wallpanel"> Wallpanel</label>
+          <label><input type="checkbox" name="mt" value="Wallboard"> Wallboard</label>
+          <label><input type="checkbox" name="mt" value="Vinyl SPC"> Vinyl SPC</label>
+          <label><input type="checkbox" name="mt" value="Plafon PVC"> Plafon PVC</label>
+          <label><input type="checkbox" name="mt" value="UV Marble"> UV Marble</label>
+          <label><input type="checkbox" name="mt" value="Belum tahu"> Belum tahu</label>
+        </div>
+      </div>
+      <div><label for="ls">Perkiraan luas (m²)</label><input id="ls" type="number" min="0" placeholder="cth. 12"></div>
+      <div><label for="ps">Butuh</label><select id="ps"><option>Material + pemasangan</option><option>Material saja</option><option>Konsultasi desain dulu</option></select></div>
+      <div class="full"><label for="lk">Lokasi</label><input id="lk" placeholder="cth. Pontianak Barat"></div>
+      <div class="full"><button class="btn btn-wa" style="width:100%;justify-content:center" type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+        Kirim via WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Toko</div><h2>Datang dan lihat materialnya langsung.</h2></div>
+    <div class="contact">
+      <div class="ccard">
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8bf9f" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Alamat</b><span>Jl. KHW Hasyim (Jalan Penjara) No. 19–21, Tengah, Pontianak Kota, Kalimantan Barat 78117</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8bf9f" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><b>WhatsApp</b><span>0857-1900-4888</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8bf9f" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Jam buka</b><span>Diisi sesuai jam operasional resmi Zielo</span></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn btn-wa" href="https://wa.me/6285719004888?text=Halo%20Zielo%20Decor." target="_blank" rel="noopener">Chat WhatsApp</a>
+          <a class="btn btn-line" href="https://www.instagram.com/zielo.decor/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Peta Zielo Decor" src="https://www.google.com/maps?q=Zielo+Decor+Jl.+KHW+Hasyim+No.19+Pontianak&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:12px"><img src="/zielo-decor-pontianak/logo.png" alt="ZIELO" style="background:#fff"><span><b style="color:#fff">ZIELO</b><small style="color:#999">INTERIOR DECORATIONS</small></span></div>
+      <p>Wallpanel, wallboard, lantai vinyl SPC, plafon PVC, UV marble, sandblast, wallpaper, dan karpet rumput di Pontianak.</p>
+    </div>
+    <div><b>Menu</b><p style="margin-top:10px;display:grid;gap:6px"><a href="#produk">Material</a><a href="#hitung">Hitung luas</a><a href="#galeri">Hasil pasang</a><a href="#pesan">Minta penawaran</a></p></div>
+    <div><b>Kontak</b><p style="margin-top:10px">Jl. KHW Hasyim No. 19–21, Pontianak<br>WA 0857-1900-4888</p></div>
+    <div class="credit">Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/6285719004888?text=Halo%20Zielo%20Decor%2C%20saya%20ingin%20tanya%20material%20interior." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+function hitung(){
+  var l=parseFloat(document.getElementById('lb').value)||0, t=parseFloat(document.getElementById('tg').value)||0, a=Math.round(l*t*100)/100;
+  document.getElementById('luas').textContent=a.toLocaleString('id-ID')+' m²';
+  var msg='Halo Zielo, saya ingin menghitung kebutuhan '+document.getElementById('mat').value+' untuk area '+l+' m x '+t+' m (sekitar '+a.toLocaleString('id-ID')+' m²). Mohon info kebutuhan material dan harganya.';
+  document.getElementById('hk').href='https://wa.me/6285719004888?text='+encodeURIComponent(msg);
+}
+['lb','tg','mat'].forEach(function(id){document.getElementById(id).addEventListener('input',hitung)});hitung();
+function kirim(e){
+  e.preventDefault();
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var mt=[].map.call(document.querySelectorAll('input[name=mt]:checked'),function(x){return x.value}).join(', ')||'-';
+  var t='Halo Zielo Decor, saya ingin minta PENAWARAN.\n\nNama: '+v('nm')+'\nRuangan: '+v('rg')+'\nMaterial: '+mt+'\nPerkiraan luas: '+(v('ls')?v('ls')+' m²':'-')+'\nKebutuhan: '+v('ps')+'\nLokasi: '+(v('lk')||'-')+'\n\n(Foto ruangan saya kirim setelah pesan ini)';
+  window.open('https://wa.me/6285719004888?text='+encodeURIComponent(t),'_blank');
+  return false;
+}
+</script>
+<script>window.KL_ANIM={"bar":"#A47A4F","hero":[".hero .wrap > div:first-child"],"reveal":[[".room","rv-s"],[".head",""],[".cat",""],[".cbox","rv-r"],[".sv",""],[".gi","rv-s"],["form","rv-r"],[".ccard","rv-l"],[".map","rv-r"],["footer .wrap > *",""]],"float":[".card-f"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
