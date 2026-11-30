@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/prima-cutting-pontianak/logo.jpg">
+<title>Prima Nusantara Cutting (P&amp;C) — Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --k:#16161C; --k2:#1E1E26; --k3:#2A2A34; --cu:#B5703C; --cu2:#E2B46A; --cu-l:#F6EBDD;
+    --ink:#17171C; --grey:#62626E; --line:#E6E3DE; --bg:#F7F5F2; --wa:#25D366;
+    --grad:linear-gradient(100deg,#9C5A2E 0%,#C98544 45%,#E9C27A 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;letter-spacing:-.015em}
+  .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+
+  nav{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;border-bottom:1px solid #2a2a33}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:52px;height:52px;border-radius:10px;display:block;object-fit:cover}
+  .logo b{font-family:Archivo;font-weight:800;font-size:16px;line-height:1.1;display:block}
+  .logo small{display:block;font-size:11px;letter-spacing:1.8px;color:#a6a6b2;font-weight:600;margin-top:2px}
+  .links{display:flex;gap:24px;font-size:14.5px;font-weight:600;color:#c9c9d3}
+  .links a:hover{color:var(--cu2)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:10px;cursor:pointer;border:0;font-family:inherit}
+  .btn-cu{background:var(--grad);color:#1a120a}
+  .btn-cu:hover{filter:brightness(1.06)}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid #4a4a56}
+  .btn-o:hover{border-color:var(--cu2)}
+  .btn-k{background:var(--k);color:#fff}
+  .btn-wa{background:var(--wa);color:#fff}
+  @media(max-width:920px){.links{display:none}}
+  @media(max-width:520px){.logo small{display:none}.logo b{font-size:14.5px}.logo img{width:44px;height:44px}nav .btn{padding:10px 14px;font-size:13.5px}.hm{display:none}}
+
+  /* HERO */
+  .hero{background:var(--k);color:#fff;position:relative;overflow:hidden}
+  .stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 34px)}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:72px;padding-bottom:80px}
+  .tagline{display:inline-flex;gap:8px;align-items:center;border:1px solid #3a3a46;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#d9d9e2;margin-bottom:20px}
+  .tagline i{width:8px;height:8px;border-radius:50%;background:#ff6a2b;box-shadow:0 0 10px #ff6a2b}
+  .hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:900;line-height:1.02}
+  .hero p{color:#b8b8c4;font-size:17px;max-width:520px;margin:18px 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .mats{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .mats span{font-size:12.5px;font-weight:700;letter-spacing:.5px;border:1px solid #3a3a46;border-radius:6px;padding:5px 10px;color:#cfcfda}
+
+  /* signature: laser cutting plate */
+  .plate{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto;background:linear-gradient(145deg,#3a3a44,#24242c);border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+  .plate:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px)}
+  .plate svg{position:absolute;inset:0;width:100%;height:100%}
+  .cut{fill:none;stroke:url(#cg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cut 7s ease-in-out infinite}
+  .cut.b{animation-delay:.25s}
+  @keyframes cut{0%{stroke-dashoffset:1}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+  .spark{fill:#fff;filter:drop-shadow(0 0 6px #ffb35c) drop-shadow(0 0 14px #ff6a2b)}
+  .rail{position:absolute;left:0;right:0;height:10px;background:#111117;top:0}
+  .head-tool{position:absolute;width:28px;height:36px;background:linear-gradient(#55555f,#2d2d35);border-radius:4px 4px 10px 10px;top:4px}
+  .plabel{position:absolute;left:16px;bottom:14px;font:700 11px Archivo;letter-spacing:2px;color:#8a8a96}
+  .chip{position:absolute;right:-6px;bottom:28px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+  .chip small{display:block;font-weight:500;color:var(--grey);font-size:11.5px}
+  @media(max-width:920px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}.chip{right:6px}}
+
+  /* CLIENTS STRIP */
+  .clients{background:var(--k2);color:#fff;border-top:1px solid #2a2a33}
+  .clients .wrap{display:flex;gap:16px 34px;align-items:center;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+  .clients small{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8d8d99;font-weight:700}
+  .clients b{font-family:Archivo;font-size:17px;color:#e8e8ee;font-weight:700}
+
+  section{padding:84px 0}
+  .head{max-width:660px;margin-bottom:34px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--cu);margin-bottom:10px}
+  .head h2{font-size:clamp(30px,3.8vw,44px);font-weight:900;line-height:1.08}
+  .head p{color:var(--grey);margin-top:12px;font-size:16px}
+  .note{font-size:12.5px;color:#8f8c86;margin-top:18px;font-style:italic}
+
+  /* LAYANAN */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sv{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .sv:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(22,22,28,.12)}
+  .sv:after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--grad);transition:width .5s}
+  .sv:hover:after{width:100%}
+  .sv .ic{width:52px;height:52px;border-radius:12px;background:var(--k);display:grid;place-items:center;margin-bottom:16px}
+  .sv h3{font-size:19px;font-weight:800;margin-bottom:6px}
+  .sv p{font-size:14.5px;color:var(--grey);margin-bottom:12px}
+  .sv a{font-size:14px;font-weight:700;color:var(--cu)}
+  @media(max-width:960px){.svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.svc{grid-template-columns:1fr}}
+
+  /* NEON */
+  .neon{background:var(--k);color:#fff;overflow:hidden;position:relative}
+  .ng{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .neon .head p{color:#a8a8b4}
+  .sign{background:#0e0e12;border-radius:18px;padding:44px 24px;text-align:center;border:1px solid #2a2a33;position:relative}
+  .sign .lt{font-family:Archivo;font-weight:900;font-size:clamp(40px,6vw,68px);line-height:1;color:#fff4e0;text-shadow:0 0 6px #ffcf86,0 0 18px #ff9b3d,0 0 38px #ff7a1a;animation:flick 6s infinite}
+  .sign .lt span{color:#ffe7c2}
+  .sign small{display:block;margin-top:14px;color:#8d8d99;letter-spacing:3px;font-size:12px;font-weight:700}
+  .bolt{position:absolute;width:8px;height:8px;border-radius:50%;background:#55555f}
+  @keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.45}}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .types div{border:1px solid #2f2f3a;border-radius:12px;padding:14px}
+  .types b{display:block;font-size:15px}
+  .types span{font-size:13px;color:#a8a8b4}
+  @media(max-width:860px){.ng{grid-template-columns:1fr}}
+
+  /* PORTOFOLIO */
+  .port{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .pf{border-radius:14px;overflow:hidden;background:var(--k);color:#fff;aspect-ratio:3/4;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+  .pf svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
+  .pf:hover svg{transform:scale(1.06)}
+  .pf .cap{position:relative;z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.6));margin:-16px;padding:40px 16px 16px}
+  .pf b{display:block;font-family:Archivo;font-size:17px}
+  .pf span{font-size:12.5px;color:#cfcfda}
+  @media(max-width:900px){.port{grid-template-columns:1fr 1fr}}
+
+  /* PROSES */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .st{padding:24px;border-right:1px solid var(--line);position:relative}
+  .st:last-child{border-right:0}
+  .st em{font-style:normal;font-family:Archivo;font-weight:900;font-size:34px;display:block;line-height:1;margin-bottom:10px}
+  .st h3{font-size:17px;font-weight:800;margin-bottom:4px}
+  .st p{font-size:14px;color:var(--grey)}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+  /* FORM */
+  .quote{background:var(--cu-l)}
+  .qg{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+  .qg-l h2{font-size:clamp(30px,3.8vw,44px);font-weight:900;line-height:1.08}
+  .qg-l p{color:var(--grey);margin:14px 0}
+  .qg-l ul{list-style:none;display:grid;gap:10px;margin-top:16px}
+  .qg-l li{display:flex;gap:10px;font-size:14.5px}
+  form{background:#fff;border-radius:18px;padding:26px;box-shadow:0 20px 50px rgba(120,70,30,.12);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .full{grid-column:1/-1}
+  label{font-size:13px;font-weight:700;color:#3a3a44;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fcfbf9;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--cu)}
+  .size{display:grid;grid-template-columns:1fr auto 1fr auto;gap:8px;align-items:center}
+  .size span{font-size:13px;color:var(--grey);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{margin:0;display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:600;cursor:pointer;transition:.2s}
+  .chips input{width:auto;accent-color:var(--cu)}
+  .chips label:has(input:checked){border-color:var(--cu);background:var(--cu-l)}
+  @media(max-width:900px){.qg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+  /* KONTAK */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+  .row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-of-type{border-bottom:0}
+  .row .ic{width:40px;height:40px;flex:none;border-radius:10px;background:var(--k);display:grid;place-items:center}
+  .row b{display:block;font-size:14.5px}
+  .row span{font-size:14px;color:var(--grey)}
+  .was{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:400px}
+  .map iframe{width:100%;height:100%;min-height:400px;border:0;display:block}
+  @media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+  footer{background:var(--k);color:#a8a8b4;padding:44px 0 30px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer b{color:#fff}
+  footer .credit{grid-column:1/-1;border-top:1px solid #2a2a33;padding-top:20px;font-size:13px;text-align:center}
+  footer .credit a{color:#F2B233;font-weight:700}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@media (prefers-reduced-motion:reduce){.cut{animation:none!important;stroke-dashoffset:0!important}.spark{display:none}.sign .lt{animation:none!important}}</style></head>
+<body>
+
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Prima Nusantara Cutting — bukan situs resmi.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="/prima-cutting-pontianak/logo.jpg" alt="Logo P&amp;C Prima Nusantara Cutting">
+      <span><b>Prima Nusantara Cutting</b><small>CNC &amp; METAL LASER CUTTING</small></span>
+    </a>
+    <div class="links">
+      <a href="#layanan">Layanan</a><a href="#signage">Signage</a><a href="#proyek">Proyek</a><a href="#penawaran">Penawaran</a><a href="#kontak">Kontak</a>
+    </div>
+    <a href="#penawaran" class="btn btn-cu" style="white-space:nowrap"><span class="hm">Minta </span>Penawaran</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="tagline"><i></i>Workshop CNC &amp; laser fiber di Pontianak</div>
+      <h1>Dari desain jadi <span class="gt">potongan presisi</span> — sampai terpasang.</h1>
+      <p>Huruf timbul, neon box, fasad ACP, wall panel dekorasi, ukiran kayu, sampai pemotongan plat besi dan stainless. Desain, produksi, dan pemasangan dikerjakan satu tim.</p>
+      <div class="cta">
+        <a href="#penawaran" class="btn btn-cu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5"/></svg>
+          Kirim desain &amp; minta harga
+        </a>
+        <a href="https://wa.me/6281253688638?text=Halo%20Prima%20Nusantara%20Cutting%2C%20saya%20ingin%20konsultasi." class="btn btn-o" target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+      </div>
+      <div class="mats"><span>ACP</span><span>PVC</span><span>AKRILIK</span><span>SOLID WOOD</span><span>MULTIPLEK</span><span>PLAT BESI</span><span>GALVANIS</span><span>STAINLESS</span></div>
+    </div>
+    <div style="position:relative">
+      <div class="plate" aria-hidden="true">
+        <div class="rail"></div>
+        <svg viewBox="0 0 400 400">
+          <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#ffd08a"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+          <path class="cut" pathLength="1" d="M80 300V100h70a50 50 0 010 100H80"/>
+          <path class="cut b" pathLength="1" d="M320 130a70 70 0 100 140"/>
+          <path class="cut" pathLength="1" style="animation-delay:.5s" d="M60 340h280M200 40v40M180 60h40"/>
+          <circle class="spark" r="5"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.55;1" calcMode="linear" path="M80 300V100h70a50 50 0 010 100H80"/></circle>
+          <circle class="spark" r="4"><animateMotion dur="7s" begin=".25s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.55;1" calcMode="linear" path="M320 130a70 70 0 100 140"/></circle>
+        </svg>
+        <span class="plabel">PLAT · LASER FIBER</span>
+      </div>
+      <div class="chip">Desain → potong → pasang<small>Dikerjakan satu tim</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="clients">
+  <div class="wrap">
+    <small>Pernah dikerjakan untuk</small>
+    <b>Bandara Supadio Pontianak</b><b>Butu Kopi</b><b>Notty Granny</b><b>Tunas Jaya Furniture</b>
+  </div>
+</div>
+
+<section id="layanan">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Layanan</div>
+      <h2>Satu workshop untuk signage, fasad, dan interior.</h2>
+      <p>Pilih layanan, lalu kirim desain atau foto lokasi lewat WhatsApp. Pesannya sudah terisi otomatis.</p>
+    </div>
+    <div class="svc">
+      <div class="sv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><path d="M4 20V4h6a4 4 0 010 8H4"/><path d="M15 6h5M15 12h5M15 18h5"/></svg></div><h3>Huruf Timbul &amp; Neon Box</h3><p>Huruf timbul akrilik/stainless dengan LED, neon box, dan letter sign untuk toko, kafe, dan kantor.</p><a href="https://wa.me/6281253688638?text=Halo%20P%26C%2C%20saya%20ingin%20tanya%20HURUF%20TIMBUL%20%2F%20NEON%20BOX." target="_blank" rel="noopener">Tanya harga →</a></div>
+      <div class="sv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>Laser Fiber Metal Cutting</h3><p>Pemotongan plat besi, galvanis, dan stainless dengan laser fiber, untuk ornamen, panel, dan komponen.</p><a href="https://wa.me/6281253688638?text=Halo%20P%26C%2C%20saya%20ingin%20tanya%20LASER%20FIBER%20METAL%20CUTTING." target="_blank" rel="noopener">Tanya harga →</a></div>
+      <div class="sv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>CNC Cutting</h3><p>Potong presisi ACP, PVC, akrilik, multipleks, dan solid wood sesuai file desain.</p><a href="https://wa.me/6281253688638?text=Halo%20P%26C%2C%20saya%20ingin%20tanya%20CNC%20CUTTING." target="_blank" rel="noopener">Tanya harga →</a></div>
+      <div class="sv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6M9 10h6"/></svg></div><h3>Fasad ACP / Metal</h3><p>Fasad bangunan dan ruko dengan panel ACP atau metal, termasuk pola potong khusus.</p><a href="https://wa.me/6281253688638?text=Halo%20P%26C%2C%20saya%20ingin%20tanya%20FASAD%20ACP%2FMETAL." target="_blank" rel="noopener">Tanya harga →</a></div>
+      <div class="sv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M8 3c0 6 8 6 8 0M8 21c0-6 8-6 8 0M3 12h18"/></svg></div><h3>Wall Panel Dekorasi</h3><p>Desain, CNC cutting, dan pemasangan wall panel dekorasi untuk interior dan eksterior.</p><a href="https://wa.me/6281253688638?text=Halo%20P%26C%2C%20saya%20ingin%20tanya%20WALL%20PANEL%20DEKORASI." target="_blank" rel="noopener">Tanya harga →</a></div>
+      <div class="sv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="1"/><path d="M9 6c2 2 4 2 6 0M9 12c2 2 4 2 6 0M15 16v2"/></svg></div><h3>3D CNC Ukir Kayu</h3><p>Ukiran 3D untuk pintu kayu solid dan elemen interior bernilai tinggi.</p><a href="https://wa.me/6281253688638?text=Halo%20P%26C%2C%20saya%20ingin%20tanya%20UKIR%20KAYU%203D%20CNC." target="_blank" rel="noopener">Tanya harga →</a></div>
+    </div>
+    <p class="note">Pada website final, isi mengikuti foto proyek dan katalog asli Prima Nusantara Cutting.</p>
+  </div>
+</section>
+
+<section id="signage" class="neon">
+  <div class="wrap ng">
+    <div>
+      <div class="head" style="margin-bottom:10px">
+        <div class="eyebrow">Signage</div>
+        <h2>Nama usaha Anda, terlihat dari jauh — siang dan malam.</h2>
+        <p>Signage adalah kesan pertama pelanggan. Calon klien bisa melihat jenis-jenisnya dulu di sini, sebelum menghubungi.</p>
+      </div>
+      <div class="types">
+        <div><b>Huruf timbul LED</b><span>Akrilik atau stainless, menyala</span></div>
+        <div><b>Neon box</b><span>Kotak lampu dengan logo usaha</span></div>
+        <div><b>Letter sign</b><span>Huruf untuk dinding dan fasad</span></div>
+        <div><b>Neon sign LED</b><span>Tulisan neon untuk interior</span></div>
+      </div>
+    </div>
+    <div class="sign" aria-hidden="true">
+      <i class="bolt" style="left:14px;top:14px"></i><i class="bolt" style="right:14px;top:14px"></i><i class="bolt" style="left:14px;bottom:14px"></i><i class="bolt" style="right:14px;bottom:14px"></i>
+      <div class="lt">NAMA <span>USAHA</span><br>ANDA</div>
+      <small>HURUF TIMBUL · NEON BOX</small>
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Proyek</div>
+      <h2>Hasil kerja yang bisa dicek siapa saja.</h2>
+      <p>Proyek yang selama ini ada di highlight Instagram, dirapikan per jenis pekerjaan agar calon klien bisa langsung menilai.</p>
+    </div>
+    <div class="port">
+      <div class="pf"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><rect width="120" height="160" fill="#22222b"/><rect x="10" y="40" width="100" height="40" rx="3" fill="#0e0e12"/><text x="60" y="66" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="13" fill="#ffe7c2" style="filter:drop-shadow(0 0 4px #ff9b3d)">SUPADIO</text><rect x="10" y="90" width="100" height="70" fill="#2d2d36"/></svg><div class="cap"><b>Bandara Supadio</b><span>Huruf timbul &amp; neon box</span></div></div>
+      <div class="pf"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><rect width="120" height="160" fill="#2b2420"/><rect x="20" y="30" width="80" height="30" rx="15" fill="#0e0e12"/><text x="60" y="50" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="12" fill="#fff4e0" style="filter:drop-shadow(0 0 4px #ff9b3d)">BUTU KOPI</text><path d="M10 160V90h100v70" fill="#3a302a"/><g fill="#6b5a4e"><rect x="22" y="100" width="18" height="26"/><rect x="51" y="100" width="18" height="26"/><rect x="80" y="100" width="18" height="26"/></g></svg><div class="cap"><b>Butu Kopi</b><span>Huruf timbul, signage, CNC</span></div></div>
+      <div class="pf"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><rect width="120" height="160" fill="#26232b"/><circle cx="60" cy="58" r="30" fill="#0e0e12" stroke="#E2B46A" stroke-width="2"/><text x="60" y="62" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="9" fill="#fff4e0" style="filter:drop-shadow(0 0 3px #ff9b3d)">NOTTY GRANNY</text><rect x="10" y="100" width="100" height="60" fill="#33303a"/></svg><div class="cap"><b>Notty Granny</b><span>Neon box &amp; huruf timbul LED</span></div></div>
+      <div class="pf"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><rect width="120" height="160" fill="#1f2226"/><rect x="8" y="34" width="104" height="26" fill="#0e0e12"/><text x="60" y="51" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="9" fill="#fff4e0" style="filter:drop-shadow(0 0 3px #ff9b3d)">TUNAS JAYA FURNITURE</text><rect x="8" y="70" width="104" height="90" fill="#2a2e33"/><rect x="20" y="86" width="80" height="60" fill="#3a4047"/></svg><div class="cap"><b>Tunas Jaya Furniture</b><span>Huruf timbul akrilik LED &amp; neon box</span></div></div>
+    </div>
+    <p class="note">Gambar di atas ilustrasi. Pada website final, isi mengikuti foto proyek asli Prima Nusantara Cutting.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Cara kerja</div><h2>Empat langkah, satu tim.</h2></div>
+    <div class="steps">
+      <div class="st"><em class="gt">01</em><h3>Konsultasi</h3><p>Kirim desain, foto lokasi, atau ide lewat WhatsApp.</p></div>
+      <div class="st"><em class="gt">02</em><h3>Desain</h3><p>Tim membantu menyiapkan desain dan file potong.</p></div>
+      <div class="st"><em class="gt">03</em><h3>Produksi</h3><p>CNC dan laser fiber di workshop Jl. Budi Karya.</p></div>
+      <div class="st"><em class="gt">04</em><h3>Pemasangan</h3><p>Dipasang di lokasi Anda sampai rapi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="penawaran" class="quote">
+  <div class="wrap qg">
+    <div class="qg-l">
+      <div class="eyebrow">Permintaan penawaran</div>
+      <h2>Minta harga dalam satu pesan.</h2>
+      <p>Isi detail pekerjaan, lalu kirim ke WhatsApp. File desain atau foto lokasi bisa langsung dilampirkan di chat.</p>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5703C" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>Untuk pemilik usaha, kontraktor, dan desainer interior</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5703C" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>Bisa dari desain jadi atau mulai dari ide</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5703C" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>Harga disampaikan setelah detail diterima</li>
+      </ul>
+    </div>
+    <form onsubmit="return kirim(event)">
+      <div><label for="nm">Nama</label><input id="nm" required placeholder="Nama Anda"></div>
+      <div><label for="us">Nama usaha / proyek</label><input id="us" placeholder="cth. Kafe Sejahtera"></div>
+      <div class="full"><label for="jn">Jenis pekerjaan</label><select id="jn"><option>Huruf timbul / neon box</option><option>Laser fiber metal cutting</option><option>CNC cutting</option><option>Fasad ACP / metal</option><option>Wall panel dekorasi</option><option>3D CNC ukir kayu</option><option>Lainnya</option></select></div>
+      <div class="full"><label>Material</label>
+        <div class="chips">
+          <label><input type="checkbox" name="mt" value="ACP"> ACP</label>
+          <label><input type="checkbox" name="mt" value="Akrilik"> Akrilik</label>
+          <label><input type="checkbox" name="mt" value="Stainless"> Stainless</label>
+          <label><input type="checkbox" name="mt" value="Plat besi/galvanis"> Besi/galvanis</label>
+          <label><input type="checkbox" name="mt" value="Kayu/multipleks"> Kayu</label>
+          <label><input type="checkbox" name="mt" value="Belum tahu"> Belum tahu</label>
+        </div>
+      </div>
+      <div class="full"><label>Perkiraan ukuran</label><div class="size"><input id="pw" type="number" min="0" placeholder="Lebar"><span>×</span><input id="ph" type="number" min="0" placeholder="Tinggi"><span>cm</span></div></div>
+      <div><label for="jm">Jumlah</label><input id="jm" type="number" min="1" value="1"></div>
+      <div><label><input type="checkbox" id="ps" checked style="width:auto;accent-color:#B5703C"> Termasuk pemasangan</label><input id="lk" placeholder="Lokasi pemasangan"></div>
+      <div class="full"><label for="ct">Catatan</label><textarea id="ct" rows="2" placeholder="Desain sudah ada? Target selesai?"></textarea></div>
+      <div class="full"><button class="btn btn-wa" style="width:100%;justify-content:center" type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+        Kirim permintaan via WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Kontak &amp; workshop</div><h2>Datang langsung ke workshop.</h2></div>
+    <div class="contact">
+      <div class="card">
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Alamat</b><span>Jl. Budi Karya No. 7, ruko depan Gereja Mazmur 21, Pontianak 78113</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><b>WhatsApp</b><span>0812-5368-8638 · 0823-5262-9721</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2B46A" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><div><b>Katalog produk</b><span>Pada website final, katalog bisa diunduh langsung di sini</span></div></div>
+        <div class="was">
+          <a class="btn btn-wa" style="justify-content:center" href="https://wa.me/6281253688638?text=Halo%20Prima%20Nusantara%20Cutting." target="_blank" rel="noopener">WhatsApp 1</a>
+          <a class="btn btn-k" style="justify-content:center" href="https://wa.me/6282352629721?text=Halo%20Prima%20Nusantara%20Cutting." target="_blank" rel="noopener">WhatsApp 2</a>
+        </div>
+        <a class="btn" style="margin-top:10px;border:1.5px solid var(--line);width:100%;justify-content:center" href="https://www.instagram.com/primacutting.pnc/" target="_blank" rel="noopener">Instagram @primacutting.pnc</a>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Peta Prima Nusantara Cutting" src="https://www.google.com/maps?q=Jl.+Budi+Karya+No.+7+Pontianak&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:12px"><img src="/prima-cutting-pontianak/logo.jpg" alt="P&amp;C"><span><b>Prima Nusantara Cutting</b></span></div>
+      <p>CNC &amp; metal laser cutting, neon box, letter sign, serta custom exterior dan interior. Pontianak, Kalimantan Barat.</p>
+    </div>
+    <div><b>Layanan</b><p style="margin-top:10px;display:grid;gap:6px"><a href="#layanan">Huruf timbul &amp; neon box</a><a href="#layanan">Laser fiber metal</a><a href="#layanan">CNC cutting</a><a href="#layanan">Fasad &amp; wall panel</a></p></div>
+    <div><b>Kontak</b><p style="margin-top:10px">Jl. Budi Karya No. 7, Pontianak<br>WA 0812-5368-8638<br>WA 0823-5262-9721</p></div>
+    <div class="credit">Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/6281253688638?text=Halo%20Prima%20Nusantara%20Cutting%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+function kirim(e){
+  e.preventDefault();
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var mt=[].map.call(document.querySelectorAll('input[name=mt]:checked'),function(x){return x.value}).join(', ')||'-';
+  var sz=(v('pw')||v('ph'))?(v('pw')||'?')+' x '+(v('ph')||'?')+' cm':'-';
+  var ps=document.getElementById('ps').checked;
+  var t='Halo Prima Nusantara Cutting, saya ingin minta PENAWARAN.\n\nNama: '+v('nm')+'\nUsaha/proyek: '+(v('us')||'-')+'\nJenis pekerjaan: '+v('jn')+'\nMaterial: '+mt+'\nUkuran: '+sz+'\nJumlah: '+(v('jm')||'1')+'\nPemasangan: '+(ps?'Ya, di '+(v('lk')||'-'):'Tidak')+'\nCatatan: '+(v('ct')||'-')+'\n\n(File desain/foto lokasi saya kirim setelah pesan ini)';
+  window.open('https://wa.me/6281253688638?text='+encodeURIComponent(t),'_blank');
+  return false;
+}
+</script>
+<script>window.KL_ANIM={"bar":"#E2B46A","hero":[".hero .wrap > div:first-child"],"reveal":[[".plate","rv-s"],[".clients b",""],[".head",""],[".sv",""],[".types div","rv-s"],[".sign","rv-r"],[".pf","rv-s"],[".st",""],[".qg-l","rv-l"],["form","rv-r"],[".card","rv-l"],[".map","rv-r"],["footer .wrap > *",""]],"float":[".chip"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
