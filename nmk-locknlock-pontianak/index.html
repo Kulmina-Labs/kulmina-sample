@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/nmk-locknlock-pontianak/logo.png">
+<title>NMK Corporate — LocknLock Pontianak · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --k:#111111; --p:#3E2AFF; --p-d:#2C1BD6; --p-l:#EEECFF; --ink:#111111;
+    --grey:#61646E; --line:#E6E6EA; --bg:#FAFAFB; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+
+  nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:12px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{height:44px;width:auto;display:block}
+  .logo .by{border-left:1px solid var(--line);padding-left:12px;font-size:12px;line-height:1.25;color:var(--grey);font-weight:600}
+  .logo .by b{display:block;color:var(--ink);font-size:13.5px;font-weight:800}
+  .links{display:flex;gap:24px;font-size:14.5px;font-weight:700;color:#3a3d45}
+  .links a:hover{color:var(--p)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;padding:13px 22px;border-radius:12px;cursor:pointer;border:0;font-family:inherit}
+  .btn-p{background:var(--p);color:#fff}
+  .btn-p:hover{background:var(--p-d)}
+  .btn-k{background:var(--k);color:#fff}
+  .btn-o{background:#fff;color:var(--k);border:1.5px solid var(--line)}
+  .btn-wa{background:var(--wa);color:#fff}
+  @media(max-width:900px){.links{display:none}}
+  @media(max-width:520px){.logo .by{display:none}.logo img{height:38px}nav .btn{padding:10px 14px;font-size:13.5px}}
+
+  /* corner bracket motif (from logo) */
+  .corner{position:relative}
+  .corner:after{content:"";position:absolute;right:12px;top:12px;width:22px;height:22px;border-top:5px solid var(--p);border-right:5px solid var(--p);transition:transform .35s}
+  .corner:hover:after{transform:translate(4px,-4px)}
+
+  /* HERO */
+  .hero{background:#fff;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .kick{display:inline-flex;gap:8px;align-items:center;background:var(--p-l);color:var(--p-d);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;line-height:1.04;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;color:var(--p)}
+  .hero p{color:var(--grey);font-size:17px;max-width:520px;margin:18px 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .uses{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .uses span{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;color:#3a3d45}
+
+  /* signature: gift box with locking lid + floating items */
+  .stage{position:relative;height:400px}
+  .blob{position:absolute;inset:30px 10px 10px 30px;background:var(--p-l);border-radius:36px;transform:rotate(-4deg)}
+  .box{position:absolute;left:50%;bottom:58px;width:230px;margin-left:-115px}
+  .lid{position:absolute;left:50%;width:250px;margin-left:-125px;bottom:186px;animation:lid 3.6s cubic-bezier(.5,0,.3,1) infinite}
+  @keyframes lid{0%,15%{transform:translateY(-46px) rotate(-6deg)}38%{transform:translateY(0) rotate(0)}42%{transform:translateY(3px)}46%,80%{transform:translateY(0)}100%{transform:translateY(-46px) rotate(-6deg)}}
+  .click{position:absolute;left:50%;bottom:226px;margin-left:96px;font-weight:800;font-size:13px;color:var(--p);opacity:0;animation:click 3.6s infinite}
+  @keyframes click{0%,38%{opacity:0;transform:translateY(6px)}44%{opacity:1;transform:none}70%,100%{opacity:0}}
+  .it{position:absolute}
+  .it.a{left:4%;top:40px}.it.b{right:4%;top:70px}.it.c{left:10%;bottom:40px}
+  .tag{position:absolute;right:0;bottom:16px;background:var(--k);color:#fff;border-radius:14px;padding:11px 14px;font-size:13px;font-weight:800;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  .tag small{display:block;font-weight:600;color:#bdbdc6;font-size:11.5px}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.stage{height:360px}}
+
+  /* STRIP */
+  .strip{background:var(--k);color:#fff}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+  .strip b{font-size:15px}
+  .cities{display:flex;flex-wrap:wrap;gap:8px}
+  .cities span{font-size:13px;font-weight:700;border:1px solid #33333a;border-radius:999px;padding:6px 12px}
+  .cities span.me{background:var(--p);border-color:var(--p)}
+
+  section{padding:80px 0}
+  .head{max-width:660px;margin-bottom:34px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--p);margin-bottom:10px}
+  .head h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  .head p{color:var(--grey);margin-top:12px;font-size:16px}
+  .note{font-size:12.5px;color:#8a8d96;margin-top:18px;font-style:italic}
+
+  /* KEBUTUHAN */
+  .needs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .need{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s}
+  .need:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(62,42,255,.12)}
+  .need .ic{width:50px;height:50px;border-radius:14px;background:var(--p-l);display:grid;place-items:center;margin-bottom:16px}
+  .need h3{font-size:17px;font-weight:800;margin-bottom:6px}
+  .need p{font-size:14px;color:var(--grey)}
+  @media(max-width:960px){.needs{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.needs{grid-template-columns:1fr}}
+
+  /* PAKET */
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pack{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .pack .ill{height:170px;background:linear-gradient(160deg,#f3f2ff,#e5e2ff);display:grid;place-items:center}
+  .pack .bd{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .pack h3{font-size:19px;font-weight:800}
+  .pack ul{list-style:none;display:grid;gap:6px;font-size:14px;color:#3a3d45;flex:1}
+  .pack li{display:flex;gap:8px}
+  .pack li:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--p);margin-top:8px;flex:none}
+  .pack .price{font-size:13px;color:#8a8d96;font-style:italic;border-top:1px dashed var(--line);padding-top:10px}
+  .pack a{margin-top:6px;font-weight:800;font-size:14px;color:var(--p)}
+  @media(max-width:900px){.packs{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.packs{grid-template-columns:1fr}}
+
+  /* KATEGORI */
+  .cats{display:flex;flex-wrap:wrap;gap:10px}
+  .cats a{display:inline-flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;font-size:15px;transition:.2s}
+  .cats a:hover{border-color:var(--p);color:var(--p);transform:translateY(-2px)}
+
+  /* ALUR */
+  .dark{background:var(--k);color:#fff}
+  .dark .head p{color:#a9abb4}
+  .dark .eyebrow{color:#8E80FF}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+  .step{border:1px solid #2a2a30;border-radius:16px;padding:22px;background:#18181b}
+  .step:before{counter-increment:s;content:"0" counter(s);display:block;font-size:30px;font-weight:800;color:#8E80FF;margin-bottom:10px}
+  .step h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
+  .step p{font-size:14px;color:#a9abb4}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.steps{grid-template-columns:1fr}}
+
+  /* FORM */
+  .rq{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+  .rq-l h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  .rq-l p{color:var(--grey);margin:14px 0}
+  .calc{background:var(--p);color:#fff;border-radius:18px;padding:20px;margin-top:18px}
+  .calc b{font-size:34px;font-weight:800;display:block;line-height:1.1}
+  .calc span{font-size:13.5px;color:#dcd7ff}
+  form{background:#fff;border-radius:20px;padding:26px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(17,17,17,.08);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .full{grid-column:1/-1}
+  label{font-size:13px;font-weight:800;color:#3a3d45;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fcfcfd;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--p)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{margin:0;display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;transition:.2s}
+  .chips input{width:auto;accent-color:var(--p)}
+  .chips label:has(input:checked){border-color:var(--p);background:var(--p-l);color:var(--p-d)}
+  input[type=range]{padding:0;accent-color:var(--p)}
+  @media(max-width:900px){.rq{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+  /* TOKO */
+  .stores{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .store{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .store iframe{width:100%;height:240px;border:0;display:block}
+  .store .bd{padding:20px 22px}
+  .store h3{font-size:18px;font-weight:800}
+  .store p{font-size:14px;color:var(--grey);margin:4px 0 12px}
+  .store a{font-weight:800;font-size:14px;color:var(--p)}
+  @media(max-width:800px){.stores{grid-template-columns:1fr}}
+  .contacts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .ct{border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .ct.b2b{background:var(--p);color:#fff}
+  .ct.adm{background:#fff;border:1px solid var(--line)}
+  .ct b{display:block;font-size:17px}
+  .ct span{font-size:13.5px;opacity:.8}
+  @media(max-width:800px){.contacts{grid-template-columns:1fr}}
+
+  footer{background:var(--k);color:#a9abb4;padding:44px 0 30px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer b{color:#fff}
+  footer .tm{grid-column:1/-1;font-size:12px;color:#7d808a}
+  footer .credit{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;font-size:13px;text-align:center}
+  footer .credit a{color:#F2B233;font-weight:700}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@media (prefers-reduced-motion:reduce){.lid,.click{animation:none!important}.click{display:none}}</style></head>
+<body>
+
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk LocknLock Pontianak (Nusa Megah Khatulistiwa) — bukan situs resmi.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="/nmk-locknlock-pontianak/logo.png" alt="LocknLock">
+      <span class="by"><b>Pontianak · Corporate</b>by Nusa Megah Khatulistiwa</span>
+    </a>
+    <div class="links">
+      <a href="#kebutuhan">Kebutuhan</a><a href="#paket">Paket</a><a href="#alur">Cara Pesan</a><a href="#toko">Toko</a>
+    </div>
+    <a href="#minta" class="btn btn-p">Minta Penawaran</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        Authorized Distributor LocknLock Pontianak
+      </div>
+      <h1>Hampers &amp; souvenir kantor yang <em>benar-benar dipakai.</em></h1>
+      <p>Pesanan dalam jumlah banyak untuk perusahaan, instansi, dan acara di Kalimantan Barat, diurus langsung oleh tim Nusa Megah Khatulistiwa di Pontianak.</p>
+      <div class="cta">
+        <a href="#minta" class="btn btn-p">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>
+          Minta penawaran korporat
+        </a>
+        <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%20LocknLock%20Pontianak%2C%20saya%20ingin%20tanya%20pesanan%20dalam%20jumlah%20banyak." class="btn btn-o" target="_blank" rel="noopener">Chat tim B2B</a>
+      </div>
+      <div class="uses"><span>Hampers akhir tahun</span><span>Souvenir acara</span><span>Merchandise karyawan</span><span>Kebutuhan pantry</span></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="blob"></div>
+      <svg class="it a" width="64" height="120" viewBox="0 0 64 120"><rect x="10" y="22" width="44" height="94" rx="14" fill="#111"/><rect x="14" y="6" width="36" height="20" rx="6" fill="#3E2AFF"/><rect x="18" y="50" width="28" height="4" rx="2" fill="#555"/></svg>
+      <svg class="it b" width="96" height="70" viewBox="0 0 96 70"><rect x="4" y="22" width="88" height="44" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><rect x="2" y="12" width="92" height="14" rx="5" fill="#3E2AFF"/><rect x="10" y="8" width="10" height="10" rx="2" fill="#111"/><rect x="76" y="8" width="10" height="10" rx="2" fill="#111"/></svg>
+      <svg class="it c" width="74" height="84" viewBox="0 0 74 84"><rect x="8" y="20" width="58" height="60" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><rect x="4" y="8" width="66" height="16" rx="6" fill="#111"/><path d="M20 46h34" stroke="#3E2AFF" stroke-width="4" stroke-linecap="round"/></svg>
+      <svg class="box" viewBox="0 0 230 140"><rect x="0" y="0" width="230" height="140" rx="12" fill="#111"/><rect x="103" y="0" width="24" height="140" fill="#3E2AFF"/><text x="115" y="88" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="12" fill="#fff" transform="rotate(-90 115 88)">HAMPERS</text></svg>
+      <svg class="lid" viewBox="0 0 250 46"><rect x="0" y="10" width="250" height="36" rx="10" fill="#222"/><rect x="113" y="10" width="24" height="36" fill="#3E2AFF"/><path d="M125 10c-14-14-34-12-30-2 3 8 30 2 30 2s27 6 30-2c4-10-16-12-30 2z" fill="#3E2AFF"/><rect x="8" y="28" width="10" height="14" rx="3" fill="#3E2AFF"/><rect x="232" y="28" width="10" height="14" rx="3" fill="#3E2AFF"/></svg>
+      <span class="click">klik!</span>
+      <div class="tag">Untuk pesanan banyak<small>Jalur WhatsApp B2B khusus</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <b>Jaringan toko Nusa Megah Khatulistiwa</b>
+    <div class="cities"><span class="me">Pontianak</span><span class="me">Kubu Raya</span><span>Bandung</span><span>Makassar</span><span>Bali</span><span>Medan</span></div>
+  </div>
+</div>
+
+<section id="kebutuhan">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Untuk siapa</div>
+      <h2>Satu pintu untuk pembelian dalam jumlah banyak.</h2>
+      <p>Selama ini pertanyaan pesanan besar masuk lewat DM. Halaman ini menjelaskan apa yang bisa dipesan dan bagaimana caranya, sebelum calon pembeli menghubungi.</p>
+    </div>
+    <div class="needs">
+      <div class="need corner"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E2AFF" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></div><h3>Hampers akhir tahun</h3><p>Bingkisan Natal, tahun baru, dan hari raya untuk karyawan dan relasi.</p></div>
+      <div class="need corner"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E2AFF" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg></div><h3>Souvenir acara</h3><p>Seminar, peluncuran produk, ulang tahun perusahaan, atau doorprize.</p></div>
+      <div class="need corner"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E2AFF" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7M16 14c3 0 6 2 6 5"/></svg></div><h3>Merchandise karyawan</h3><p>Tumbler atau lunch box untuk welcome kit dan program kesehatan kantor.</p></div>
+      <div class="need corner"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3E2AFF" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M8 6h.01M8 14h8"/></svg></div><h3>Kebutuhan pantry</h3><p>Container dan peralatan dapur untuk kantor, hotel, atau instansi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="paket" style="background:#fff">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Contoh paket</div>
+      <h2>Mulai dari ide paket, sesuaikan dengan anggaran.</h2>
+      <p>Contoh susunan paket dari kategori produk yang sudah dijual di toko. Isi dan harga akhir disusun tim B2B sesuai jumlah dan anggaran.</p>
+    </div>
+    <div class="packs">
+      <div class="pack">
+        <div class="ill"><svg width="140" height="110" viewBox="0 0 140 110"><rect x="20" y="24" width="36" height="80" rx="12" fill="#111"/><rect x="24" y="12" width="28" height="16" rx="5" fill="#3E2AFF"/><rect x="70" y="40" width="50" height="64" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><rect x="66" y="30" width="58" height="14" rx="5" fill="#111"/></svg></div>
+        <div class="bd"><h3>Paket Minum Harian</h3><ul><li>Tumbler atau botol</li><li>Food jar</li><li>Kartu ucapan</li></ul><div class="price">Harga per paket: disusun tim B2B</div><a href="#minta" onclick="pilih('Paket Minum Harian')">Pilih paket ini →</a></div>
+      </div>
+      <div class="pack">
+        <div class="ill"><svg width="140" height="110" viewBox="0 0 140 110"><rect x="14" y="44" width="112" height="56" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><rect x="10" y="32" width="120" height="16" rx="6" fill="#3E2AFF"/><path d="M70 48v52" stroke="#111" stroke-width="3"/><rect x="22" y="14" width="14" height="14" rx="3" fill="#111"/><rect x="104" y="14" width="14" height="14" rx="3" fill="#111"/></svg></div>
+        <div class="bd"><h3>Paket Bekal Kantor</h3><ul><li>Lunch box</li><li>Botol minum</li><li>Container kecil</li></ul><div class="price">Harga per paket: disusun tim B2B</div><a href="#minta" onclick="pilih('Paket Bekal Kantor')">Pilih paket ini →</a></div>
+      </div>
+      <div class="pack">
+        <div class="ill"><svg width="140" height="110" viewBox="0 0 140 110"><path d="M20 50h80v30a20 20 0 01-20 20H40a20 20 0 01-20-20z" fill="#111"/><rect x="14" y="42" width="92" height="10" rx="4" fill="#3E2AFF"/><path d="M100 60h30" stroke="#111" stroke-width="7" stroke-linecap="round"/><rect x="52" y="30" width="16" height="12" rx="3" fill="#111"/></svg></div>
+        <div class="bd"><h3>Paket Dapur Keluarga</h3><ul><li>Cookware</li><li>Set container</li><li>Kemasan hampers</li></ul><div class="price">Harga per paket: disusun tim B2B</div><a href="#minta" onclick="pilih('Paket Dapur Keluarga')">Pilih paket ini →</a></div>
+      </div>
+    </div>
+    <div class="head" style="margin:44px 0 16px"><h2 style="font-size:22px">Atau pilih sendiri dari kategori produk</h2></div>
+    <div class="cats">
+      <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%2C%20saya%20ingin%20tanya%20TUMBLER%20untuk%20pesanan%20jumlah%20banyak." target="_blank" rel="noopener">Tumbler</a>
+      <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%2C%20saya%20ingin%20tanya%20BOTTLE%20untuk%20pesanan%20jumlah%20banyak." target="_blank" rel="noopener">Bottle</a>
+      <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%2C%20saya%20ingin%20tanya%20LUNCH%20BOX%20untuk%20pesanan%20jumlah%20banyak." target="_blank" rel="noopener">Lunch Box</a>
+      <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%2C%20saya%20ingin%20tanya%20FOOD%20JAR%20untuk%20pesanan%20jumlah%20banyak." target="_blank" rel="noopener">Food Jar</a>
+      <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%2C%20saya%20ingin%20tanya%20CONTAINER%20untuk%20pesanan%20jumlah%20banyak." target="_blank" rel="noopener">Container</a>
+      <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%2C%20saya%20ingin%20tanya%20COOKWARE%20untuk%20pesanan%20jumlah%20banyak." target="_blank" rel="noopener">Cookware</a>
+      <a href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%2C%20saya%20ingin%20tanya%20produk%20TACTFLOW%20untuk%20pesanan%20jumlah%20banyak." target="_blank" rel="noopener">Tactflow</a>
+    </div>
+    <p class="note">Pada website final, isi paket, foto, dan harga mengikuti produk dan ketentuan asli LocknLock Pontianak (NMK).</p>
+  </div>
+</section>
+
+<section id="alur" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Cara pesan</div>
+      <h2>Empat langkah, satu kontak.</h2>
+      <p>Alur yang jelas membuat bagian pengadaan kantor lebih mudah memutuskan.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Kirim kebutuhan</h3><p>Isi formulir: jumlah penerima, jenis acara, perkiraan anggaran, dan tenggat.</p></div>
+      <div class="step"><h3>Terima usulan</h3><p>Tim B2B menyusun pilihan paket dan rincian harga.</p></div>
+      <div class="step"><h3>Konfirmasi</h3><p>Setujui isi paket, jumlah, dan jadwal pengambilan atau pengiriman.</p></div>
+      <div class="step"><h3>Siap dibagikan</h3><p>Paket disiapkan sesuai jadwal yang disepakati.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="minta">
+  <div class="wrap rq">
+    <div class="rq-l">
+      <div class="eyebrow">Permintaan penawaran</div>
+      <h2>Ceritakan kebutuhan Anda.</h2>
+      <p>Data formulir langsung tersusun rapi di WhatsApp tim B2B, jadi tidak perlu tanya-jawab berulang.</p>
+      <div class="calc"><span>Perkiraan total anggaran</span><b id="tot">Rp 15.000.000</b><span id="totx">100 paket × Rp 150.000</span></div>
+      <p class="note">Kalkulator hanya membantu perkiraan dari angka yang Anda isi, bukan harga resmi.</p>
+    </div>
+    <form onsubmit="return kirim(event)">
+      <div><label for="pr">Perusahaan / instansi</label><input id="pr" required placeholder="Nama perusahaan"></div>
+      <div><label for="nm">Nama kontak</label><input id="nm" required placeholder="Nama Anda"></div>
+      <div class="full"><label>Keperluan</label>
+        <div class="chips">
+          <label><input type="radio" name="kp" value="Hampers akhir tahun" checked> Hampers</label>
+          <label><input type="radio" name="kp" value="Souvenir acara"> Souvenir acara</label>
+          <label><input type="radio" name="kp" value="Merchandise karyawan"> Merchandise</label>
+          <label><input type="radio" name="kp" value="Kebutuhan pantry"> Pantry</label>
+        </div>
+      </div>
+      <div><label for="pk">Paket yang diminati</label><select id="pk"><option>Belum tahu, minta saran</option><option>Paket Minum Harian</option><option>Paket Bekal Kantor</option><option>Paket Dapur Keluarga</option><option>Susun sendiri</option></select></div>
+      <div><label for="jm">Jumlah paket</label><input id="jm" type="number" min="1" value="100"></div>
+      <div class="full"><label for="bg">Perkiraan anggaran per paket: <span id="bgv">Rp 150.000</span></label><input id="bg" type="range" min="50000" max="1000000" step="25000" value="150000"></div>
+      <div><label for="dl">Dibutuhkan paling lambat</label><input id="dl" type="date"></div>
+      <div><label for="kt">Kota tujuan</label><input id="kt" placeholder="cth. Pontianak"></div>
+      <div class="full"><label class="chips" style="display:block"><label><input type="checkbox" id="cs"> Tanyakan opsi kartu ucapan / logo perusahaan</label></label></div>
+      <div class="full"><label for="ct">Catatan</label><textarea id="ct" rows="2" placeholder="Permintaan khusus lainnya"></textarea></div>
+      <div class="full"><button class="btn btn-wa" style="width:100%;justify-content:center" type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+        Kirim ke tim B2B via WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="toko" style="background:#fff">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Toko di Kalimantan Barat</div>
+      <h2>Lihat dan pegang produknya langsung.</h2>
+    </div>
+    <div class="stores">
+      <div class="store">
+        <iframe loading="lazy" title="Peta LocknLock Ayani Mega Mall" src="https://www.google.com/maps?q=Ayani+Mega+Mall+Pontianak&output=embed"></iframe>
+        <div class="bd"><h3>Ayani Mega Mall, Lantai 1</h3><p>Jl. Jend. Ahmad Yani, Pontianak 78121</p><a href="https://www.google.com/maps/search/?api=1&query=Ayani+Mega+Mall+Pontianak" target="_blank" rel="noopener">Petunjuk arah →</a></div>
+      </div>
+      <div class="store">
+        <iframe loading="lazy" title="Peta LocknLock Gaia Bumi Raya City" src="https://www.google.com/maps?q=Gaia+Bumi+Raya+City+Kubu+Raya&output=embed"></iframe>
+        <div class="bd"><h3>Gaia Bumi Raya City, Lantai 1</h3><p>Kubu Raya, Kalimantan Barat</p><a href="https://www.google.com/maps/search/?api=1&query=Gaia+Bumi+Raya+City+Kubu+Raya" target="_blank" rel="noopener">Petunjuk arah →</a></div>
+      </div>
+    </div>
+    <div class="contacts">
+      <div class="ct b2b"><div><span>Pesanan jumlah banyak (B2B)</span><b>0812-8322-6868</b></div><a class="btn btn-k" href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%20LocknLock%20Pontianak." target="_blank" rel="noopener">WhatsApp B2B</a></div>
+      <div class="ct adm"><div><span>Admin toko Pontianak &amp; Kubu Raya</span><b>0823-1100-9393</b></div><a class="btn btn-o" href="https://wa.me/6282311009393?text=Halo%20admin%20LocknLock%20Pontianak." target="_blank" rel="noopener">WhatsApp Admin</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="/nmk-locknlock-pontianak/logo.png" alt="LocknLock" style="height:48px;background:#fff;border-radius:10px;padding:4px 10px;margin-bottom:12px">
+      <p><b>Authorized Distributor LocknLock Pontianak</b><br>oleh Nusa Megah Khatulistiwa</p>
+    </div>
+    <div><b>Menu</b><p style="margin-top:10px;display:grid;gap:6px"><a href="#kebutuhan">Kebutuhan</a><a href="#paket">Paket</a><a href="#minta">Minta penawaran</a><a href="#toko">Toko</a></p></div>
+    <div><b>Ikuti</b><p style="margin-top:10px;display:grid;gap:6px"><a href="https://www.instagram.com/locknlockpontianak/" target="_blank" rel="noopener">Instagram @locknlockpontianak</a><a href="https://linktr.ee/LocknlockbyNMK" target="_blank" rel="noopener">Linktree NMK</a></p></div>
+    <div class="tm">LocknLock dan Tactflow adalah merek dagang milik pemiliknya masing-masing. Pemakaian merek pada website final mengikuti ketentuan principal.</div>
+    <div class="credit">Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/6281283226868?text=Halo%20tim%20B2B%20LocknLock%20Pontianak%2C%20saya%20ingin%20tanya%20pesanan%20korporat." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+var rp=function(n){return 'Rp '+Math.round(n).toLocaleString('id-ID')};
+function hitung(){
+  var j=+document.getElementById('jm').value||0, b=+document.getElementById('bg').value;
+  document.getElementById('bgv').textContent=rp(b);
+  document.getElementById('tot').textContent=rp(j*b);
+  document.getElementById('totx').textContent=j+' paket × '+rp(b);
+}
+document.getElementById('jm').addEventListener('input',hitung);
+document.getElementById('bg').addEventListener('input',hitung);
+hitung();
+function pilih(p){ document.getElementById('pk').value=p; }
+function kirim(e){
+  e.preventDefault();
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var kp=document.querySelector('input[name=kp]:checked').value;
+  var t='Halo tim B2B LocknLock Pontianak, saya ingin minta PENAWARAN KORPORAT.\n\n'+
+    'Perusahaan: '+v('pr')+'\nKontak: '+v('nm')+'\nKeperluan: '+kp+'\nPaket: '+v('pk')+
+    '\nJumlah: '+(v('jm')||'-')+' paket\nAnggaran per paket: '+rp(+v('bg'))+
+    '\nDibutuhkan paling lambat: '+(v('dl')||'-')+'\nKota tujuan: '+(v('kt')||'-')+
+    (document.getElementById('cs').checked?'\nMohon info opsi kartu ucapan / logo perusahaan.':'')+
+    '\nCatatan: '+(v('ct')||'-');
+  window.open('https://wa.me/6281283226868?text='+encodeURIComponent(t),'_blank');
+  return false;
+}
+</script>
+<script>window.KL_ANIM={"bar":"#3E2AFF","hero":[".hero .wrap > div:first-child"],"reveal":[[".stage","rv-s"],[".head",""],[".need",""],[".pack",""],[".cats a","rv-s"],[".step",""],[".rq-l","rv-l"],["form","rv-r"],[".store",""],[".ct","rv-s"],["footer .wrap > *",""]],"float":[".it"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
