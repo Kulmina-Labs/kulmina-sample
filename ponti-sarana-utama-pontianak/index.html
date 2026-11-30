@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/ponti-sarana-utama-pontianak/logo.png">
+<title>PT Ponti Sarana Utama — Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --b:#05248A; --b-d:#031A63; --b-dd:#02113F; --b-l:#EAF0FC; --sky:#4F8BFF; --sea:#0C3FB8;
+    --ink:#0D1530; --grey:#5B6480; --line:#E1E6F2; --bg:#F6F8FD; --or:#FFB020; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em}
+
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+
+  nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:48px;height:48px;border-radius:50%;display:block;object-fit:cover}
+  .logo b{font-family:Sora;font-weight:800;font-size:16.5px;color:var(--b);line-height:1.1;display:block}
+  .logo small{display:block;font-size:11px;letter-spacing:1.6px;color:var(--grey);font-weight:600;margin-top:2px}
+  .links{display:flex;gap:24px;font-size:14.5px;font-weight:600;color:#39415c}
+  .links a:hover{color:var(--b)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:10px;cursor:pointer;border:0;font-family:inherit;white-space:nowrap}
+  .btn-b{background:var(--b);color:#fff}
+  .btn-b:hover{background:var(--b-d)}
+  .btn-or{background:var(--or);color:#1b1300}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn-wa{background:var(--wa);color:#fff}
+  @media(max-width:900px){.links{display:none}}
+  @media(max-width:520px){.logo small{display:none}.logo b{font-size:14.5px}.logo img{width:42px;height:42px}nav .btn{padding:10px 14px;font-size:13.5px}.hm{display:none}}
+
+  /* HERO */
+  .hero{background:linear-gradient(165deg,var(--b) 0%,var(--b-dd) 100%);color:#fff;position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:70px;padding-bottom:40px}
+  .kick{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;line-height:1.05}
+  .hero h1 span{color:var(--or)}
+  .hero p{color:#c8d4f2;font-size:17px;max-width:520px;margin:18px 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:14px;color:#dbe4fb}
+  .facts span{display:inline-flex;gap:8px;align-items:center}
+
+  /* signature: route map + ship on waves */
+  .routes{position:relative;min-height:360px}
+  .routes svg{width:100%;height:auto}
+  .dash{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-28}}
+  .ping{transform-origin:center;transform-box:fill-box;animation:ping 2.2s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+  .sea{position:relative;height:110px;margin-top:-20px;overflow:hidden}
+  .wave{position:absolute;left:0;width:200%;height:60px;bottom:0;background-repeat:repeat-x;animation:wave 9s linear infinite}
+  .wave.w1{bottom:20px;opacity:.35;animation-duration:13s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E%3Cpath d='M0 30 Q50 10 100 30 T200 30 V60 H0Z' fill='%234F8BFF'/%3E%3C/svg%3E")}
+  .wave.w2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E%3Cpath d='M0 30 Q50 14 100 30 T200 30 V60 H0Z' fill='%23F6F8FD'/%3E%3C/svg%3E")}
+  @keyframes wave{to{transform:translateX(-50%)}}
+  .ship{position:absolute;bottom:52px;left:-160px;animation:sail 22s linear infinite}
+  .ship svg{animation:bob 3s ease-in-out infinite}
+  @keyframes sail{to{left:105%}}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.routes{min-height:0}}
+
+  section{padding:80px 0}
+  .head{max-width:660px;margin-bottom:34px}
+  .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--sea);margin-bottom:10px}
+  .head h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.1;color:var(--b-dd)}
+  .head p{color:var(--grey);margin-top:12px;font-size:16px}
+  .note{font-size:12.5px;color:#8a92ab;margin-top:18px;font-style:italic}
+
+  /* LAYANAN */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+  .sv:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(5,36,138,.12)}
+  .sv .ic{width:54px;height:54px;border-radius:14px;background:var(--b-l);display:grid;place-items:center;margin-bottom:16px}
+  .sv h3{font-size:19px;font-weight:700;margin-bottom:6px;color:var(--b-dd)}
+  .sv p{font-size:14.5px;color:var(--grey);margin-bottom:12px}
+  .sv a{font-size:14px;font-weight:700;color:var(--b)}
+  .sv .tag{position:absolute;right:16px;top:16px;font-size:11px;font-weight:700;color:#8a92ab;border:1px dashed #c7cee0;border-radius:999px;padding:3px 9px}
+  @media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+  /* GROUP */
+  .group{background:#fff}
+  .gg{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+  .units{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .unit{border:1.5px dashed #c7cee0;border-radius:16px;padding:20px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+  .unit b{font-family:Sora;font-size:16px;color:var(--b-dd)}
+  .unit span{font-size:13px;color:var(--grey)}
+  .unit.hq{border-style:solid;border-color:var(--b);background:var(--b);color:#fff}
+  .unit.hq b{color:#fff}.unit.hq span{color:#c8d4f2}
+  @media(max-width:860px){.gg{grid-template-columns:1fr}}
+
+  /* ALUR */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+  .steps:before{content:"";position:absolute;left:8%;right:8%;top:28px;border-top:2px dashed #b9c6e8}
+  .st{text-align:center;position:relative}
+  .st .n{width:56px;height:56px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-family:Sora;font-weight:800;font-size:19px;box-shadow:0 0 0 6px var(--bg)}
+  .st h3{font-size:16.5px;font-weight:700;margin-bottom:4px;color:var(--b-dd)}
+  .st p{font-size:14px;color:var(--grey)}
+  @media(max-width:760px){.steps{grid-template-columns:1fr 1fr;row-gap:28px}.steps:before{display:none}}
+
+  /* FORM */
+  .quote{background:var(--b-l)}
+  .qg{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+  .qg-l h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.1;color:var(--b-dd)}
+  .qg-l p{color:var(--grey);margin:14px 0}
+  .qg-l ul{list-style:none;display:grid;gap:10px;margin-top:16px}
+  .qg-l li{display:flex;gap:10px;font-size:14.5px}
+  form{background:#fff;border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(5,36,138,.12);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .full{grid-column:1/-1}
+  label{font-size:13px;font-weight:700;color:#39415c;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcff;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--b)}
+  .route{display:grid;grid-template-columns:1fr 36px 1fr;gap:8px;align-items:end}
+  .swap{height:44px;border:0;border-radius:10px;background:var(--b-l);color:var(--b);cursor:pointer;font-size:18px}
+  @media(max-width:900px){.qg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+  /* KONTAK */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+  .row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-of-type{border-bottom:0}
+  .row .ic{width:40px;height:40px;flex:none;border-radius:10px;background:var(--b-l);display:grid;place-items:center}
+  .row b{display:block;font-size:14.5px}
+  .row span{font-size:14px;color:var(--grey)}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:400px}
+  .map iframe{width:100%;height:100%;min-height:400px;border:0;display:block}
+  @media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+  footer{background:var(--b-dd);color:#a9b6d8;padding:44px 0 30px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer b{color:#fff}
+  footer .credit{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px;text-align:center}
+  footer .credit a{color:#F2B233;font-weight:700}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@media (prefers-reduced-motion:reduce){.dash,.ping,.wave,.ship,.ship svg{animation:none!important}.ship{left:30%}}</style></head>
+<body>
+
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk PT Ponti Sarana Utama — bukan situs resmi.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="/ponti-sarana-utama-pontianak/logo.png" alt="Logo PT Ponti Sarana Utama">
+      <span><b>PT Ponti Sarana Utama</b><small>SHIPPING &amp; LOGISTICS · PONTIANAK</small></span>
+    </a>
+    <div class="links">
+      <a href="#layanan">Layanan</a><a href="#grup">Grup</a><a href="#alur">Cara Kerja</a><a href="#kontak">Kontak</a>
+    </div>
+    <a href="#penawaran" class="btn btn-b"><span class="hm">Minta </span>Penawaran</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Berkantor di Jl. Tanjung Pura, Pontianak
+      </div>
+      <h1>Shipping &amp; logistik <span>dari Pontianak</span>, untuk usaha Anda.</h1>
+      <p>PT Ponti Sarana Utama melayani kebutuhan pengiriman dan logistik dari Kalimantan Barat. Ceritakan barang dan rutenya, tim kami siapkan penawarannya.</p>
+      <div class="cta">
+        <a href="#penawaran" class="btn btn-or">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          Minta penawaran pengiriman
+        </a>
+        <a href="https://wa.me/628125622888?text=Halo%20PT%20Ponti%20Sarana%20Utama%2C%20saya%20ingin%20konsultasi%20pengiriman." class="btn btn-o" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+      <div class="facts">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Kantor pusat di Pontianak</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jam kantor sampai 17.00</span>
+      </div>
+    </div>
+    <div class="routes" aria-hidden="true">
+      <svg viewBox="0 0 420 330">
+        <g fill="rgba(255,255,255,.07)"><path d="M40 70c40-30 110-40 150-10s20 80-20 100-110 10-130-20-20-50 0-70z"/><path d="M250 40c50-10 110 10 130 50s-10 80-60 90-90-20-100-60 0-70 30-80z"/><path d="M180 220c40-20 110-10 140 20s0 70-50 70-110-20-120-50 0-30 30-40z"/></g>
+        <g fill="none" stroke="#FFB020" stroke-width="2.5" stroke-linecap="round">
+          <path class="dash" d="M120 130 C 180 60, 260 60, 320 100"/>
+          <path class="dash" d="M120 130 C 160 200, 220 240, 260 250"/>
+          <path class="dash" d="M120 130 C 80 180, 60 230, 70 270"/>
+        </g>
+        <circle class="ping" cx="120" cy="130" r="10" fill="#FFB020"/>
+        <circle cx="120" cy="130" r="8" fill="#FFB020" stroke="#fff" stroke-width="3"/>
+        <g fill="#fff"><circle cx="320" cy="100" r="6"/><circle cx="260" cy="250" r="6"/><circle cx="70" cy="270" r="6"/></g>
+        <rect x="74" y="96" width="92" height="24" rx="12" fill="#fff"/>
+        <text x="120" y="112" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="11" fill="#05248A">PONTIANAK</text>
+        <text x="320" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#c8d4f2">Rute tujuan</text>
+        <text x="270" y="276" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#c8d4f2">Rute tujuan</text>
+        <text x="70" y="294" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#c8d4f2">Rute tujuan</text>
+      </svg>
+    </div>
+  </div>
+  <div class="sea" aria-hidden="true">
+    <div class="wave w1"></div>
+    <div class="ship"><svg width="150" height="70" viewBox="0 0 150 70"><rect x="38" y="6" width="22" height="18" fill="#FFB020"/><rect x="62" y="10" width="22" height="14" fill="#4F8BFF"/><rect x="86" y="6" width="22" height="18" fill="#fff"/><rect x="110" y="14" width="16" height="10" fill="#FFB020"/><path d="M8 26h138l-16 26H22z" fill="#fff"/><path d="M22 52h108" stroke="#05248A" stroke-width="3"/><rect x="18" y="0" width="14" height="26" fill="#fff"/><rect x="21" y="4" width="8" height="5" fill="#05248A"/></svg></div>
+    <div class="wave w2"></div>
+  </div>
+</header>
+
+<section id="layanan">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Layanan</div>
+      <h2>Jelaskan sekali di website, tidak perlu ditanya berulang.</h2>
+      <p>Calon klien langsung tahu apa yang dikerjakan PT Ponti Sarana Utama, dan bisa meminta penawaran sesuai layanan yang dibutuhkan.</p>
+    </div>
+    <div class="svc">
+      <div class="sv"><span class="tag">contoh</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="1.8"><path d="M2 17l2 4h16l2-4H2zM5 17V9h14v8M9 9V5h6v4"/></svg></div><h3>Shipping</h3><p>Pengiriman barang dari dan ke Pontianak.</p><a href="https://wa.me/628125622888?text=Halo%20PT%20Ponti%20Sarana%20Utama%2C%20saya%20ingin%20tanya%20layanan%20SHIPPING." target="_blank" rel="noopener">Tanya layanan →</a></div>
+      <div class="sv"><span class="tag">contoh</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="1.8"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Logistik &amp; distribusi</h3><p>Pengaturan pengiriman barang usaha sampai ke tujuan.</p><a href="https://wa.me/628125622888?text=Halo%20PT%20Ponti%20Sarana%20Utama%2C%20saya%20ingin%20tanya%20layanan%20LOGISTIK." target="_blank" rel="noopener">Tanya layanan →</a></div>
+      <div class="sv"><span class="tag">contoh</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>Layanan lainnya</h3><p>Diisi sesuai layanan resmi PT Ponti Sarana Utama.</p><a href="https://wa.me/628125622888?text=Halo%20PT%20Ponti%20Sarana%20Utama%2C%20saya%20ingin%20tanya%20layanan%20Anda." target="_blank" rel="noopener">Tanya layanan →</a></div>
+    </div>
+    <p class="note">Pada website final, isi mengikuti data asli PT Ponti Sarana Utama.</p>
+  </div>
+</section>
+
+<section id="grup" class="group">
+  <div class="wrap gg">
+    <div class="head" style="margin-bottom:0">
+      <div class="eyebrow">Ponti Sarana Utama Group</div>
+      <h2>Satu grup, satu pintu informasi.</h2>
+      <p>Kalau grup memiliki beberapa unit usaha, semuanya bisa dikenalkan di satu website: bidang masing-masing, kontak, dan lokasinya. Klien dan mitra langsung paham skala grup.</p>
+    </div>
+    <div class="units">
+      <div class="unit hq"><b>PT Ponti Sarana Utama</b><span>Shipping &amp; logistics · Kantor pusat Pontianak</span></div>
+      <div class="unit"><b>Unit usaha</b><span>Diisi sesuai data grup</span></div>
+      <div class="unit"><b>Unit usaha</b><span>Diisi sesuai data grup</span></div>
+      <div class="unit"><b>Mitra &amp; klien</b><span>Diisi sesuai data grup</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="alur">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Cara kerja</div><h2>Dari permintaan sampai barang tiba.</h2></div>
+    <div class="steps">
+      <div class="st"><div class="n">1</div><h3>Kirim detail</h3><p>Asal, tujuan, jenis barang, dan perkiraan volume.</p></div>
+      <div class="st"><div class="n">2</div><h3>Terima penawaran</h3><p>Tim menyiapkan rute, jadwal, dan biaya.</p></div>
+      <div class="st"><div class="n">3</div><h3>Pengiriman</h3><p>Barang diproses dan dikirim sesuai jadwal.</p></div>
+      <div class="st"><div class="n">4</div><h3>Barang tiba</h3><p>Konfirmasi penerimaan di tujuan.</p></div>
+    </div>
+    <p class="note">Alur contoh. Pada website final, isi mengikuti prosedur asli PT Ponti Sarana Utama.</p>
+  </div>
+</section>
+
+<section id="penawaran" class="quote">
+  <div class="wrap qg">
+    <div class="qg-l">
+      <div class="eyebrow">Permintaan penawaran</div>
+      <h2>Minta penawaran pengiriman dalam satu pesan.</h2>
+      <p>Isi detail pengiriman, lalu kirim ke WhatsApp. Semua informasi penting sudah tersusun rapi sejak pesan pertama.</p>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>Untuk perusahaan, distributor, dan pemilik usaha</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>Biaya disampaikan setelah detail diterima</li>
+      </ul>
+    </div>
+    <form onsubmit="return kirim(event)">
+      <div><label for="nm">Nama</label><input id="nm" required placeholder="Nama Anda"></div>
+      <div><label for="pr">Perusahaan</label><input id="pr" placeholder="Nama perusahaan"></div>
+      <div class="full"><label>Rute</label>
+        <div class="route"><input id="as" required placeholder="Kota asal" value="Pontianak"><button type="button" class="swap" onclick="tukar()" aria-label="Tukar asal dan tujuan">⇄</button><input id="tj" required placeholder="Kota tujuan"></div>
+      </div>
+      <div><label for="jb">Jenis barang</label><input id="jb" placeholder="cth. bahan bangunan"></div>
+      <div><label for="vl">Perkiraan berat / volume</label><input id="vl" placeholder="cth. 2 ton / 1 kontainer"></div>
+      <div><label for="jd">Rencana kirim</label><input id="jd" type="date"></div>
+      <div><label for="fr">Frekuensi</label><select id="fr"><option>Sekali kirim</option><option>Rutin (mingguan)</option><option>Rutin (bulanan)</option></select></div>
+      <div class="full"><label for="ct">Catatan</label><textarea id="ct" rows="2" placeholder="Kebutuhan khusus lainnya"></textarea></div>
+      <div class="full"><button class="btn btn-wa" style="width:100%;justify-content:center" type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+        Kirim permintaan via WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Kontak &amp; kantor</div><h2>Kantor kami di Jl. Tanjung Pura.</h2></div>
+    <div class="contact">
+      <div class="card">
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Alamat</b><span>Jl. Tanjung Pura No. 247, Benua Melayu Darat, Pontianak Selatan, Kota Pontianak</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div><div><b>Kontak</b><span>Andy Setiawan Tai</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div><div><b>WhatsApp</b><span>0812-5622-888</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#05248A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Jam kantor</b><span>Tutup pukul 17.00 · hari kerja diisi sesuai jadwal resmi</span></div></div>
+        <a class="btn btn-wa" style="margin-top:10px" href="https://wa.me/628125622888?text=Halo%20PT%20Ponti%20Sarana%20Utama." target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Peta PT Ponti Sarana Utama" src="https://www.google.com/maps?q=PT.+Ponti+Sarana+Utama,+Jl.+Tanjung+Pura+No.247+Pontianak&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:12px"><img src="/ponti-sarana-utama-pontianak/logo.png" alt="PT Ponti Sarana Utama"><span><b>PT Ponti Sarana Utama</b></span></div>
+      <p>Shipping and logistics company. Pontianak, Kalimantan Barat.</p>
+    </div>
+    <div><b>Menu</b><p style="margin-top:10px;display:grid;gap:6px"><a href="#layanan">Layanan</a><a href="#grup">Grup</a><a href="#penawaran">Minta penawaran</a><a href="#kontak">Kontak</a></p></div>
+    <div><b>Kontak</b><p style="margin-top:10px">Jl. Tanjung Pura No. 247, Pontianak<br>WA 0812-5622-888</p></div>
+    <div class="credit">Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/628125622888?text=Halo%20PT%20Ponti%20Sarana%20Utama%2C%20saya%20ingin%20konsultasi%20pengiriman." target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+
+<script>
+function tukar(){var a=document.getElementById('as'),b=document.getElementById('tj'),t=a.value;a.value=b.value;b.value=t;}
+function kirim(e){
+  e.preventDefault();
+  var v=function(id){return (document.getElementById(id).value||'').trim()};
+  var t='Halo PT Ponti Sarana Utama, saya ingin minta PENAWARAN PENGIRIMAN.\n\nNama: '+v('nm')+'\nPerusahaan: '+(v('pr')||'-')+'\nRute: '+v('as')+' → '+v('tj')+'\nJenis barang: '+(v('jb')||'-')+'\nBerat/volume: '+(v('vl')||'-')+'\nRencana kirim: '+(v('jd')||'-')+'\nFrekuensi: '+v('fr')+'\nCatatan: '+(v('ct')||'-');
+  window.open('https://wa.me/628125622888?text='+encodeURIComponent(t),'_blank');
+  return false;
+}
+</script>
+<script>window.KL_ANIM={"bar":"#FFB020","hero":[".hero .wrap > div:first-child"],"reveal":[[".routes","rv-s"],[".head",""],[".sv",""],[".unit","rv-s"],[".st",""],[".qg-l","rv-l"],["form","rv-r"],[".card","rv-l"],[".map","rv-r"],["footer .wrap > *",""]],"float":[]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
