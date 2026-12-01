@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/borneo-grafisindo-pontianak/logo.jpg">
+<title>Borneo Grafisindo — Percetakan &amp; Digital Printing Pontianak · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--y:#F5D000;--y-d:#E0B800;--k:#141414;--r:#E03030;--c:#00A3E0;--m:#E6007E;--paper:#FFFDF5;--grey:#5E5A4E;--line:#EDE6CC;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Archivo,system-ui,sans-serif;color:var(--k);background:var(--paper);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:var(--k);color:#fff}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+  .brand small{display:block;font-weight:500;font-size:12px;color:#BDB8A6}
+  .links{display:flex;gap:22px;font-size:14px;font-weight:600}
+  .links a:hover{color:var(--y)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:700;font-size:14px;border:2px solid var(--k);cursor:pointer;transition:.2s}
+  .btn-k{background:var(--k);color:var(--y)}.btn-k:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--r)}
+  .btn-y{background:var(--y);color:var(--k)}.btn-y:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #fff}
+  .btn-w{background:#fff;color:var(--k)}.btn-w:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--k)}
+  .btn-wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+  .btn svg{width:18px;height:18px}
+
+  .hero{background:var(--y);position:relative;overflow:hidden;border-bottom:3px solid var(--k)}
+  .hero:before{content:"";position:absolute;inset:0;opacity:.12;background-image:radial-gradient(var(--k) 1.6px,transparent 1.8px);background-size:14px 14px;animation:ht 18s linear infinite}
+  @keyframes ht{to{background-position:140px 140px}}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;padding:72px 20px 84px}
+  .tag{display:inline-block;background:var(--k);color:var(--y);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:6px}
+  .hero h1{font-size:70px;margin:18px 0 16px}
+  .hero h1 em{font-style:normal;background:var(--k);color:var(--y);padding:0 10px;border-radius:8px}
+  .hero p{font-size:18px;max-width:520px;color:#2B2716}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .open{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:#fff;border:2px solid var(--k);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
+  .dot{width:10px;height:10px;border-radius:50%;background:#1FA64A;box-shadow:0 0 0 0 rgba(31,166,74,.5);animation:pl 1.8s infinite}
+  .dot.off{background:var(--r);animation:none}
+  @keyframes pl{70%{box-shadow:0 0 0 9px rgba(31,166,74,0)}}
+
+  /* printer animation */
+  .printer{width:100%;max-width:440px;display:block;margin:0 auto}
+  .sheet{animation:feed 4s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes feed{0%{transform:translateY(-110px)}55%,85%{transform:translateY(0)}100%{transform:translateY(24px);opacity:0}}
+  .cm{animation:bar 4s steps(1) infinite}
+  @keyframes bar{0%,20%{opacity:0}21%,100%{opacity:1}}
+  .ink{animation:drop 2.8s ease-in infinite;transform-box:fill-box}
+  .ink.b{animation-delay:-.7s}.ink.c{animation-delay:-1.4s}.ink.d{animation-delay:-2.1s}
+  @keyframes drop{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.hero:before,.sheet,.ink,.dot{animation:none}}
+
+  section{padding:84px 0}
+  .head{max-width:660px;margin-bottom:36px}
+  .head .k{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:3px solid var(--y)}
+  .head h2{font-size:48px;margin:12px 0 12px}
+  .head p{color:var(--grey)}
+  .note{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:18px}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .filters button{padding:9px 16px;border-radius:999px;border:2px solid var(--k);background:#fff;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--k);color:var(--y)}
+  .cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .pc{background:#fff;border:2px solid var(--k);border-radius:14px;overflow:hidden;transition:.2s}
+  .pc:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--y)}
+  .pc .im{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:2px solid var(--k)}
+  .pc .im svg{width:58px;height:58px}
+  .pc .t{padding:14px 16px 16px}
+  .pc h3{font-size:19px;margin-bottom:4px}
+  .pc p{font-size:13.5px;color:var(--grey);margin-bottom:10px}
+  .pc a{font-size:13px;font-weight:700;border-bottom:2px solid var(--y)}
+  .pc[hidden]{display:none}
+
+  .order{background:var(--k);color:#fff}
+  .order .head h2{color:var(--y)}.order .head p{color:#CFCAB6}
+  .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+  .tips{display:grid;gap:12px}
+  .tips div{display:flex;gap:14px;align-items:flex-start;background:#222;border:1px solid #333;border-radius:12px;padding:16px}
+  .tips b{font-family:"Archivo Black",sans-serif;font-weight:400;color:var(--k);background:var(--y);min-width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
+  .tips span{font-size:14.5px;color:#E6E1CC}
+  form{background:#fff;color:var(--k);border:2px solid var(--y);border-radius:16px;padding:28px}
+  form h3{font-size:26px;margin-bottom:6px}
+  form label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:var(--paper)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .admins{display:flex;gap:8px;flex-wrap:wrap}
+  .admins label{margin:0;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+  .admins input{width:auto}
+  form .btn{width:100%;margin-top:18px}
+
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+  .cl{display:grid;gap:12px}
+  .cl>a,.cl>div{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--k);border-radius:12px;padding:16px}
+  .cl svg{width:22px;height:22px;flex:none}
+  .hours{margin-top:4px;font-size:14px;color:var(--grey)}
+  .map{border-radius:14px;overflow:hidden;min-height:360px;border:2px solid var(--k)}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0}
+
+  footer{background:var(--y);border-top:3px solid var(--k);padding:30px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{width:44px;height:44px;border-radius:10px}
+  footer a{font-weight:700;text-decoration:underline}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.order .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+    .cat{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .printer{max-width:300px}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:44px}.head h2{font-size:36px}
+    .hero .wrap{padding:44px 20px 56px}
+    .row{grid-template-columns:1fr}
+    .brand small{display:none}
+    nav .btn{padding:10px 14px}
+    nav .btn .hm{display:none}
+    .cat{gap:12px}
+    .pc .t{padding:12px}
+    .pc h3{font-size:16px}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Borneo Grafisindo — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="/borneo-grafisindo-pontianak/logo.jpg" alt="Borneo Grafisindo"><span>Borneo Grafisindo<small>Percetakan &amp; digital printing Pontianak</small></span></a>
+  <div class="links"><a href="#produk">Produk</a><a href="#order">Cara Order</a><a href="#kontak">Lokasi</a></div>
+  <a class="btn btn-y" href="#order"><span class="hm">Minta&nbsp;</span>Penawaran</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Percetakan · Digital Printing · Merchandise</span>
+    <h1>Cetak apa saja, <em>rapi</em> &amp; sesuai brand Anda.</h1>
+    <p>Dari kalender, lanyard, dan plakat sampai tumbler, goodie bag, dan baju custom — untuk kantor, sekolah, acara, dan usaha di Pontianak.</p>
+    <div class="cta">
+      <a class="btn btn-k" href="#produk">Lihat produk</a>
+      <a class="btn btn-w" href="#order">Minta penawaran</a>
+    </div>
+    <div class="open"><span class="dot" id="dot"></span><span id="st">Senin–Sabtu · 08.20–17.20 WIB</span></div>
+  </div>
+  <svg class="printer" viewBox="0 0 400 340" aria-hidden="true">
+    <g class="sheet">
+      <rect x="110" y="120" width="180" height="150" rx="4" fill="#fff" stroke="#141414" stroke-width="3"/>
+      <rect x="130" y="140" width="140" height="56" rx="3" fill="#F5D000"/>
+      <text x="200" y="176" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="22" fill="#141414">BORNEO</text>
+      <rect x="130" y="208" width="100" height="8" rx="4" fill="#141414" opacity=".8"/>
+      <rect x="130" y="224" width="140" height="6" rx="3" fill="#141414" opacity=".25"/>
+      <g class="cm"><rect x="130" y="244" width="35" height="12" fill="#00A3E0"/><rect x="165" y="244" width="35" height="12" fill="#E6007E"/><rect x="200" y="244" width="35" height="12" fill="#F5D000"/><rect x="235" y="244" width="35" height="12" fill="#141414"/></g>
+    </g>
+    <rect x="50" y="40" width="300" height="96" rx="14" fill="#141414"/>
+    <rect x="80" y="112" width="240" height="14" rx="7" fill="#333"/>
+    <circle cx="300" cy="70" r="8" fill="#1FA64A"/><circle cx="276" cy="70" r="8" fill="#E03030"/>
+    <rect x="76" y="62" width="120" height="16" rx="4" fill="#F5D000"/>
+    <circle class="ink" cx="150" cy="30" r="7" fill="#00A3E0"/>
+    <circle class="ink b" cx="180" cy="30" r="7" fill="#E6007E"/>
+    <circle class="ink c" cx="210" cy="30" r="7" fill="#F5D000" stroke="#141414" stroke-width="1.5"/>
+    <circle class="ink d" cx="240" cy="30" r="7" fill="#141414"/>
+  </svg>
+</div></header>
+
+<section id="produk"><div class="wrap">
+  <div class="head"><span class="k">Produk</span><h2>Semua kebutuhan cetak, satu tempat.</h2><p>Pilih kategori, lalu tanyakan bahan, ukuran, minimum order, dan harga langsung ke admin.</p></div>
+  <div class="filters" id="fl"><button class="on" data-f="all">Semua</button><button data-f="kantor">Kantor &amp; event</button><button data-f="merch">Merchandise</button><button data-f="usaha">Usaha &amp; kafe</button></div>
+  <div class="cat" id="cat"></div>
+  <p class="note">Pada website final, isi mengikuti foto dan produk asli Borneo Grafisindo.</p>
+</div></section>
+
+<section id="order" class="order"><div class="wrap">
+  <div>
+    <div class="head" style="margin-bottom:22px"><span class="k" style="border-color:var(--y)">Cara order</span><h2>Order lebih cepat, tanpa bolak-balik chat.</h2><p>Isi detail di formulir — pesan WhatsApp tersusun otomatis untuk admin.</p></div>
+    <div class="tips">
+      <div><b>1</b><span>Pilih produk dan perkirakan jumlahnya.</span></div>
+      <div><b>2</b><span>Siapkan file desain (atau minta dibantu desain), lalu kirim lewat WhatsApp.</span></div>
+      <div><b>3</b><span>Admin mengirim penawaran dan estimasi waktu pengerjaan.</span></div>
+      <div><b>4</b><span>Setelah desain dan penawaran disetujui, pesanan diproses.</span></div>
+    </div>
+  </div>
+  <form id="of">
+    <h3>Formulir order</h3>
+    <div class="row"><div><label>Nama / instansi</label><input id="on" required placeholder="Mis. SMA / kantor / usaha"></div><div><label>Produk</label><select id="op"></select></div></div>
+    <div class="row"><div><label>Jumlah</label><input id="oq" type="number" min="1" placeholder="Mis. 100" required></div><div><label>Dibutuhkan tanggal</label><input id="od" type="date"></div></div>
+    <label>Ukuran / bahan / warna</label><input id="os" placeholder="Mis. A5, art paper, full color">
+    <label>File desain</label>
+    <select id="of2"><option>Sudah ada, akan saya kirim di chat</option><option>Belum ada, minta dibantu desain</option></select>
+    <label>Kirim ke admin</label>
+    <div class="admins"><label><input type="radio" name="ad" value="6282250965219" checked> Admin Lita</label><label><input type="radio" name="ad" value="6282154380762"> Admin Aurie</label></div>
+    <label>Catatan</label><textarea id="oc" rows="3" placeholder="Logo, teks, atau referensi desain"></textarea>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Kirim ke WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="kontak" class="contact"><div class="wrap">
+  <div>
+    <div class="head"><span class="k">Lokasi &amp; kontak</span><h2>Mampir ke toko kami.</h2></div>
+    <div class="cl">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Jl. Wonobaru No. B3–B4, Pontianak<span class="hours" style="display:block">Senin–Sabtu, 08.20–17.20 WIB</span></span></div>
+      <a href="https://wa.me/6282250965219" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Admin Lita · 0822-5096-5219</a>
+      <a href="https://wa.me/6282154380762" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Admin Aurie · 0821-5438-0762</a>
+      <a href="https://www.instagram.com/borneo_grafisindo/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@borneo_grafisindo</a>
+    </div>
+  </div>
+  <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=Borneo+Grafisindo+Jl.+Wonobaru+Pontianak&output=embed" title="Peta Borneo Grafisindo"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center"><img src="/borneo-grafisindo-pontianak/logo.jpg" alt="Borneo Grafisindo"><div><b>Borneo Grafisindo</b><br>Percetakan &amp; digital printing · Pontianak</div></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6282250965219?text=Halo%20Borneo%20Grafisindo%2C%20saya%20mau%20tanya%20cetak." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+const ic={
+ cup:'<path d="M7 3h10l-1 18H8z"/><path d="M7 7h10"/>',bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',pin:'<circle cx="12" cy="10" r="6"/><path d="M12 16v6"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ lan:'<path d="M6 2l6 10 6-10"/><rect x="8" y="12" width="8" height="10" rx="1"/>',pl:'<path d="M8 3h8l-1 12H9z"/><path d="M6 21h12M10 15v6M14 15v6"/>',tab:'<rect x="4" y="8" width="16" height="10" rx="2"/><path d="M9 13h6"/>',shirt:'<path d="M8 3 3 7l3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
+ menu:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/>',fan:'<path d="M12 20 4 8a10 10 0 0 1 16 0z"/><path d="M12 20V10"/>',pen:'<path d="M15 3l6 6L9 21H3v-6z"/>',map:'<path d="M3 6h7l2 2h9v12H3z"/>'};
+const P=[['Tumbler & Mug','Cetak/grafir logo atau desain custom.','merch','cup','#F5D000'],['Goodie Bag','Spunbond & tas custom untuk acara dan promosi.','merch','bag','#fff'],['Ganci & Pin','Gantungan kunci dan pin custom.','merch','pin','#FFE9E9'],['Kalender','Kalender meja dan dinding untuk perusahaan.','kantor','cal','#fff'],
+['Lanyard Custom','Tali ID card dengan logo instansi.','kantor','lan','#E6F6FD'],['Plakat','Plakat penghargaan dan kenang-kenangan.','kantor','pl','#F5D000'],['Map Custom','Map dokumen untuk meeting dan presentasi.','kantor','map','#fff'],['Pulpen Custom','Pulpen dengan logo untuk souvenir.','merch','pen','#FDE6F2'],
+['Baju Custom','Kaos dan seragam dengan desain sendiri.','merch','shirt','#fff'],['Nomor Meja','Nomor meja untuk restoran dan kafe.','usaha','tab','#E6F6FD'],['Menu Makanan','Cetak menu untuk usaha kuliner.','usaha','menu','#F5D000'],['Kipas Tangan','Kipas custom untuk acara dan promosi.','usaha','fan','#FFE9E9']];
+const cat=document.getElementById('cat'),op=document.getElementById('op');
+cat.innerHTML=P.map(p=>`<div class="pc" data-c="${p[2]}"><div class="im" style="background:${p[4]}"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" stroke-linejoin="round">${ic[p[3]]}</svg></div><div class="t"><h3>${p[0]}</h3><p>${p[1]}</p><a href="https://wa.me/6282250965219?text=${encodeURIComponent('Halo Borneo Grafisindo, saya mau tanya harga '+p[0]+'.')}" target="_blank">Tanya harga →</a></div></div>`).join('');
+op.innerHTML=P.map(p=>`<option>${p[0]}</option>`).join('')+'<option>Lainnya</option>';
+document.querySelectorAll('#fl button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#fl button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('.pc').forEach(c=>c.hidden=!(f==='all'||c.dataset.c===f));}));
+(function(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));const d=n.getDay(),m=n.getHours()*60+n.getMinutes();const open=d>=1&&d<=6&&m>=500&&m<1040;
+document.getElementById('dot').classList.toggle('off',!open);document.getElementById('st').textContent=(open?'Sedang buka':'Sedang tutup')+' · Senin–Sabtu 08.20–17.20 WIB';})();
+document.getElementById('of').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const ad=document.querySelector('input[name=ad]:checked').value;
+const t=`Halo Borneo Grafisindo, saya mau order.\n\nNama/instansi: ${v('on')}\nProduk: ${v('op')}\nJumlah: ${v('oq')}\nDibutuhkan: ${v('od')||'-'}\nUkuran/bahan: ${v('os')||'-'}\nFile desain: ${v('of2')}\nCatatan: ${v('oc')||'-'}`;
+window.open('https://wa.me/'+ad+'?text='+encodeURIComponent(t),'_blank');});
+</script>
+<script>window.KL_ANIM={"bar": "#141414", "hero": [".hero .tag", ".hero h1", ".hero p", ".hero .cta", ".hero .open", ".printer"], "reveal": [[".head", ""], [".filters", ""], [".pc", "rv-s"], [".tips", "rv-l"], ["form", "rv-r"], [".cl", "rv-l"], [".map", "rv-r"]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
