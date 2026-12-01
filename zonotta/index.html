@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/zonotta/logo.png">
+<title>Zonotta — Smart Furniture for Smarter Living · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--k:#111;--sand:#E9E1D3;--clay:#C9A886;--clay-d:#8E6B4C;--bg:#FAF8F4;--grey:#6B6760;--line:#E6E0D6;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Sora,system-ui,sans-serif;color:var(--k);background:var(--bg);line-height:1.65;font-weight:400}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+  nav img{height:30px}
+  .links{display:flex;gap:28px;font-size:14px}
+  .links a:hover{color:var(--clay-d)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:14px;border:1.5px solid var(--k);cursor:pointer;transition:.2s;font-family:inherit;background:none}
+  .btn-k{background:var(--k);color:#fff}.btn-k:hover{background:#333}
+  .btn-o:hover{background:var(--k);color:#fff}
+  .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:70px 22px 80px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay-d);font-weight:600}
+  .hero h1{font-size:64px;margin:16px 0 18px;font-weight:700}
+  .hero h1 span{color:var(--clay-d);font-weight:300}
+  .hero p{font-size:17px;color:var(--grey);max-width:480px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .hash{margin-top:28px;font-size:14px;color:var(--grey)}
+  .hash b{color:var(--k)}
+
+  /* transforming sofa */
+  .room{background:var(--sand);border-radius:28px;aspect-ratio:1.1/1;position:relative;overflow:hidden}
+  .room svg{position:absolute;inset:0;width:100%;height:100%}
+  .back{animation:recline 6s ease-in-out infinite;transform-origin:150px 250px;transform-box:view-box}
+  @keyframes recline{0%,35%{transform:rotate(0)}50%,85%{transform:rotate(-62deg)}100%{transform:rotate(0)}}
+  .ext{animation:slide 6s ease-in-out infinite}
+  @keyframes slide{0%,35%{transform:translateX(0)}50%,85%{transform:translateX(90px)}100%{transform:translateX(0)}}
+  .lbl{animation:lb 6s ease-in-out infinite}
+  .lbl.b{animation-name:lb2}
+  @keyframes lb{0%,35%{opacity:1}45%,90%{opacity:0}100%{opacity:1}}
+  @keyframes lb2{0%,40%{opacity:0}50%,85%{opacity:1}95%,100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.back,.ext,.lbl{animation:none}.lbl.b{opacity:0}}
+
+  section{padding:88px 0}
+  .head{max-width:640px;margin-bottom:38px}
+  .head h2{font-size:44px;margin:10px 0 12px}
+  .head p{color:var(--grey)}
+  .note{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:18px}
+
+  .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .w{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+  .w svg{width:36px;height:36px;color:var(--clay-d)}
+  .w h3{font-size:20px;margin:14px 0 6px}
+  .w p{font-size:14.5px;color:var(--grey)}
+
+  .coll{background:#fff}
+  .cg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .cc{border-radius:22px;overflow:hidden;background:var(--bg);border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column}
+  .cc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+  .cc .ph{aspect-ratio:1/1;display:grid;place-items:center;background:var(--sand)}
+  .cc:nth-child(2) .ph{background:#E3E5DE}.cc:nth-child(3) .ph{background:#EADCCB}.cc:nth-child(4) .ph{background:#DFE3E8}.cc:nth-child(5) .ph{background:#EFE6DA}
+  .cc .ph svg{width:70%;height:auto}
+  .cc .t{padding:14px 16px 18px;flex:1;display:flex;flex-direction:column}
+  .cc h3{font-size:17px;letter-spacing:.06em}
+  .cc p{font-size:13px;color:var(--grey);margin:4px 0 10px;flex:1}
+  .cc a{font-size:13px;font-weight:600;color:var(--clay-d)}
+
+  .rev .rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .rc{background:#fff;border:1px dashed var(--clay);border-radius:22px;padding:24px;color:var(--grey);font-size:14.5px}
+  .rc b{display:block;color:var(--k);margin-bottom:6px}
+
+  .shop{background:var(--k);color:#fff}
+  .shop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .shop .head h2{color:#fff}.shop .head p{color:#B9B4AA}
+  .shop .tag{color:var(--clay)}
+  .mk{display:grid;gap:12px;margin-top:10px}
+  .mk a{display:flex;justify-content:space-between;align-items:center;border:1px solid #333;border-radius:16px;padding:18px 20px;transition:.2s}
+  .mk a:hover{border-color:var(--clay);background:#1A1A1A}
+  .mk small{color:#B9B4AA}
+  form{background:#fff;color:var(--k);border-radius:24px;padding:28px}
+  form h3{font-size:26px}
+  form label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .btn{width:100%;margin-top:20px}
+
+  .contact .cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .contact .cl a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .contact svg{width:22px;height:22px;color:var(--clay-d);flex:none}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13.5px;color:var(--grey)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{height:24px}
+  footer a{color:var(--k);font-weight:600}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.shop .wrap{grid-template-columns:minmax(0,1fr)}
+    .why,.rev .rg,.contact .cl{grid-template-columns:minmax(0,1fr)}
+    .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:42px}.head h2{font-size:34px}
+    .hero .wrap{padding:40px 22px 56px}
+    .row{grid-template-columns:1fr}
+    nav .btn{padding:10px 16px}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Zonotta — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a href="#"><img src="/zonotta/logo.png" alt="Zonotta"></a>
+  <div class="links"><a href="#kenapa">Kenapa Zonotta</a><a href="#koleksi">Koleksi</a><a href="#ulasan">Ulasan</a><a href="#beli">Cara Beli</a></div>
+  <a class="btn btn-k" href="#beli">Belanja</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Smart furniture</span>
+    <h1>Smart furniture <span>for smarter living.</span></h1>
+    <p>Furnitur yang membuat ruang lebih maksimal, nyaman, dan tetap stylish — dirancang untuk rumah dan hunian masa kini.</p>
+    <div class="cta">
+      <a class="btn btn-k" href="#koleksi">Lihat koleksi</a>
+      <a class="btn btn-o" href="https://wa.me/6282211475030?text=Halo%20Zonotta%2C%20saya%20mau%20tanya%20produk." target="_blank">Tanya via WhatsApp</a>
+    </div>
+    <p class="hash">Bagikan ruangmu dengan <b>#MaximizeYourHome</b></p>
+  </div>
+  <div class="room">
+    <svg viewBox="0 0 400 360" aria-hidden="true">
+      <rect x="0" y="270" width="400" height="90" fill="#DCD1BF"/>
+      <rect x="250" y="70" width="90" height="120" rx="6" fill="#F5EFE6" stroke="#C9A886" stroke-width="3"/>
+      <path d="M295 70v120M250 130h90" stroke="#C9A886" stroke-width="2"/>
+      <g class="ext"><rect x="150" y="214" width="120" height="40" rx="12" fill="#8E6B4C"/></g>
+      <rect x="60" y="210" width="190" height="46" rx="14" fill="#111"/>
+      <g class="back"><rect x="60" y="150" width="34" height="100" rx="14" fill="#2B2B2B"/></g>
+      <rect x="70" y="256" width="10" height="16" fill="#111"/><rect x="232" y="256" width="10" height="16" fill="#111"/>
+      <text class="lbl" x="60" y="316" font-family="Sora,sans-serif" font-size="16" font-weight="600" fill="#111">Mode duduk</text>
+      <text class="lbl b" x="60" y="316" font-family="Sora,sans-serif" font-size="16" font-weight="600" fill="#111">Mode rebahan</text>
+      <circle cx="330" cy="240" r="16" fill="#C9A886"/><rect x="326" y="252" width="8" height="18" fill="#8E6B4C"/>
+    </svg>
+  </div>
+</div></header>
+
+<section id="kenapa"><div class="wrap">
+  <div class="head"><span class="tag">Kenapa Zonotta</span><h2>Lebih banyak fungsi, lebih lega ruangnya.</h2><p>Satu furnitur untuk beberapa kebutuhan — cocok untuk apartemen, rumah minimalis, dan ruang keluarga.</p></div>
+  <div class="why">
+    <div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/></svg><h3>Hemat ruang</h3><p>Desain yang membantu memaksimalkan setiap sudut rumah.</p></div>
+    <div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14h16v4H4z"/><path d="M6 14V9h12v5"/></svg><h3>Nyaman dipakai</h3><p>Untuk duduk santai, rebahan, sampai menemani waktu bersama keluarga.</p></div>
+    <div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><h3>Tetap stylish</h3><p>Tampilan modern yang mudah dipadukan dengan berbagai gaya interior.</p></div>
+  </div>
+  <p class="note">Pada website final, keunggulan produk mengikuti spesifikasi asli Zonotta.</p>
+</div></section>
+
+<section id="koleksi" class="coll"><div class="wrap">
+  <div class="head"><span class="tag">Koleksi</span><h2>Temukan yang pas untuk ruangmu.</h2><p>Tanyakan ukuran, warna, dan harga terbaru langsung ke admin, atau cek di marketplace resmi kami.</p></div>
+  <div class="cg">
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><rect x="14" y="62" width="92" height="22" rx="8" fill="#111"/><rect x="14" y="40" width="20" height="44" rx="8" fill="#2B2B2B"/><rect x="86" y="40" width="20" height="44" rx="8" fill="#2B2B2B"/></svg></div><div class="t"><h3>REPOSE</h3><p>Sofa untuk santai di ruang keluarga.</p><a href="https://wa.me/6282211475030?text=Halo%20Zonotta%2C%20saya%20mau%20tanya%20REPOSE." target="_blank">Tanya produk →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><path d="M14 80c0-20 30-26 46-26s46 6 46 26v6H14z" fill="#111"/><rect x="18" y="86" width="6" height="10" fill="#111"/><rect x="96" y="86" width="6" height="10" fill="#111"/></svg></div><div class="t"><h3>MODELOUNGE</h3><p>Lounger dengan siluet modern.</p><a href="https://wa.me/6282211475030?text=Halo%20Zonotta%2C%20saya%20mau%20tanya%20MODELOUNGE." target="_blank">Tanya produk →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><rect x="12" y="66" width="96" height="18" rx="9" fill="#8E6B4C"/><circle cx="34" cy="56" r="12" fill="#111"/><rect x="40" y="48" width="60" height="18" rx="9" fill="#111"/></svg></div><div class="t"><h3>DORMOROLL</h3><p>Pilihan untuk rebahan dan istirahat.</p><a href="https://wa.me/6282211475030?text=Halo%20Zonotta%2C%20saya%20mau%20tanya%20DORMOROLL." target="_blank">Tanya produk →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><path d="M16 84c10-30 30-40 44-40s34 10 44 40z" fill="#111"/></svg></div><div class="t"><h3>FLOWFORM</h3><p>Bentuk lengkung yang mengikuti tubuh.</p><a href="https://wa.me/6282211475030?text=Halo%20Zonotta%2C%20saya%20mau%20tanya%20FLOWFORM." target="_blank">Tanya produk →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><path d="M20 84V60a40 40 0 0 1 80 0v24z" fill="#111"/><rect x="30" y="70" width="60" height="14" rx="7" fill="#C9A886"/></svg></div><div class="t"><h3>ARCUS</h3><p>Aksen lengkung untuk sudut favoritmu.</p><a href="https://wa.me/6282211475030?text=Halo%20Zonotta%2C%20saya%20mau%20tanya%20ARCUS." target="_blank">Tanya produk →</a></div></div>
+  </div>
+  <p class="note">Pada website final, isi mengikuti foto dan produk asli Zonotta.</p>
+</div></section>
+
+<section id="ulasan" class="rev"><div class="wrap">
+  <div class="head"><span class="tag">Ulasan</span><h2>Kata pelanggan Zonotta.</h2><p>Ulasan pelanggan yang selama ini tersimpan di highlight Instagram dan marketplace, dirangkum di satu halaman.</p></div>
+  <div class="rg">
+    <div class="rc"><b>Ulasan pelanggan</b>Tempat untuk ulasan asli dari pembeli Zonotta.</div>
+    <div class="rc"><b>Foto dari rumah pelanggan</b>Tempat untuk foto produk di rumah pembeli.</div>
+    <div class="rc"><b>Rating marketplace</b>Tempat untuk rating asli dari Shopee dan Tokopedia.</div>
+  </div>
+  <p class="note">Pada website final, isi mengikuti ulasan asli pelanggan Zonotta.</p>
+</div></section>
+
+<section id="beli" class="shop"><div class="wrap">
+  <div>
+    <div class="head" style="margin-bottom:16px"><span class="tag">Cara beli</span><h2>Pilih cara belanja yang paling nyaman.</h2><p>Belanja di marketplace resmi, atau tanya dulu ke admin lewat WhatsApp.</p></div>
+    <div class="mk">
+      <a href="https://linktr.ee/zonottaofficial" target="_blank"><span><b>Shopee</b><br><small>Zonottaofficial</small></span><span>→</span></a>
+      <a href="https://linktr.ee/zonottaofficial" target="_blank"><span><b>Tokopedia</b><br><small>ZonottaOfficial</small></span><span>→</span></a>
+      <a href="https://wa.me/6282211475030" target="_blank"><span><b>WhatsApp admin</b><br><small>Cek produk, harga, &amp; CS</small></span><span>→</span></a>
+    </div>
+  </div>
+  <form id="of">
+    <h3>Tanya produk</h3>
+    <div class="row"><div><label>Nama</label><input id="n" required placeholder="Nama Anda"></div><div><label>Kota</label><input id="k" required placeholder="Kota pengiriman"></div></div>
+    <div class="row"><div><label>Produk</label><select id="p"><option>REPOSE</option><option>MODELOUNGE</option><option>DORMOROLL</option><option>FLOWFORM</option><option>ARCUS</option><option>Belum tahu, minta rekomendasi</option></select></div><div><label>Untuk ruang</label><select id="r"><option>Ruang keluarga</option><option>Kamar</option><option>Apartemen / studio</option><option>Lainnya</option></select></div></div>
+    <label>Pertanyaan</label><textarea id="c" rows="3" placeholder="Ukuran ruang, warna, atau pertanyaan lain"></textarea>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Kirim ke WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="kontak" class="contact" style="padding:64px 0"><div class="wrap">
+  <div class="cl">
+    <a href="https://wa.me/6282211475030" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp 0822-1147-5030</a>
+    <a href="https://www.instagram.com/zonottaofficial/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@zonottaofficial</a>
+    <a href="https://linktr.ee/zonottaofficial" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c1 3 3 4 6 4"/></svg>TikTok &amp; marketplace</a>
+  </div>
+  <p class="note">Pada website final, alamat showroom/gudang dan peta ditambahkan sesuai data asli Zonotta.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center"><img src="/zonotta/logo.png" alt="Zonotta"><span>Smart furniture for smarter living</span></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6282211475030?text=Halo%20Zonotta%2C%20saya%20mau%20bertanya." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+document.getElementById('of').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+const t=`Halo Zonotta, saya mau tanya produk.\n\nNama: ${v('n')}\nKota: ${v('k')}\nProduk: ${v('p')}\nUntuk ruang: ${v('r')}\nPertanyaan: ${v('c')||'-'}`;
+window.open('https://wa.me/6282211475030?text='+encodeURIComponent(t),'_blank');});
+</script>
+<script>window.KL_ANIM={"bar": "#8E6B4C", "hero": [".hero .tag", ".hero h1", ".hero p", ".hero .cta", ".room"], "reveal": [[".head", ""], [".w", "rv-s"], [".cc", "rv-s"], [".rc", "rv-s"], [".mk", "rv-l"], ["form", "rv-r"], [".cl", ""]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
