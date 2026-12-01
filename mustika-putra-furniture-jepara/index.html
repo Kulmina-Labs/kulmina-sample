@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/mustika-putra-furniture-jepara/logo.jpg">
+<title>Mustika Putra Furniture — Custom Furniture Manufacturer Jepara · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--g:#01552F;--g-d:#013D22;--g-dd:#012A18;--gold:#C8A85A;--gold-l:#E7D3A0;--cream:#F7F3EA;--ink:#14201A;--grey:#5E6A62;--line:#E3DDCD;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.02}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:var(--g-dd);color:#EDE6D2}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em}
+  .brand img{width:46px;height:46px;border-radius:8px}
+  .brand small{display:block;font-weight:400;letter-spacing:.02em;font-size:12px;color:#B9C2B5}
+  .links{display:flex;gap:26px;font-size:14px;font-weight:500}
+  .links a:hover{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:2px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--gold);cursor:pointer;transition:.25s;font-family:inherit;background:none;color:var(--gold)}
+  .btn-g{background:var(--gold);color:var(--g-dd)}.btn-g:hover{background:var(--gold-l)}
+  .btn:not(.btn-g):not(.btn-wa):hover{background:var(--gold);color:var(--g-dd)}
+  .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .hero{background:radial-gradient(ellipse at 70% 40%,#02703F 0,var(--g) 40%,var(--g-dd) 100%);color:#F3EEDF;overflow:hidden;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:80px 22px 88px;position:relative}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:76px;margin:16px 0 18px}
+  .hero h1 em{color:var(--gold);font-style:italic;font-weight:600}
+  .hero p{font-size:17px;color:#C7D2C6;max-width:520px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;border-top:1px solid rgba(200,168,90,.3);padding-top:20px}
+  .facts div{font-size:13px;color:#B9C2B5}
+  .facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:#F3EEDF;line-height:1.1}
+
+  .mark{width:100%;max-width:400px;display:block;margin:0 auto}
+  .ln{fill:none;stroke:#C8A85A;stroke-width:10;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:0;animation:dr 3s ease both}
+  .ln.b{animation-delay:.6s}.ln.c{animation-delay:1.2s}
+  @keyframes dr{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+  .sun{animation:pulse 4s ease-in-out 2.6s infinite;transform-box:fill-box;transform-origin:center;opacity:.18}
+  @keyframes pulse{0%{opacity:.18;transform:scale(.9)}50%{opacity:.35;transform:scale(1.1)}100%{opacity:.18;transform:scale(.9)}}
+  @media(prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}.sun{animation:none}}
+
+  section{padding:88px 0}
+  .head{max-width:660px;margin-bottom:38px}
+  .head .eyebrow{color:#8E7330}
+  .head h2{font-size:52px;margin:10px 0 12px;color:var(--g-d)}
+  .head p{color:var(--grey)}
+  .note{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:18px}
+
+  .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .pc{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.25s}
+  .pc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(1,61,34,.12)}
+  .pc .ph{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(160deg,#EFE8D7,#E3D8BF);position:relative}
+  .pc .ph:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,transparent 0 16px,rgba(142,115,48,.1) 16px 17px)}
+  .pc .ph svg{width:90px;height:90px;position:relative;color:var(--g-d)}
+  .pc .t{padding:18px 20px 22px}
+  .pc h3{font-size:28px;color:var(--g-d)}
+  .pc p{font-size:14px;color:var(--grey);margin:4px 0 12px}
+  .pc a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8E7330}
+
+  .proc{background:var(--g-dd);color:#F3EEDF}
+  .proc .head h2{color:#F3EEDF}.proc .head p{color:#B9C2B5}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(200,168,90,.25)}
+  .steps>div{background:var(--g-dd);padding:28px 22px}
+  .steps b{font-family:"Cormorant Garamond",serif;font-size:48px;color:var(--gold);line-height:1}
+  .steps h3{font-size:26px;margin:8px 0 6px}
+  .steps p{font-size:14px;color:#B9C2B5}
+
+  .proj .pr{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+  .pj{min-height:280px;background:linear-gradient(160deg,var(--g),var(--g-dd));color:#F3EEDF;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+  .pj:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(200,168,90,.08) 22px 23px)}
+  .pj>*{position:relative}
+  .pj small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .pj h3{font-size:32px}
+  .pj p{font-size:14px;color:#C7D2C6}
+  .ship{margin-top:18px;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);padding:18px 22px}
+  .ship svg{width:34px;height:34px;color:var(--g);flex:none}
+
+  .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+  .ck{list-style:none;display:grid;gap:10px;margin-top:8px}
+  .ck li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .ck li:before{content:"";width:18px;height:18px;flex:none;margin-top:4px;background:var(--gold);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+  form{background:#fff;border:1px solid var(--line);border-top:4px solid var(--g);padding:30px;box-shadow:0 18px 40px rgba(1,61,34,.08)}
+  form h3{font-size:34px;color:var(--g-d)}
+  form label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);font:inherit;background:var(--cream)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .btn{width:100%;margin-top:20px}
+
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+  .cl{display:grid;gap:12px}
+  .cl>a,.cl>div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);padding:16px}
+  .cl svg{width:22px;height:22px;color:var(--g);flex:none}
+  .map{overflow:hidden;min-height:340px;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0}
+
+  footer{background:var(--g-dd);color:#B9C2B5;padding:30px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{width:40px;height:40px;border-radius:6px}
+  footer a{color:var(--gold);font-weight:700}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.order .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+    .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .proj .pr{grid-template-columns:minmax(0,1fr)}
+    .mark{max-width:260px}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:50px}.head h2{font-size:40px}
+    .hero .wrap{padding:44px 22px 60px}
+    .pg,.steps{grid-template-columns:minmax(0,1fr)}
+    .row{grid-template-columns:1fr}
+    .brand small{display:none}
+    nav .btn{padding:10px 14px}
+    nav .btn .hm{display:none}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Mustika Putra Furniture — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="/mustika-putra-furniture-jepara/logo.jpg" alt="Mustika Putra Furniture"><span>MUSTIKA PUTRA<small>Custom furniture manufacturer · Jepara</small></span></a>
+  <div class="links"><a href="#produk">Produk</a><a href="#proses">Proses</a><a href="#proyek">Proyek</a><a href="#order">Order</a><a href="#kontak">Kontak</a></div>
+  <a class="btn btn-g" href="#order"><span class="hm">Konsultasi&nbsp;</span>Custom</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Custom product furniture manufacturer</span>
+    <h1>Furnitur custom, <em>dari workshop Jepara</em> ke ruang Anda.</h1>
+    <p>Sofa, dining table, upholstery, hingga meja suar &amp; resin — untuk rumah, restoran, bar, dan proyek komersial. Termasuk pengiriman ke luar negeri.</p>
+    <div class="cta">
+      <a class="btn btn-g" href="#produk">Lihat produk</a>
+      <a class="btn" href="#order">Diskusikan proyek</a>
+    </div>
+    <div class="facts">
+      <div><b>Custom</b>desain sesuai kebutuhan</div>
+      <div><b>Proyek</b>restoran &amp; bar</div>
+      <div><b>Ekspor</b>pengiriman ke Australia</div>
+    </div>
+  </div>
+  <svg class="mark" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="250" cy="110" r="70" fill="#C8A85A" fill-opacity=".15"/>
+    <path class="ln" d="M80 330 V140 L200 140 L240 110 L265 125 L290 105 L320 140 V330"/>
+    <path class="ln b" d="M110 330 V170 L200 250 L290 170 V330"/>
+    <path class="ln c" d="M200 250 V330 M200 250 C250 250 255 200 215 195 H200"/>
+  </svg>
+</div></header>
+
+<section id="produk"><div class="wrap">
+  <div class="head"><span class="eyebrow">Produk</span><h2>Dibuat sesuai pesanan.</h2><p>Semua produk bisa disesuaikan model, ukuran, kain, dan warna finishing. Tanyakan juga koleksi ready stock kami.</p></div>
+  <div class="pg">
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 30h48v14H8z"/><path d="M12 30v-8h40v8M8 30v-4M56 30v-4M12 44v6M52 44v6"/></svg></div><div class="t"><h3>Sofa</h3><p>Sofa custom untuk rumah, lounge, dan area tunggu.</p><a href="https://wa.me/6282226343234?text=Halo%20Mustika%20Putra%2C%20saya%20mau%20tanya%20sofa%20custom." target="_blank">Tanya sofa →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="24" width="48" height="5"/><path d="M14 29v24M50 29v24"/></svg></div><div class="t"><h3>Dining Table</h3><p>Meja makan untuk rumah dan restoran.</p><a href="https://wa.me/6282226343234?text=Halo%20Mustika%20Putra%2C%20saya%20mau%20tanya%20dining%20table." target="_blank">Tanya meja makan →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 36c0-12 36-12 36 0v8H14z"/><path d="M20 44v8M44 44v8"/><path d="M22 30c4-4 16-4 20 0"/></svg></div><div class="t"><h3>Upholstery</h3><p>Kursi dan sofa berlapis kain atau kulit pilihan.</p><a href="https://wa.me/6282226343234?text=Halo%20Mustika%20Putra%2C%20saya%20mau%20tanya%20upholstery." target="_blank">Tanya upholstery →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 24c10-4 18 4 26 0s16-4 26 0v6H6z"/><path d="M26 30c2 4 8 4 12 0" stroke-dasharray="2 3"/><path d="M14 30v22M50 30v22"/></svg></div><div class="t"><h3>Suar Wood &amp; Resin</h3><p>Meja kayu suar dengan aksen resin yang unik.</p><a href="https://wa.me/6282226343234?text=Halo%20Mustika%20Putra%2C%20saya%20mau%20tanya%20meja%20suar%20%26%20resin." target="_blank">Tanya suar &amp; resin →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 20l24-10 24 10v24L32 54 8 44z"/><path d="M8 20l24 10 24-10M32 30v24"/></svg></div><div class="t"><h3>Ready Stock</h3><p>Pilihan siap kirim untuk kebutuhan cepat.</p><a href="https://wa.me/6282226343234?text=Halo%20Mustika%20Putra%2C%20produk%20ready%20stock%20apa%20saja%20yang%20tersedia%3F" target="_blank">Cek ready stock →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="22" r="8"/><circle cx="40" cy="22" r="8"/><circle cx="30" cy="40" r="8"/></svg></div><div class="t"><h3>Wood Finishing</h3><p>Pilihan warna dan finishing kayu untuk pesanan Anda.</p><a href="https://wa.me/6282226343234?text=Halo%20Mustika%20Putra%2C%20saya%20mau%20lihat%20pilihan%20finishing." target="_blank">Lihat pilihan →</a></div></div>
+  </div>
+  <p class="note">Pada website final, isi mengikuti foto dan produk asli Mustika Putra Furniture.</p>
+</div></section>
+
+<section id="proses" class="proc"><div class="wrap">
+  <div class="head"><span class="eyebrow" style="color:var(--gold)">Proses</span><h2>Dari kayu sampai terkirim.</h2><p>Proses produksi yang selama ini kami bagikan di Instagram, dirangkum dalam empat tahap.</p></div>
+  <div class="steps">
+    <div><b>01</b><h3>Desain</h3><p>Diskusi model, ukuran, dan kebutuhan ruang.</p></div>
+    <div><b>02</b><h3>Produksi</h3><p>Rangka dan bodi furnitur dikerjakan di workshop.</p></div>
+    <div><b>03</b><h3>Upholstery &amp; finishing</h3><p>Pelapisan kain dan finishing sesuai pilihan.</p></div>
+    <div><b>04</b><h3>Shipping</h3><p>Dikemas dan dikirim ke lokasi Anda.</p></div>
+  </div>
+</div></section>
+
+<section id="proyek" class="proj"><div class="wrap">
+  <div class="head"><span class="eyebrow">Proyek</span><h2>Dipercaya untuk ruang komersial.</h2><p>Lihat proyek lainnya di @projectbymustikaputra.</p></div>
+  <div class="pr">
+    <div class="pj"><small>Bar · Pantai Indah Kapuk</small><h3>Tipsy Monkey</h3><p>Furnitur untuk bar dengan arsitektur modern.</p></div>
+    <div class="pj"><small>Restoran</small><h3>Luggo Eatery</h3><p>Proyek furnitur area makan.</p></div>
+    <div class="pj"><small>Lainnya</small><h3>Project gallery</h3><p>Rumah, kafe, dan ruang komersial.</p></div>
+  </div>
+  <div class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><b>Melayani pengiriman ke luar negeri</b><br><span style="color:var(--grey);font-size:14px">Termasuk pengiriman ke Australia. Tanyakan prosedur dan estimasinya.</span></div></div>
+  <p class="note">Pada website final, isi mengikuti foto dan proyek asli Mustika Putra Furniture.</p>
+</div></section>
+
+<section id="order" class="order" style="background:#fff"><div class="wrap">
+  <div>
+    <div class="head" style="margin-bottom:20px"><span class="eyebrow">Order custom</span><h2>Ceritakan proyek Anda.</h2><p>Formulir ini menyusun pesan WhatsApp untuk admin kami.</p></div>
+    <ul class="ck"><li>Kirim referensi desain atau ukuran ruang</li><li>Pilih bahan, kain, dan finishing</li><li>Untuk rumah maupun proyek komersial</li><li>Pengiriman dalam dan luar negeri</li></ul>
+  </div>
+  <form id="of">
+    <h3>Konsultasi custom</h3>
+    <div class="row"><div><label>Nama / usaha</label><input id="n" required placeholder="Nama Anda"></div><div><label>Kota / negara tujuan</label><input id="k" required placeholder="Mis. Pontianak"></div></div>
+    <div class="row"><div><label>Produk</label><select id="p"><option>Sofa</option><option>Dining table</option><option>Upholstery chair</option><option>Suar wood &amp; resin</option><option>Paket proyek</option><option>Lainnya</option></select></div><div><label>Untuk</label><select id="u"><option>Rumah</option><option>Restoran / kafe</option><option>Bar / lounge</option><option>Hotel / villa</option><option>Kantor</option></select></div></div>
+    <div class="row"><div><label>Jumlah</label><input id="q" type="number" min="1" value="1"></div><div><label>Target selesai</label><input id="d" type="date"></div></div>
+    <label>Catatan</label><textarea id="c" rows="3" placeholder="Ukuran, warna, kain, anggaran"></textarea>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Kirim ke WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="kontak" class="contact"><div class="wrap">
+  <div>
+    <div class="head"><span class="eyebrow">Kontak</span><h2>Workshop kami di Jepara.</h2></div>
+    <div class="cl">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Lebak RT01/RW01, Pakis Aji, Jepara, Jawa Tengah 59452</div>
+      <a href="https://wa.me/6282226343234" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>+62 822-2634-3234</a>
+      <a href="mailto:mustikaputrafurniture@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>mustikaputrafurniture@gmail.com</a>
+      <a href="https://www.instagram.com/mustikaputra_furniture/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@mustikaputra_furniture</a>
+    </div>
+  </div>
+  <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=-6.5848055,110.7362569&z=16&output=embed" title="Peta Mustika Putra Furniture"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center"><img src="/mustika-putra-furniture-jepara/logo.jpg" alt="Mustika Putra"><div><b style="color:#F3EEDF">Mustika Putra Furniture</b><br>Custom furniture manufacturer · Jepara</div></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6282226343234?text=Halo%20Mustika%20Putra%20Furniture%2C%20saya%20mau%20bertanya." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+document.getElementById('of').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+const t=`Halo Mustika Putra Furniture, saya mau konsultasi custom.\n\nNama/usaha: ${v('n')}\nKota/negara tujuan: ${v('k')}\nProduk: ${v('p')}\nUntuk: ${v('u')}\nJumlah: ${v('q')}\nTarget selesai: ${v('d')||'-'}\nCatatan: ${v('c')||'-'}`;
+window.open('https://wa.me/6282226343234?text='+encodeURIComponent(t),'_blank');});
+</script>
+<script>window.KL_ANIM={"bar": "#C8A85A", "hero": [".hero .eyebrow", ".hero h1", ".hero p", ".hero .cta", ".hero .facts", ".mark"], "reveal": [[".head", ""], [".pc", "rv-s"], [".steps > div", "rv-s"], [".pj", "rv-s"], [".ship", ""], [".ck", "rv-l"], ["form", "rv-r"], [".cl", "rv-l"], [".map", "rv-r"]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
