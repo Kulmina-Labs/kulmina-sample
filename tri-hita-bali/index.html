@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/tri-hita-bali/logo.jpg">
+<title>Tri Hita Bali — Natural Lampshade Studio · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--c:#B28657;--c-d:#7E5A35;--c-dd:#3B2A1A;--sand:#F1E7D9;--ivory:#FBF7F0;--ink:#2A2118;--grey:#6F6455;--line:#E6DACA;--glow:#FFD9A0;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600}
+  .brand img{width:46px;height:46px;border-radius:50%}
+  .brand small{display:block;font-weight:400;font-size:12px;color:var(--grey)}
+  .links{display:flex;gap:26px;font-size:14px;font-weight:500}
+  .links a:hover{color:var(--c-d)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:14px;border:1.5px solid var(--c-d);cursor:pointer;transition:.25s;font-family:inherit;background:none;color:var(--c-d)}
+  .btn-f{background:var(--c-d);color:#fff}.btn-f:hover{background:var(--c-dd);border-color:var(--c-dd)}
+  .btn:not(.btn-f):not(.btn-wa):hover{background:var(--c-d);color:#fff}
+  .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .hero{background:var(--c-dd);color:#F5EBDD;overflow:hidden;position:relative}
+  .hero:before{content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 14px)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:70px 22px 80px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+  .hero h1{font-size:68px;margin:16px 0 18px}
+  .hero h1 em{color:var(--glow)}
+  .hero p{font-size:17px;color:#D9CBB8;max-width:520px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .hero .btn{border-color:var(--glow);color:var(--glow)}
+  .hero .btn-f{background:var(--glow);color:var(--c-dd)}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+  .pills span{border:1px solid rgba(255,217,160,.35);border-radius:999px;padding:6px 14px;font-size:13px;color:#EADBC6}
+
+  /* swinging lamp */
+  .lampbox{display:flex;justify-content:center}
+  .lamp{width:100%;max-width:380px;overflow:visible}
+  .swing{transform-origin:190px 0;animation:sw 5s ease-in-out infinite}
+  @keyframes sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .halo{animation:gl 3.2s ease-in-out infinite}
+  @keyframes gl{0%,100%{opacity:.45}50%{opacity:.85}}
+  .weave{stroke-dasharray:4 6;animation:wv 6s linear infinite}
+  @keyframes wv{to{stroke-dashoffset:-60}}
+  @media(prefers-reduced-motion:reduce){.swing,.halo,.weave{animation:none}}
+
+  section{padding:88px 0}
+  .head{max-width:660px;margin-bottom:38px}
+  .head .eyebrow{color:var(--c-d)}
+  .head h2{font-size:50px;margin:10px 0 12px;color:var(--c-dd)}
+  .head p{color:var(--grey)}
+  .note{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:18px}
+
+  .story .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .story .intro{grid-column:1/-1}
+  .st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+  .st b{font-family:Fraunces,serif;font-weight:400;font-size:26px;color:var(--c-d)}
+  .st p{font-size:14.5px;color:var(--grey);margin-top:6px}
+
+  .coll{background:var(--sand)}
+  .cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .cc{background:var(--ivory);border-radius:18px;overflow:hidden;transition:.3s}
+  .cc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(59,42,26,.12)}
+  .cc .ph{aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#FFE9C7 0,#F3DFC2 40%,#E9D3B4 100%)}
+  .cc .ph svg{width:120px;height:120px}
+  .cc .t{padding:16px 18px 20px}
+  .cc h3{font-size:24px;color:var(--c-dd)}
+  .cc p{font-size:13.5px;color:var(--grey);margin:4px 0 10px}
+  .cc a{font-size:13px;font-weight:600;color:var(--c-d)}
+  .catalog{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  .proj .pg{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px;gap:14px}
+  .pj{border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c),var(--c-dd));color:#fff;display:flex;align-items:flex-end;padding:20px}
+  .pj:first-child{grid-row:span 2}
+  .pj:before{content:"";position:absolute;inset:0;opacity:.12;background-image:repeating-linear-gradient(60deg,#fff 0 1.5px,transparent 1.5px 12px)}
+  .pj div{position:relative}
+  .pj small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+  .pj h3{font-size:28px}
+
+  .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+  .why{display:grid;gap:12px}
+  .why>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .why svg{width:26px;height:26px;color:var(--c-d);flex:none}
+  .why b{display:block}
+  .why span{font-size:14px;color:var(--grey)}
+  form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 18px 40px rgba(59,42,26,.08)}
+  form h3{font-size:32px;color:var(--c-dd)}
+  .seg{display:flex;background:var(--sand);border-radius:999px;padding:4px;margin:14px 0 4px}
+  .seg button{flex:1;padding:10px;border:0;border-radius:999px;background:none;font:inherit;font-weight:600;font-size:13px;cursor:pointer;color:var(--c-d)}
+  .seg button.on{background:var(--c-d);color:#fff}
+  form label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--ivory)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .o{display:block}.v{display:none}
+  form.visit .o{display:none}form.visit .v{display:block}
+  form .btn{width:100%;margin-top:20px}
+
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+  .cl{display:grid;gap:12px}
+  .cl>a,.cl>div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .cl svg{width:22px;height:22px;color:var(--c-d);flex:none}
+  .map{border-radius:18px;overflow:hidden;min-height:340px;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0}
+
+  footer{background:var(--c-dd);color:#CDBCA6;padding:30px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{width:40px;height:40px;border-radius:50%}
+  footer a{color:var(--glow);font-weight:600}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.order .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+    .story .wrap{grid-template-columns:minmax(0,1fr)}
+    .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .proj .pg{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+    .pj:first-child{grid-column:span 2;grid-row:auto}
+    .lamp{max-width:260px}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:46px}.head h2{font-size:38px}
+    .hero .wrap{padding:40px 22px 56px}
+    .cg{gap:12px}.cc .t{padding:12px}.cc h3{font-size:20px}
+    .row{grid-template-columns:1fr}
+    .brand small{display:none}
+    nav .btn{padding:10px 16px}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Tri Hita Bali — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="/tri-hita-bali/logo.jpg" alt="Tri Hita Bali"><span>Tri Hita Bali<small>Natural lampshade studio</small></span></a>
+  <div class="links"><a href="#story">Story</a><a href="#collection">Collection</a><a href="#projects">Projects</a><a href="#order">Custom order</a><a href="#visit">Visit</a></div>
+  <a class="btn btn-f" href="#order">Order</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Natural lampshade designer · Bali</span>
+    <h1>Light, woven by <em>hand</em> in Bali.</h1>
+    <p>Rattan, linen, and lampion lampshades for homes, villas, and dining spaces — with custom designs and worldwide shipping.</p>
+    <div class="cta">
+      <a class="btn btn-f" href="#collection">Explore collection</a>
+      <a class="btn" href="#order">Request custom design</a>
+    </div>
+    <div class="pills"><span>🌏 Worldwide shipping</span><span>✏️ Custom design</span><span>🌿 Natural materials</span></div>
+  </div>
+  <div class="lampbox">
+    <svg class="lamp" viewBox="0 0 380 400" aria-hidden="true">
+      <g class="swing">
+        <line x1="190" y1="0" x2="190" y2="110" stroke="#D9CBB8" stroke-width="2"/>
+        <ellipse class="halo" cx="190" cy="270" rx="150" ry="110" fill="#FFD9A0" opacity=".5" filter="url(#bl)"/>
+        <path d="M190 110 C110 120 70 190 80 240 H300 C310 190 270 120 190 110Z" fill="#B28657"/>
+        <g clip-path="url(#sh)">
+          <path class="weave" d="M60 140 H320 M60 160 H320 M60 180 H320 M60 200 H320 M60 220 H320 M60 240 H320" stroke="#7E5A35" stroke-width="3"/>
+          <path d="M110 110 L140 250 M150 110 L165 250 M190 110 V250 M230 110 L215 250 M270 110 L240 250" stroke="#E9D3B4" stroke-width="2" opacity=".7"/>
+        </g>
+        <clipPath id="sh"><path d="M190 110 C110 120 70 190 80 240 H300 C310 190 270 120 190 110Z"/></clipPath>
+        <ellipse cx="190" cy="240" rx="110" ry="12" fill="#7E5A35"/>
+        <ellipse cx="190" cy="242" rx="40" ry="10" fill="#FFF3DC"/>
+      </g>
+      <defs><filter id="bl"><feGaussianBlur stdDeviation="22"/></filter></defs>
+    </svg>
+  </div>
+</div></header>
+
+<section id="story" class="story"><div class="wrap">
+  <div class="intro head" style="margin-bottom:6px"><span class="eyebrow">Our story</span><h2>Art, culture, and nature in every shade.</h2><p>Tri Hita Bali is a blend of art, culture, and nature — brought into every lampshade we design.</p></div>
+  <div class="st"><b>Art</b><p>Original lampshade designs, and custom forms made together with you.</p></div>
+  <div class="st"><b>Culture</b><p>Made in Bali, shaped by the island's craft traditions.</p></div>
+  <div class="st"><b>Nature</b><p>Natural fibres like rattan and linen that soften light into a warm glow.</p></div>
+<p class="note" style="grid-column:1/-1">Pada website final, cerita brand mengikuti narasi asli Tri Hita Bali.</p>
+</div></section>
+
+<section id="collection" class="coll"><div class="wrap">
+  <div class="head"><span class="eyebrow">Collection</span><h2>Find the shade for your space.</h2><p>Browse the 2026 catalogue or ask us on WhatsApp for sizes, colours, and stock.</p></div>
+  <div class="cg">
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><line x1="60" y1="0" x2="60" y2="30" stroke="#7E5A35" stroke-width="2"/><path d="M60 30 C30 34 18 64 22 80 H98 C102 64 90 34 60 30Z" fill="#B28657"/><path d="M26 50H94M22 64H98" stroke="#7E5A35" stroke-width="2.5" stroke-dasharray="3 4"/></svg></div><div class="t"><h3>Rattan Lamp</h3><p>Pendant shades woven from natural rattan.</p><a href="https://wa.me/6289636373169?text=Hello%20Tri%20Hita%20Bali%2C%20I%27m%20interested%20in%20your%20rattan%20lampshades." target="_blank">Ask on WhatsApp →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><line x1="60" y1="0" x2="60" y2="28" stroke="#7E5A35" stroke-width="2"/><path d="M36 28 H84 L96 84 H24Z" fill="#F7EFE2" stroke="#B28657" stroke-width="2"/><path d="M46 28 L40 84M74 28 L80 84" stroke="#E6DACA" stroke-width="2"/></svg></div><div class="t"><h3>Linen Lamp</h3><p>Soft linen shades for a diffused glow.</p><a href="https://wa.me/6289636373169?text=Hello%20Tri%20Hita%20Bali%2C%20I%27m%20interested%20in%20your%20linen%20lamps." target="_blank">Ask on WhatsApp →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><line x1="60" y1="0" x2="60" y2="22" stroke="#7E5A35" stroke-width="2"/><rect x="48" y="22" width="24" height="6" fill="#7E5A35"/><ellipse cx="60" cy="62" rx="34" ry="34" fill="#F3D7A8"/><path d="M60 28 C40 40 40 84 60 96 M60 28 C80 40 80 84 60 96 M30 62 H90" stroke="#B28657" stroke-width="2" fill="none"/><rect x="50" y="94" width="20" height="5" fill="#7E5A35"/></svg></div><div class="t"><h3>Lampion</h3><p>Lantern-style shades with a sculptural form.</p><a href="https://wa.me/6289636373169?text=Hello%20Tri%20Hita%20Bali%2C%20I%27m%20interested%20in%20your%20lampion." target="_blank">Ask on WhatsApp →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 120 120"><g stroke="#7E5A35" stroke-width="2"><line x1="30" y1="0" x2="30" y2="34"/><line x1="60" y1="0" x2="60" y2="44"/><line x1="90" y1="0" x2="90" y2="34"/></g><path d="M30 34c-12 2-16 14-14 20h28c2-6-2-18-14-20zM60 44c-12 2-16 14-14 20h28c2-6-2-18-14-20zM90 34c-12 2-16 14-14 20h28c2-6-2-18-14-20z" fill="#B28657"/><rect x="14" y="90" width="92" height="5" fill="#7E5A35"/></svg></div><div class="t"><h3>Dining &amp; Ready stock</h3><p>Sets for over-table lighting, plus pieces ready to ship.</p><a href="https://wa.me/6289636373169?text=Hello%20Tri%20Hita%20Bali%2C%20what%20is%20currently%20in%20stock%3F" target="_blank">Check stock →</a></div></div>
+  </div>
+  <div class="catalog"><a class="btn btn-f" href="https://linktr.ee/TriHitaBalilamp" target="_blank">Open 2026 catalogue</a><span style="font-size:13px;color:var(--grey)">Full catalogue available via our link page.</span></div>
+  <p class="note">Pada website final, isi mengikuti foto dan produk asli Tri Hita Bali.</p>
+</div></section>
+
+<section id="projects" class="proj"><div class="wrap">
+  <div class="head"><span class="eyebrow">Projects &amp; exhibitions</span><h2>Lighting real spaces.</h2><p>From villas and dining rooms to exhibitions — a portfolio for designers, architects, and hospitality owners.</p></div>
+  <div class="pg">
+    <div class="pj"><div><small>Hospitality</small><h3>Villa projects</h3></div></div>
+    <div class="pj"><div><small>Project</small><h3>Dining spaces</h3></div></div>
+    <div class="pj"><div><small>Event</small><h3>Exhibition</h3></div></div>
+    <div class="pj"><div><small>Shipping</small><h3>Delivery</h3></div></div>
+    <div class="pj"><div><small>Story</small><h3>Impact</h3></div></div>
+  </div>
+  <p class="note">Pada website final, isi mengikuti foto dan proyek asli Tri Hita Bali.</p>
+</div></section>
+
+<section id="order" class="order" style="background:var(--sand)"><div class="wrap">
+  <div>
+    <div class="head" style="margin-bottom:20px"><span class="eyebrow">Custom order</span><h2>Have a design in mind? Yes, we can.</h2><p>Tell us the size, quantity, and where it's going — your WhatsApp message is prepared automatically.</p></div>
+    <div class="why">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3l6 6L9 21H3v-6z"/></svg><div><b>Custom design</b><span>Shapes, sizes, and colours tailored to your project.</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><b>Worldwide shipping</b><span>We ship to homes and projects outside Indonesia.</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9H3z"/></svg><div><b>Studio visits</b><span>Our Denpasar studio is open by appointment.</span></div></div>
+    </div>
+  </div>
+  <form id="of">
+    <h3>Start your order</h3>
+    <div class="seg" id="sg"><button type="button" class="on" data-m="o">Order / custom</button><button type="button" data-m="v">Studio visit</button></div>
+    <div class="row"><div><label>Name</label><input id="n" required placeholder="Your name"></div><div><label>Country / city</label><input id="k" required placeholder="e.g. Sydney, Australia"></div></div>
+    <div class="o">
+      <div class="row"><div><label>Lampshade type</label><select id="t"><option>Rattan lamp</option><option>Linen lamp</option><option>Lampion</option><option>Custom design</option></select></div><div><label>Quantity</label><input id="q" type="number" min="1" value="1"></div></div>
+      <div class="row"><div><label>Size (diameter)</label><input id="s" placeholder="e.g. 50 cm"></div><div><label>For</label><select id="u"><option>Home</option><option>Villa / hotel</option><option>Restaurant / cafe</option><option>Interior project</option></select></div></div>
+    </div>
+    <div class="v"><div class="row"><div><label>Visit date</label><input id="d" type="date"></div><div><label>Preferred time</label><input id="h" type="time"></div></div></div>
+    <label>Notes</label><textarea id="c" rows="3" placeholder="Reference photos, colours, deadline"></textarea>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Send via WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="visit" class="contact"><div class="wrap">
+  <div>
+    <div class="head"><span class="eyebrow">Visit the studio</span><h2>Tri Hita Bali Lampshade Studio</h2><p>Open by appointment only.</p></div>
+    <div class="cl">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Jl. Plawa No. 83, Sumerta Kauh, Denpasar Timur, Bali 80236</div>
+      <a href="https://wa.me/6289636373169" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp +62 896-3637-3169</a>
+      <a href="https://www.instagram.com/trihita_bali/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@trihita_bali</a>
+    </div>
+  </div>
+  <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=-8.6550149,115.227955&z=16&output=embed" title="Map Tri Hita Bali"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center"><img src="/tri-hita-bali/logo.jpg" alt="Tri Hita Bali"><div><b style="color:#fff">Tri Hita Bali</b><br>Natural lampshade studio · Denpasar, Bali</div></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6289636373169?text=Hello%20Tri%20Hita%20Bali%2C%20I%20have%20a%20question." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+const f=document.getElementById('of');let m='o';
+document.querySelectorAll('#sg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#sg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');m=b.dataset.m;f.classList.toggle('visit',m==='v');}));
+f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+const t=m==='o'?`Hello Tri Hita Bali, I'd like to order.\n\nName: ${v('n')}\nLocation: ${v('k')}\nType: ${v('t')}\nQuantity: ${v('q')}\nSize: ${v('s')||'-'}\nFor: ${v('u')}\nNotes: ${v('c')||'-'}`
+:`Hello Tri Hita Bali, I'd like to book a studio visit.\n\nName: ${v('n')}\nFrom: ${v('k')}\nDate: ${v('d')||'-'}\nTime: ${v('h')||'-'}\nNotes: ${v('c')||'-'}`;
+window.open('https://wa.me/6289636373169?text='+encodeURIComponent(t),'_blank');});
+</script>
+<script>window.KL_ANIM={"bar": "#B28657", "hero": [".hero .eyebrow", ".hero h1", ".hero p", ".hero .cta", ".hero .pills", ".lampbox"], "reveal": [[".head", ""], [".st", "rv-s"], [".cc", "rv-s"], [".pj", "rv-s"], [".why", "rv-l"], ["form", "rv-r"], [".cl", "rv-l"], [".map", "rv-r"]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
