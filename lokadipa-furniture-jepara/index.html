@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/lokadipa-furniture-jepara/logo.jpg">
+<title>Lokadipa Furniture — Kursi, Meja &amp; Sofa Cafe Custom · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--d:#2F2B1E;--d2:#3E3A2B;--olive:#565034;--gold:#C9A961;--gold-d:#9C7E3C;--marble:#F7F5F0;--ink:#1E1B13;--grey:#6C675A;--line:#E5E0D3;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--marble);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.06}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:var(--d);color:#EDE7D6;border-bottom:1px solid rgba(201,169,97,.25)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.12em}
+  .brand img{width:46px;height:46px;border-radius:10px}
+  .brand small{display:block;font-weight:400;letter-spacing:.02em;font-size:12px;color:#B9B19A}
+  .links{display:flex;gap:26px;font-size:14px;font-weight:500}
+  .links a:hover{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:4px;font-weight:600;font-size:14px;border:1px solid var(--gold);cursor:pointer;transition:.25s;font-family:inherit;background:none;color:var(--gold)}
+  .btn-g{background:var(--gold);color:var(--d)}.btn-g:hover{background:#DCC07D}
+  .btn:not(.btn-g):not(.btn-wa):hover{background:var(--gold);color:var(--d)}
+  .btn-d{border-color:var(--d);color:var(--d)}
+  .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .hero{background:linear-gradient(135deg,var(--d) 0%,var(--d2) 55%,#56482A 100%);color:#F2EDE1;overflow:hidden;position:relative}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:78px 22px 88px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:70px;margin:16px 0 18px}
+  .hero h1 em{color:var(--gold)}
+  .hero p{font-size:17px;color:#CFC7B2;max-width:520px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;border-top:1px solid rgba(201,169,97,.25);padding-top:20px}
+  .facts div{font-size:13px;color:#B9B19A}
+  .facts b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:24px;color:#F2EDE1}
+
+  /* marble logo with veins */
+  .mark{width:100%;max-width:420px;display:block;margin:0 auto}
+  .slab{animation:fl 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .slab.b{animation-delay:-3s}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .vein{fill:none;stroke:#C9A961;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:vn 4s ease forwards infinite alternate}
+  .vein:nth-of-type(2){animation-delay:.6s}.vein:nth-of-type(3){animation-delay:1.2s}.vein:nth-of-type(4){animation-delay:1.8s}
+  @keyframes vn{to{stroke-dashoffset:0}}
+  @media(prefers-reduced-motion:reduce){.slab,.vein{animation:none;stroke-dashoffset:0}}
+
+  section{padding:88px 0}
+  .head{max-width:660px;margin-bottom:38px}
+  .head .eyebrow{color:var(--gold-d)}
+  .head h2{font-size:48px;margin:10px 0 12px;color:var(--d)}
+  .head p{color:var(--grey)}
+  .note{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:18px}
+
+  .usp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .us{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
+  .us b{font-family:"Playfair Display",serif;font-weight:500;font-size:46px;color:var(--gold);line-height:1}
+  .us h3{font-size:24px;margin:10px 0 6px;color:var(--d)}
+  .us p{font-size:14.5px;color:var(--grey)}
+
+  .prod{background:#fff}
+  .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .pc{border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.25s;background:var(--marble)}
+  .pc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(47,43,30,.12)}
+  .pc .ph{aspect-ratio:4/3;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#ECE7DB,#F8F6F1)}
+  .pc .ph:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'%3E%3Cpath d='M0 40 C40 30 60 70 110 55 S170 20 200 35 M30 150 C60 110 90 120 120 90 S170 80 200 60' fill='none' stroke='%23C9A961' stroke-width='1' opacity='.45'/%3E%3C/svg%3E") center/cover}
+  .pc .ph svg{width:90px;height:90px;position:relative;color:var(--d)}
+  .pc .t{padding:18px 20px 22px}
+  .pc h3{font-size:24px;color:var(--d)}
+  .pc p{font-size:14px;color:var(--grey);margin:4px 0 12px}
+  .pc a{font-size:13px;font-weight:600;color:var(--gold-d)}
+
+  .proj{background:var(--d);color:#F2EDE1}
+  .proj .head h2{color:#F2EDE1}.proj .head p{color:#B9B19A}
+  .pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .pj{aspect-ratio:3/4;border-radius:10px;border:1px solid rgba(201,169,97,.3);background:linear-gradient(160deg,#4A4532,#2A2619);display:flex;align-items:flex-end;padding:18px;position:relative;overflow:hidden}
+  .pj:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath d='M0 30 C30 20 40 60 70 40 S100 20 100 30 M10 140 C30 100 60 110 100 70' fill='none' stroke='%23C9A961' stroke-width='.8' opacity='.4'/%3E%3C/svg%3E") center/cover}
+  .pj div{position:relative}
+  .pj small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .pj h3{font-size:24px}
+
+  .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+  .flow{display:grid;gap:12px}
+  .flow>div{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .flow b{font-family:"Playfair Display",serif;font-weight:500;font-size:26px;color:var(--gold-d);min-width:30px;line-height:1.1}
+  .flow h4{font-size:15.5px}.flow p{font-size:14px;color:var(--grey)}
+  form{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:30px;box-shadow:0 18px 40px rgba(47,43,30,.08)}
+  form h3{font-size:30px;color:var(--d)}
+  form label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--marble)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .btn{width:100%;margin-top:20px}
+
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+  .cl{display:grid;gap:12px}
+  .cl>a,.cl>div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cl svg{width:22px;height:22px;color:var(--gold-d);flex:none}
+  .map{border-radius:10px;overflow:hidden;min-height:340px;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0}
+
+  footer{background:var(--d);color:#B9B19A;padding:30px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{width:40px;height:40px;border-radius:8px}
+  footer a{color:var(--gold);font-weight:600}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.order .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+    .usp{grid-template-columns:minmax(0,1fr)}
+    .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pr{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mark{max-width:280px}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:46px}.head h2{font-size:36px}
+    .hero .wrap{padding:44px 22px 60px}
+    .pg{grid-template-columns:minmax(0,1fr)}
+    .row{grid-template-columns:1fr}
+    .brand small{display:none}
+    nav .btn{padding:10px 14px}
+    nav .btn .hm{display:none}
+    .pj h3{font-size:20px}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Lokadipa Furniture — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="/lokadipa-furniture-jepara/logo.jpg" alt="Lokadipa Furniture"><span>LOKADIPA<small>Furniture · Jepara</small></span></a>
+  <div class="links"><a href="#produk">Produk</a><a href="#proyek">Proyek</a><a href="#pesan">Pesan Custom</a><a href="#kontak">Kontak</a></div>
+  <a class="btn btn-g" href="#pesan"><span class="hm">Minta&nbsp;</span>Penawaran</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Kursi · Meja · Sofa · Bar · Cafe</span>
+    <h1>You dream it, <em>we create it.</em></h1>
+    <p>Lokadipa Furniture membuat kursi, meja, dan sofa untuk cafe, bar, dan rumah — didesain, dirakit, dan di-finishing sendiri, dalam berbagai ukuran dan set.</p>
+    <div class="cta">
+      <a class="btn btn-g" href="#produk">Lihat produk</a>
+      <a class="btn" href="#pesan">Pesan desain custom</a>
+    </div>
+    <div class="facts">
+      <div><b>Desain sendiri</b>dari gambar sampai finishing</div>
+      <div><b>Custom</b>ukuran &amp; set</div>
+      <div><b>Jepara</b>workshop produksi</div>
+    </div>
+  </div>
+  <svg class="mark" viewBox="0 0 400 400" aria-hidden="true">
+    <defs><linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE8DF"/></linearGradient>
+    <clipPath id="c1"><path d="M115 150 L215 82 C230 72 246 72 262 82 L318 120 C334 131 334 150 320 162 L300 178 L210 116 L150 160 Z"/></clipPath>
+    <clipPath id="c2"><path d="M60 210 L100 182 L200 250 L250 214 L290 242 L200 304 Z"/></clipPath></defs>
+    <g class="slab"><path d="M115 150 L215 82 C230 72 246 72 262 82 L318 120 C334 131 334 150 320 162 L300 178 L210 116 L150 160 Z" fill="url(#mb)"/>
+      <g clip-path="url(#c1)"><path class="vein" d="M150 140 C180 120 190 130 210 110 S250 100 270 120 S300 140 320 150"/><path class="vein" d="M230 80 C240 100 236 120 260 130 S290 160 300 170"/></g></g>
+    <g class="slab b"><path d="M60 210 L100 182 L200 250 L250 214 L290 242 L200 304 Z" fill="url(#mb)"/>
+      <g clip-path="url(#c2)"><path class="vein" d="M70 210 C100 200 120 230 150 228 S190 260 210 270 S250 250 280 245"/><path class="vein" d="M120 200 C130 230 160 250 170 280"/></g></g>
+  </svg>
+</div></header>
+
+<section><div class="wrap">
+  <div class="head"><span class="eyebrow">Kenapa Lokadipa</span><h2>Kami berani menunjukkan detail produk.</h2><p>Semua dikerjakan sendiri dan Anda dilibatkan dari awal sampai jadi.</p></div>
+  <div class="usp">
+    <div class="us"><b>01</b><h3>Desain, rakit, finishing sendiri</h3><p>Proses produksi dikerjakan sendiri, sehingga harga bisa lebih bersaing.</p></div>
+    <div class="us"><b>02</b><h3>Ukuran &amp; set fleksibel</h3><p>Dapat dipesan dengan berbagai ukuran dan jumlah set sesuai kebutuhan ruang.</p></div>
+    <div class="us"><b>03</b><h3>Selalu terhubung</h3><p>Kami berkomunikasi dengan Anda selama proses, dari awal hingga produk jadi.</p></div>
+  </div>
+</div></section>
+
+<section id="produk" class="prod"><div class="wrap">
+  <div class="head"><span class="eyebrow">Produk</span><h2>Untuk cafe, bar, dan rumah.</h2><p>Model di bawah bisa disesuaikan ukuran, warna, dan bahannya. Minta katalog lengkap lewat WhatsApp.</p></div>
+  <div class="pg">
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 8v26h24M20 34v22M44 34v22M20 34h24"/><path d="M20 16h24"/></svg></div><div class="t"><h3>Hiroshima Chair</h3><p>Kursi kayu untuk area makan cafe dan rumah.</p><a href="https://wa.me/6285865828212?text=Halo%20Lokadipa%2C%20saya%20tertarik%20Hiroshima%20Chair." target="_blank">Tanya detail →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10c0 14 2 22 0 26h28c-2-4 0-12 0-26"/><path d="M18 36v20M46 36v20M18 36h28"/></svg></div><div class="t"><h3>Angelo Chair</h3><p>Kursi dengan sandaran melengkung yang nyaman.</p><a href="https://wa.me/6285865828212?text=Halo%20Lokadipa%2C%20saya%20tertarik%20Angelo%20Chair." target="_blank">Tanya detail →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 34c0-14 40-14 40 0v8H12z"/><path d="M8 34h8v12H8zM48 34h8v12h-8zM14 46v8M50 46v8"/></svg></div><div class="t"><h3>Barrel Back Sofa Chair</h3><p>Bisa custom tema dan kain, seperti varian zebra.</p><a href="https://wa.me/6285865828212?text=Halo%20Lokadipa%2C%20saya%20tertarik%20Barrel%20Back%20Sofa%20Chair." target="_blank">Tanya detail →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="32" cy="22" rx="22" ry="6"/><path d="M32 28v24M20 54h24"/></svg></div><div class="t"><h3>Cafe Table D60</h3><p>Meja bundar diameter 60 cm untuk cafe.</p><a href="https://wa.me/6285865828212?text=Halo%20Lokadipa%2C%20saya%20tertarik%20Cafe%20Table%20D60." target="_blank">Tanya detail →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="22" width="52" height="5"/><path d="M12 27l4 27M52 27l-4 27M12 40h40"/></svg></div><div class="t"><h3>Console Table</h3><p>Meja konsol untuk lobi, ruang tamu, atau display.</p><a href="https://wa.me/6285865828212?text=Halo%20Lokadipa%2C%20saya%20tertarik%20Console%20Table." target="_blank">Tanya detail →</a></div></div>
+    <div class="pc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="18" y="18" width="28" height="5"/><path d="M22 23v30M42 23v30M22 40h20"/></svg></div><div class="t"><h3>Side Table</h3><p>Meja samping pendamping sofa dan kursi.</p><a href="https://wa.me/6285865828212?text=Halo%20Lokadipa%2C%20saya%20tertarik%20side%20table." target="_blank">Tanya detail →</a></div></div>
+  </div>
+  <p class="note">Pada website final, isi mengikuti foto dan produk asli Lokadipa Furniture.</p>
+</div></section>
+
+<section id="proyek" class="proj"><div class="wrap">
+  <div class="head"><span class="eyebrow">Proyek</span><h2>Beberapa pekerjaan kami.</h2><p>Dokumentasi proyek yang selama ini ada di highlight Instagram, dirapikan sebagai portofolio.</p></div>
+  <div class="pr">
+    <div class="pj"><div><small>Event</small><h3>Karnaval SCTV</h3></div></div>
+    <div class="pj"><div><small>Residensial</small><h3>Soimah's house</h3></div></div>
+    <div class="pj"><div><small>Custom</small><h3>Custom product</h3></div></div>
+    <div class="pj"><div><small>Workshop</small><h3>Setting at works</h3></div></div>
+  </div>
+  <p class="note" style="color:#B9B19A">Pada website final, isi mengikuti foto dan proyek asli Lokadipa Furniture.</p>
+</div></section>
+
+<section id="pesan" class="order"><div class="wrap">
+  <div>
+    <div class="head" style="margin-bottom:20px"><span class="eyebrow">Pesan custom</span><h2>Ceritakan furnitur impian Anda.</h2><p>Isi formulir — pesan WhatsApp tersusun otomatis untuk tim kami.</p></div>
+    <div class="flow">
+      <div><b>1</b><div><h4>Kirim ide atau referensi</h4><p>Foto, sketsa, atau model yang Anda suka.</p></div></div>
+      <div><b>2</b><div><h4>Desain &amp; penawaran</h4><p>Kami sesuaikan ukuran, bahan, dan jumlah set.</p></div></div>
+      <div><b>3</b><div><h4>Produksi dengan update</h4><p>Anda mendapat kabar selama proses pengerjaan.</p></div></div>
+      <div><b>4</b><div><h4>Produk jadi &amp; dikirim</h4><p>Tanyakan estimasi pengiriman ke kota Anda.</p></div></div>
+    </div>
+  </div>
+  <form id="of">
+    <h3>Formulir penawaran</h3>
+    <div class="row"><div><label>Nama / usaha</label><input id="n" required placeholder="Mis. Kopi Senja"></div><div><label>Kota tujuan</label><input id="k" required placeholder="Mis. Pontianak"></div></div>
+    <div class="row"><div><label>Untuk</label><select id="u"><option>Cafe / resto</option><option>Bar</option><option>Rumah</option><option>Kantor / hotel</option></select></div><div><label>Produk</label><select id="p"><option>Kursi</option><option>Meja</option><option>Sofa</option><option>Set kursi + meja</option><option>Lainnya</option></select></div></div>
+    <div class="row"><div><label>Jumlah set / unit</label><input id="q" type="number" min="1" placeholder="Mis. 10"></div><div><label>Target selesai</label><input id="d" type="date"></div></div>
+    <label>Model / referensi</label><input id="m" placeholder="Mis. Hiroshima Chair, atau desain sendiri">
+    <label>Catatan</label><textarea id="c" rows="3" placeholder="Ukuran ruang, warna, bahan kain, anggaran"></textarea>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Kirim ke WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="kontak" class="contact"><div class="wrap">
+  <div>
+    <div class="head"><span class="eyebrow">Kontak</span><h2>Workshop Lokadipa, Jepara.</h2></div>
+    <div class="cl">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Jl. KH. Yasin No. 12, Saripan, Jepara, Jawa Tengah 59414</div>
+      <a href="https://wa.me/6285865828212" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp 0858-6582-8212</a>
+      <a href="https://www.instagram.com/furnitureklasik/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@furnitureklasik</a>
+    </div>
+  </div>
+  <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=-6.5949059,110.6744524&z=16&output=embed" title="Peta Lokadipa Furniture"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center"><img src="/lokadipa-furniture-jepara/logo.jpg" alt="Lokadipa"><div><b style="color:#F2EDE1">Lokadipa Furniture</b><br>You dream it, we create it · Jepara</div></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6285865828212?text=Halo%20Lokadipa%20Furniture%2C%20saya%20mau%20bertanya." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+document.getElementById('of').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+const t=`Halo Lokadipa Furniture, saya mau minta penawaran.\n\nNama/usaha: ${v('n')}\nKota tujuan: ${v('k')}\nUntuk: ${v('u')}\nProduk: ${v('p')}\nJumlah: ${v('q')||'-'}\nTarget selesai: ${v('d')||'-'}\nModel/referensi: ${v('m')||'-'}\nCatatan: ${v('c')||'-'}`;
+window.open('https://wa.me/6285865828212?text='+encodeURIComponent(t),'_blank');});
+</script>
+<script>window.KL_ANIM={"bar": "#C9A961", "hero": [".hero .eyebrow", ".hero h1", ".hero p", ".hero .cta", ".hero .facts", ".mark"], "reveal": [[".head", ""], [".us", "rv-s"], [".pc", "rv-s"], [".pj", "rv-s"], [".flow", "rv-l"], ["form", "rv-r"], [".cl", "rv-l"], [".map", "rv-r"]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
