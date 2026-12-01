@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/kopi-peng-pontianak/logo.jpg">
+<title>Kopi Peng — The Flavours of Sarawak · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--m:#8B161C;--m-d:#5E0E12;--m-dd:#3D090C;--p:#FFDAA6;--p-l:#FFF3E2;--cream:#FFF8EE;--ink:#2A1213;--grey:#6E5A55;--line:#F0DCC4;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.05}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+  .brand small{display:block;font-weight:500;font-size:12px;color:var(--grey)}
+  .links{display:flex;gap:22px;font-size:14px;font-weight:600}
+  .links a:hover{color:var(--m)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;border:2px solid transparent;cursor:pointer;transition:.2s}
+  .btn-m{background:var(--m);color:#fff}.btn-m:hover{background:var(--m-d)}
+  .btn-o{border-color:var(--m);color:var(--m)}.btn-o:hover{background:var(--m);color:#fff}
+  .btn-p{background:var(--p);color:var(--m-dd)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .hero{background:var(--m);color:#fff;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;opacity:.09;background-image:radial-gradient(circle at 20px 20px,var(--p) 3px,transparent 4px),radial-gradient(circle at 0 0,transparent 14px,var(--p) 15px,transparent 16px);background-size:40px 40px;animation:pat 30s linear infinite}
+  @keyframes pat{to{background-position:400px 400px,400px 400px}}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding:80px 20px 90px}
+  .tag{display:inline-block;background:var(--p);color:var(--m-dd);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  .hero h1{font-size:64px;font-weight:800;margin:18px 0 16px}
+  .hero h1 em{color:var(--p);font-style:italic;font-weight:600}
+  .hero p{font-size:18px;opacity:.9;max-width:520px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .facts{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .facts div{font-size:13px;opacity:.85}.facts b{display:block;font-family:Fraunces,serif;font-size:26px;color:var(--p)}
+
+  /* cup animation */
+  .cupbox{display:flex;justify-content:center}
+  .cup{width:100%;max-width:340px}
+  .ice{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .ice.b{animation-delay:-1.1s}.ice.c{animation-delay:-2.2s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+  .drop{animation:drip 2.6s ease-in infinite}
+  .drop.b{animation-delay:-1.3s}
+  @keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.9}100%{transform:translateY(46px);opacity:0}}
+  .swirl{stroke-dasharray:14 10;animation:sw 3s linear infinite}
+  @keyframes sw{to{stroke-dashoffset:-48}}
+  @media(prefers-reduced-motion:reduce){.hero:before,.ice,.drop,.swirl{animation:none}}
+
+  section{padding:84px 0}
+  .head{max-width:640px;margin-bottom:38px}
+  .head .k{color:var(--m);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .head h2{font-size:44px;font-weight:800;margin:8px 0 10px;color:var(--m-dd)}
+  .head p{color:var(--grey)}
+  .note{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:18px}
+
+  .menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .mc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;transition:.25s}
+  .mc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(139,22,28,.12)}
+  .mc .ic{width:54px;height:54px;border-radius:16px;background:var(--p-l);display:grid;place-items:center;color:var(--m);margin-bottom:14px}
+  .mc .ic svg{width:28px;height:28px}
+  .mc h3{font-size:22px;color:var(--m-dd);margin-bottom:6px}
+  .mc p{font-size:14px;color:var(--grey);margin-bottom:12px}
+  .mc a{font-size:13px;font-weight:700;color:var(--m)}
+
+  .outlets{background:var(--p-l)}
+  .og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .oc{background:#fff;border-radius:20px;padding:24px;border:2px solid transparent;cursor:pointer;transition:.2s}
+  .oc.on{border-color:var(--m)}
+  .oc h3{font-size:22px;color:var(--m-dd)}
+  .oc p{font-size:14px;color:var(--grey);margin:6px 0 12px}
+  .st{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#E6F6EA;color:#1C7A3A}
+  .st.pause{background:#FDECEC;color:var(--m)}
+  .map{margin-top:22px;border-radius:20px;overflow:hidden;height:340px;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;border:0}
+
+  .bulk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .bulk ul{list-style:none;margin-top:18px}
+  .bulk li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
+  .bulk li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--m)}
+  form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 18px 40px rgba(139,22,28,.08)}
+  form h3{font-size:26px;color:var(--m-dd);margin-bottom:14px}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--cream)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .btn{width:100%;justify-content:center;margin-top:18px}
+
+  .extra{background:var(--m-dd);color:#fff}
+  .extra .head h2{color:var(--p)}.extra .head p,.extra .head .k{color:#F4CFC9}
+  .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .ec{background:rgba(255,255,255,.06);border:1px solid rgba(255,218,166,.2);border-radius:20px;padding:26px}
+  .ec h3{font-size:24px;color:var(--p);margin-bottom:8px}
+  .ec p{font-size:14.5px;opacity:.85;margin-bottom:14px}
+  .halal{display:inline-flex;align-items:center;gap:8px;background:var(--p);color:var(--m-dd);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+  .cl{display:grid;gap:12px}
+  .cl a,.cl div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .cl svg{width:22px;height:22px;color:var(--m);flex:none}
+
+  footer{background:var(--m-dd);color:#F4CFC9;padding:34px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{width:42px;height:42px;border-radius:50%}
+  footer a{color:var(--p);font-weight:700}
+
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.bulk .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+    .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .og,.eg{grid-template-columns:minmax(0,1fr)}
+    .cupbox{order:-1}.cup{max-width:240px}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:42px}.head h2{font-size:34px}
+    .hero .wrap{padding:44px 20px 60px}
+    .menu{grid-template-columns:minmax(0,1fr)}
+    .row{grid-template-columns:1fr}
+    nav .btn .hm{display:none}
+    .brand small{display:none}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Kopi Peng — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="/kopi-peng-pontianak/logo.jpg" alt="Kopi Peng"><span>Kopi Peng<small>The flavours of Sarawak</small></span></a>
+  <div class="links"><a href="#menu">Menu</a><a href="#outlet">Outlet</a><a href="#bulk">Bulk Order</a><a href="#member">Member &amp; Event</a><a href="#kontak">Kontak</a></div>
+  <a class="btn btn-m" href="#bulk"><span class="hm">Pesan&nbsp;</span>Bulk Order</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Kopitiam khas Sarawak · Pontianak</span>
+    <h1>Rindu rasa <em>Sarawak?</em> Kopi Peng dulu.</h1>
+    <p>Restoran bergaya kopitiam dengan menu makanan dan minuman khas Sarawak — kini hadir di Pontianak, dari mal sampai bandara.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#menu">Lihat menu</a>
+      <a class="btn btn-o" style="border-color:var(--p);color:var(--p)" href="#outlet">Cari outlet terdekat</a>
+    </div>
+    <div class="facts">
+      <div><b>3</b>lokasi di Pontianak</div>
+      <div><b>±146</b>menu Sarawak</div>
+      <div><b>Halal</b>bersertifikat</div>
+    </div>
+  </div>
+  <div class="cupbox">
+    <svg class="cup" viewBox="0 0 300 330" aria-hidden="true">
+      <ellipse cx="150" cy="312" rx="96" ry="10" fill="#3D090C" opacity=".35"/>
+      <path d="M62 96h176l-20 196a18 18 0 0 1-18 16H100a18 18 0 0 1-18-16z" fill="#FFF3E2" opacity=".18" stroke="#FFDAA6" stroke-width="3"/>
+      <path d="M70 150h160l-15 140a14 14 0 0 1-14 12H99a14 14 0 0 1-14-12z" fill="#6B3A1E"/>
+      <path d="M70 150h160l-3 26H73z" fill="#C88B5A"/>
+      <path class="swirl" d="M90 210c30 14 90-14 120 6" stroke="#E7B184" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g class="ice"><rect x="96" y="118" width="40" height="40" rx="8" fill="#fff" opacity=".85"/><rect x="104" y="124" width="10" height="6" rx="3" fill="#fff"/></g>
+      <g class="ice b"><rect x="146" y="124" width="36" height="36" rx="8" fill="#fff" opacity=".8"/></g>
+      <g class="ice c"><rect x="186" y="114" width="32" height="32" rx="7" fill="#fff" opacity=".75"/></g>
+      <rect x="168" y="30" width="12" height="150" rx="6" fill="#8B161C" stroke="#FFDAA6" stroke-width="3" transform="rotate(12 174 105)"/>
+      <circle class="drop" cx="240" cy="160" r="5" fill="#FFDAA6"/>
+      <circle class="drop b" cx="60" cy="190" r="4" fill="#FFDAA6"/>
+      <text x="150" y="262" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="30" fill="#FFDAA6">PENG</text>
+    </svg>
+  </div>
+</div></header>
+
+<section id="menu"><div class="wrap">
+  <div class="head"><span class="k">Menu</span><h2>Cita rasa Sarawak, sehari-hari.</h2><p>Menu lengkap tiap outlet bisa sedikit berbeda — buka menu digital per outlet atau tanya langsung lewat WhatsApp.</p></div>
+  <div class="menu">
+    <div class="mc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h12v5a6 6 0 0 1-12 0z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v2M11 3v2M14 3v2"/></svg></div><h3>Kopi &amp; Teh</h3><p>Racikan kopitiam, panas atau peng (dingin).</p><a href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20tanya%20menu%20kopi%20%26%20teh." target="_blank">Tanya menu →</a></div>
+    <div class="mc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M7 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></svg></div><h3>Mi &amp; Kuah</h3><p>Mi dan hidangan berkuah ala Sarawak.</p><a href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20tanya%20menu%20mi." target="_blank">Tanya menu →</a></div>
+    <div class="mc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M8 11c1-3 7-3 8 0"/></svg></div><h3>Nasi</h3><p>Termasuk Chicken Ginger Rice yang juga tersedia untuk bulk order.</p><a href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20tanya%20menu%20nasi." target="_blank">Tanya menu →</a></div>
+    <div class="mc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="16" height="10" rx="3"/><path d="M7 9V7a5 5 0 0 1 10 0v2"/></svg></div><h3>Roti &amp; Camilan</h3><p>Teman ngopi ala kopitiam.</p><a href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20tanya%20menu%20roti%20%26%20camilan." target="_blank">Tanya menu →</a></div>
+  </div>
+  <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-m" href="https://linktr.ee/KOPIPENG.Id" target="_blank">Buka menu digital per outlet</a>
+    <a class="btn btn-o" href="https://gofood.link/a/H7hHVQQ" target="_blank">Pesan via GoFood</a>
+  </div>
+  <p class="note">Pada website final, isi mengikuti foto dan produk asli Kopi Peng.</p>
+</div></section>
+
+<section id="outlet" class="outlets"><div class="wrap">
+  <div class="head"><span class="k">Outlet</span><h2>Tiga tempat, satu rasa.</h2><p>Pilih outlet untuk melihat lokasinya di peta.</p></div>
+  <div class="og">
+    <div class="oc on" data-q="Kopi Peng Ruko Ayani MegaMall Pontianak"><span class="st">Buka</span><h3>Ruko Ayani MegaMall</h3><p>Jl. Jend. Ahmad Yani No. 18–19 Blok B (B18–B19), Pontianak</p><a class="btn btn-o" href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%20Ayani%2C%20saya%20mau%20reservasi%20meja." target="_blank">Reservasi meja</a></div>
+    <div class="oc" data-q="Gaia Bumi Raya City Pontianak"><span class="st pause">Tutup sementara</span><h3>Gaia Bumi Raya City</h3><p>Outlet pertama Kopi Peng — sedang menyiapkan sesuatu yang baru.</p><a class="btn btn-o" href="https://www.instagram.com/kopipeng.id/" target="_blank">Pantau kabarnya</a></div>
+    <div class="oc" data-q="Bandara Internasional Supadio"><span class="st">Buka</span><h3>Bandara Supadio</h3><p>Supadio International Airport, Kubu Raya — ngopi sebelum terbang.</p><a class="btn btn-o" href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20tanya%20outlet%20Bandara%20Supadio." target="_blank">Tanya outlet</a></div>
+  </div>
+  <div class="map"><iframe id="map" loading="lazy" src="https://www.google.com/maps?q=Kopi+Peng+Ruko+Ayani+MegaMall+Pontianak&output=embed" title="Peta outlet Kopi Peng"></iframe></div>
+  <p class="note">Status dan jam buka tiap outlet pada website final mengikuti data asli Kopi Peng.</p>
+</div></section>
+
+<section id="bulk" class="bulk"><div class="wrap">
+  <div>
+    <div class="head" style="margin-bottom:10px"><span class="k">Bulk Order</span><h2>Ada acara? Pesan banyak sekaligus.</h2><p>Untuk arisan, rapat kantor, syukuran, atau acara komunitas — isi formulir, pesanan langsung terkirim ke WhatsApp Kopi Peng.</p></div>
+    <ul>
+      <li>Nasi kotak, misalnya Chicken Ginger Rice</li>
+      <li>Minuman kopitiam untuk rombongan</li>
+      <li>Antar ke lokasi atau ambil di outlet</li>
+      <li>Konfirmasi menu, jumlah, dan harga langsung oleh tim Kopi Peng</li>
+    </ul>
+  </div>
+  <form id="bf">
+    <h3>Formulir bulk order</h3>
+    <div class="row"><div><label>Nama</label><input id="bn" required placeholder="Nama Anda"></div><div><label>Instansi / acara</label><input id="bi" placeholder="Mis. rapat kantor"></div></div>
+    <div class="row"><div><label>Tanggal acara</label><input id="bd" type="date" required></div><div><label>Jumlah porsi</label><input id="bq" type="number" min="10" placeholder="Mis. 50" required></div></div>
+    <label>Menu yang diminati</label>
+    <select id="bm"><option>Chicken Ginger Rice</option><option>Paket nasi + minuman</option><option>Minuman saja</option><option>Belum tahu — minta rekomendasi</option></select>
+    <label>Diantar / diambil</label>
+    <select id="bt"><option>Diantar ke lokasi</option><option>Ambil di outlet Ayani</option></select>
+    <label>Catatan</label><textarea id="bc" rows="3" placeholder="Alamat, jam, pantangan makanan, dll."></textarea>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Kirim ke WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="member" class="extra"><div class="wrap">
+  <div class="head"><span class="k">Lebih dari sekadar ngopi</span><h2>Member, event, dan merchandise.</h2><p>Hal-hal yang selama ini hanya ada di highlight Instagram, dirangkum di satu tempat.</p></div>
+  <div class="eg">
+    <div class="ec"><span class="halal">✓ Bersertifikat halal</span><h3>Loyalty Member</h3><p>Kumpulkan poin setiap berkunjung. Cara daftar dan hadiahnya dijelaskan lengkap di sini.</p><a class="btn btn-p" href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20daftar%20Loyalty%20Member." target="_blank">Daftar member</a></div>
+    <div class="ec"><h3>Event &amp; tempat acara</h3><p>Pakai Kopi Peng untuk kumpul komunitas atau acara kecil. Ceritakan rencana Anda, tim kami bantu atur.</p><a class="btn btn-p" href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20tanya%20untuk%20acara%2Fevent." target="_blank">Tanya untuk acara</a></div>
+    <div class="ec"><h3>Merchandise</h3><p>Tumbler Series dan merchandise Kopi Peng lainnya — cek ketersediaan sebelum datang.</p><a class="btn btn-p" href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20tanya%20stok%20tumbler%2Fmerchandise." target="_blank">Tanya stok</a></div>
+  </div>
+</div></section>
+
+<section id="kontak" class="contact"><div class="wrap">
+  <div>
+    <div class="head"><span class="k">Kontak</span><h2>Mampir, atau sapa kami dulu.</h2></div>
+    <div class="cl">
+      <a href="https://wa.me/6281347431260" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>0813-4743-1260 (WhatsApp)</a>
+      <a href="https://www.instagram.com/kopipeng.id/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@kopipeng.id</a>
+      <a href="https://www.tiktok.com/@kopipengindonesia" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c1 3 3 4 6 4"/></svg>@kopipengindonesia</a>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Ruko Ayani MegaMall B18–B19, Pontianak</div>
+    </div>
+  </div>
+  <div class="map" style="margin-top:0;height:100%;min-height:340px"><iframe loading="lazy" src="https://www.google.com/maps?q=Kopi+Peng+Ruko+Ayani+MegaMall+Pontianak&output=embed" title="Peta Kopi Peng Ayani"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center"><img src="/kopi-peng-pontianak/logo.jpg" alt="Kopi Peng"><div><b style="color:#fff">Kopi Peng</b><br>The flavours of Sarawak · Pontianak</div></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6281347431260?text=Halo%20Kopi%20Peng%2C%20saya%20mau%20bertanya." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+document.querySelectorAll('.oc').forEach(c=>c.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  document.querySelectorAll('.oc').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  document.getElementById('map').src='https://www.google.com/maps?q='+encodeURIComponent(c.dataset.q)+'&output=embed';
+}));
+document.getElementById('bf').addEventListener('submit',e=>{
+  e.preventDefault();const v=id=>document.getElementById(id).value;
+  const t=`Halo Kopi Peng, saya mau bulk order.%0A%0ANama: ${v('bn')}%0AInstansi/acara: ${v('bi')}%0ATanggal: ${v('bd')}%0AJumlah: ${v('bq')} porsi%0AMenu: ${v('bm')}%0APengambilan: ${v('bt')}%0ACatatan: ${v('bc')}`;
+  window.open('https://wa.me/6281347431260?text='+t.split('%0A').map(encodeURIComponent).join('%0A'),'_blank');
+});
+</script>
+<script>window.KL_ANIM={"bar": "#8B161C", "hero": [".hero .tag", ".hero h1", ".hero p", ".hero .cta", ".hero .facts", ".cupbox"], "reveal": [[".head", ""], [".mc", "rv-s"], [".oc", "rv-s"], [".bulk ul", "rv-l"], ["form", "rv-r"], [".ec", "rv-s"], [".cl", "rv-l"]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
