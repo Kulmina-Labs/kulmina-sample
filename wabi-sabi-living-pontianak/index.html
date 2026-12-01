@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/wabi-sabi-living-pontianak/logo.png">
+<title>Wabi Sabi Living — Handmade Furniture Pontianak · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--w:#471F06;--w2:#6B3A1A;--w3:#A8754A;--sand:#EFE6D8;--linen:#F8F4EC;--ink:#231A13;--grey:#6F6457;--line:#E2D7C5;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--linen);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.02}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:rgba(248,244,236,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:14px}
+  nav img{height:54px}
+  .links{display:flex;gap:28px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .links a:hover{color:var(--w3)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--w);cursor:pointer;transition:.25s;background:none;font-family:inherit}
+  .btn-d{background:var(--w);color:var(--linen)}.btn-d:hover{background:var(--ink)}
+  .btn-l{color:var(--w)}.btn-l:hover{background:var(--w);color:var(--linen)}
+  .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;padding:80px 22px 90px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--w3)}
+  .hero h1{font-size:76px;color:var(--w);margin:16px 0 18px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--w3)}
+  .hero p{font-size:17px;color:var(--grey);max-width:480px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .meta{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+  .meta div{font-size:13px;color:var(--grey)}
+  .meta b{display:block;font-family:Cormorant,serif;font-size:30px;color:var(--w);line-height:1.1}
+
+  .art{position:relative;aspect-ratio:1/1.05;background:var(--sand);overflow:hidden}
+  .art svg{position:absolute;inset:0;width:100%;height:100%}
+  .grain path{fill:none;stroke:var(--w3);stroke-width:1.4;opacity:.45;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 6s ease forwards infinite alternate}
+  .grain path:nth-child(2){animation-delay:.4s}.grain path:nth-child(3){animation-delay:.8s}.grain path:nth-child(4){animation-delay:1.2s}.grain path:nth-child(5){animation-delay:1.6s}.grain path:nth-child(6){animation-delay:2s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .house{stroke-dasharray:1200;stroke-dashoffset:1200;animation:house 3.2s ease .3s forwards}
+  @keyframes house{to{stroke-dashoffset:0}}
+  .tbl{animation:rise 1.2s ease 2.2s both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .art .cap{position:absolute;left:22px;bottom:20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--w)}
+  @media(prefers-reduced-motion:reduce){.grain path,.house{animation:none;stroke-dashoffset:0}.tbl{animation:none}}
+
+  section{padding:90px 0}
+  .head{max-width:640px;margin-bottom:42px}
+  .head h2{font-size:54px;color:var(--w);margin:12px 0 14px}
+  .head p{color:var(--grey)}
+  .note{font-size:12.5px;color:var(--grey);font-style:italic;margin-top:20px}
+
+  .coll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .cc{background:#fff;border:1px solid var(--line);transition:.3s}
+  .cc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(71,31,6,.1)}
+  .cc .ph{aspect-ratio:4/3;background:var(--sand);display:grid;place-items:center;position:relative;overflow:hidden}
+  .cc .ph:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 18px,rgba(168,117,74,.12) 18px 19px)}
+  .cc .ph svg{width:96px;height:96px;position:relative;color:var(--w)}
+  .cc .t{padding:20px 22px 24px}
+  .cc h3{font-size:28px;color:var(--w)}
+  .cc p{font-size:14px;color:var(--grey);margin:4px 0 12px}
+  .cc a{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--w3)}
+
+  .custom{background:var(--w);color:var(--linen)}
+  .custom .head h2{color:var(--linen)}.custom .head p{color:#D9C8B4}
+  .custom .eyebrow{color:#D9AE84}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.12)}
+  .steps div{background:var(--w);padding:28px 24px}
+  .steps b{font-family:Cormorant,serif;font-size:46px;color:#D9AE84;line-height:1}
+  .steps h3{font-size:26px;margin:10px 0 8px}
+  .steps p{font-size:14px;color:#D9C8B4}
+
+  .proj .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .pj{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,var(--w2),var(--w));color:var(--linen);display:flex;align-items:flex-end;padding:20px;overflow:hidden}
+  .pj:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(95deg,transparent 0 22px,rgba(255,255,255,.05) 22px 23px)}
+  .pj div{position:relative}
+  .pj small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#D9AE84}
+  .pj h3{font-size:30px}
+
+  .book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;align-items:start}
+  form{background:#fff;border:1px solid var(--line);padding:32px}
+  form h3{font-size:32px;color:var(--w);margin-bottom:4px}
+  .seg{display:flex;border:1px solid var(--w);margin:14px 0 4px}
+  .seg button{flex:1;padding:11px;border:0;background:none;font:inherit;font-weight:600;font-size:13px;cursor:pointer;color:var(--w)}
+  .seg button.on{background:var(--w);color:var(--linen)}
+  form label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);font:inherit;background:var(--linen)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .btn{width:100%;margin-top:22px}
+  .only-c{display:block}.only-a{display:none}
+  form.appt .only-c{display:none}form.appt .only-a{display:block}
+  .info{display:grid;gap:14px;margin-top:8px}
+  .info div{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .info svg{width:22px;height:22px;color:var(--w3);flex:none;margin-top:3px}
+  .map{margin-top:22px;height:280px;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;border:0}
+
+  footer{background:var(--ink);color:#BDAE9C;padding:34px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer a{color:#D9AE84;font-weight:700}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}
+    .coll{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps,.proj .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .art{max-width:520px}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:52px}.head h2{font-size:42px}
+    .hero .wrap{padding:44px 22px 60px;gap:34px}
+    .coll,.steps{grid-template-columns:minmax(0,1fr)}
+    .row{grid-template-columns:1fr}
+    nav img{height:44px}
+    .pj{padding:14px}.pj h3{font-size:23px;word-break:break-word}
+    nav .btn{padding:11px 14px}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Wabi Sabi Living Pontianak — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a href="#"><img src="/wabi-sabi-living-pontianak/logo.png" alt="Wabi Sabi Living"></a>
+  <div class="links"><a href="#koleksi">Koleksi</a><a href="#custom">Custom</a><a href="#proyek">Proyek</a><a href="#kunjungi">Kunjungi</a></div>
+  <a class="btn btn-d" href="#kunjungi">Book appointment</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Handmade furniture · Pontianak</span>
+    <h1>Beauty in <em>imperfection.</em></h1>
+    <p>Furnitur kayu buatan tangan — meja makan, kursi, bench, sofa, dan kabinet — yang bisa disesuaikan dengan ukuran dan selera ruang Anda.</p>
+    <div class="cta">
+      <a class="btn btn-d" href="#koleksi">Lihat koleksi</a>
+      <a class="btn btn-l" href="#custom">Mulai proyek custom</a>
+    </div>
+    <div class="meta">
+      <div><b>5.0</b>rating Google Maps (26 ulasan)</div>
+      <div><b>Custom</b>ukuran &amp; finishing</div>
+      <div><b>Workshop</b>Sungai Raya, Kubu Raya</div>
+    </div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 500 525" aria-hidden="true">
+      <g class="grain">
+        <path d="M-10 70 C120 40 220 110 520 60"/>
+        <path d="M-10 140 C160 110 300 170 520 130"/>
+        <path d="M-10 420 C140 390 260 450 520 410"/>
+        <path d="M-10 470 C200 440 320 500 520 455"/>
+        <path d="M-10 210 C100 190 210 240 330 205 C420 180 470 220 520 200"/>
+        <path d="M-10 365 C150 340 260 395 520 355"/>
+      </g>
+      <path class="house" d="M120 430 V215 L250 120 L380 215 V430" fill="none" stroke="#471F06" stroke-width="3"/>
+      <path class="house" d="M120 430 V215 L250 120 L265 131 L150 222 V430 Z" fill="#471F06" stroke="none" opacity=".92"/>
+      <g class="tbl">
+        <rect x="175" y="340" width="190" height="14" fill="#6B3A1A"/>
+        <rect x="190" y="354" width="10" height="70" fill="#6B3A1A"/>
+        <rect x="340" y="354" width="10" height="70" fill="#6B3A1A"/>
+        <path d="M215 300 h34 v40 h-34z M300 300 h34 v40 h-34z" fill="none" stroke="#A8754A" stroke-width="3"/>
+        <circle cx="270" cy="318" r="12" fill="#A8754A" opacity=".6"/>
+      </g>
+      <line x1="60" y1="432" x2="440" y2="432" stroke="#471F06" stroke-width="2"/>
+    </svg>
+    <span class="cap">Handmade · Custom project</span>
+  </div>
+</div></header>
+
+<section id="koleksi"><div class="wrap">
+  <div class="head"><span class="eyebrow">Koleksi</span><h2>Dibuat untuk dipakai setiap hari.</h2><p>Setiap koleksi bisa dipesan dengan ukuran dan finishing yang disesuaikan. Tanyakan katalog lengkapnya lewat WhatsApp.</p></div>
+  <div class="coll">
+    <div class="cc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="24" width="52" height="5"/><path d="M12 29v22M52 29v22"/></svg></div><div class="t"><h3>Dining Table</h3><p>Meja makan kayu untuk rumah dan kafe.</p><a href="https://wa.me/6285393679454?text=Halo%20Wabi%20Sabi%20Living%2C%20saya%20mau%20lihat%20katalog%20Dining%20Table." target="_blank">Minta katalog →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 8v26h24M20 34v22M44 34v22M20 34h24"/><path d="M20 20h20"/></svg></div><div class="t"><h3>Dining Chair</h3><p>Kursi makan pasangan untuk meja Anda.</p><a href="https://wa.me/6285393679454?text=Halo%20Wabi%20Sabi%20Living%2C%20saya%20mau%20lihat%20katalog%20Dining%20Chair." target="_blank">Minta katalog →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="28" width="52" height="6"/><path d="M12 34v16M52 34v16"/></svg></div><div class="t"><h3>Bench</h3><p>Bangku panjang untuk ruang makan atau teras.</p><a href="https://wa.me/6285393679454?text=Halo%20Wabi%20Sabi%20Living%2C%20saya%20mau%20lihat%20katalog%20Bench." target="_blank">Minta katalog →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 30h48v14H8z"/><path d="M12 30v-8h40v8M8 30v-4M56 30v-4M12 44v6M52 44v6"/></svg></div><div class="t"><h3>Sofa</h3><p>Sofa dengan rangka kayu dan dudukan nyaman.</p><a href="https://wa.me/6285393679454?text=Halo%20Wabi%20Sabi%20Living%2C%20saya%20mau%20lihat%20katalog%20Sofa." target="_blank">Minta katalog →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="16" width="48" height="32"/><path d="M24 16v32M40 16v32M14 48v6M50 48v6"/></svg></div><div class="t"><h3>Cabinet &amp; Credenza</h3><p>Penyimpanan yang rapi dengan karakter kayu.</p><a href="https://wa.me/6285393679454?text=Halo%20Wabi%20Sabi%20Living%2C%20saya%20mau%20lihat%20katalog%20Cabinet." target="_blank">Minta katalog →</a></div></div>
+    <div class="cc"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 50 50 10M18 54 54 18"/><circle cx="14" cy="14" r="6"/></svg></div><div class="t"><h3>Custom Wood</h3><p>Punya desain sendiri? Kami buatkan sesuai gambar.</p><a href="#custom">Mulai custom →</a></div></div>
+  </div>
+  <p class="note">Pada website final, isi mengikuti foto dan produk asli Wabi Sabi Living.</p>
+</div></section>
+
+<section id="custom" class="custom"><div class="wrap">
+  <div class="head"><span class="eyebrow">Custom project</span><h2>Dari ide sampai terpasang di ruang Anda.</h2><p>Untuk rumah, kafe, maupun kantor — ceritakan kebutuhan Anda, tim kami bantu dari desain sampai pengiriman.</p></div>
+  <div class="steps">
+    <div><b>01</b><h3>Konsultasi</h3><p>Kirim ukuran ruang, referensi, dan kebutuhan Anda.</p></div>
+    <div><b>02</b><h3>Desain &amp; penawaran</h3><p>Kami usulkan desain, ukuran, finishing, dan harga.</p></div>
+    <div><b>03</b><h3>Pengerjaan</h3><p>Furnitur dibuat dengan tangan di workshop kami.</p></div>
+    <div><b>04</b><h3>Kirim &amp; pasang</h3><p>Furnitur diantar dan ditata di lokasi Anda.</p></div>
+  </div>
+  <p class="note" style="color:#D9C8B4">Tahapan dan layanan pada website final mengikuti alur kerja asli Wabi Sabi Living.</p>
+</div></section>
+
+<section id="proyek" class="proj"><div class="wrap">
+  <div class="head"><span class="eyebrow">Proyek</span><h2>Beberapa ruang yang sudah kami isi.</h2><p>Proyek yang selama ini tersimpan di highlight Instagram, ditampilkan sebagai portofolio untuk calon klien rumah dan usaha.</p></div>
+  <div class="grid">
+    <div class="pj"><div><small>Project</small><h3>MACNA</h3></div></div>
+    <div class="pj"><div><small>Project</small><h3>ANOMALI</h3></div></div>
+    <div class="pj"><div><small>Project</small><h3>KENCANA</h3></div></div>
+    <div class="pj"><div><small>Project</small><h3>Mr. W</h3></div></div>
+  </div>
+  <p class="note">Pada website final, isi mengikuti foto dan proyek asli Wabi Sabi Living.</p>
+</div></section>
+
+<section id="kunjungi" class="book" style="background:var(--sand)"><div class="wrap">
+  <div>
+    <div class="head" style="margin-bottom:20px"><span class="eyebrow">Kunjungi kami</span><h2>Lihat dan rasakan kayunya langsung.</h2><p>Buat janji kunjungan agar tim kami siap menemani, atau kirim permintaan proyek custom.</p></div>
+    <div class="info">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Jl. Sungai Raya Dalam, Komp. Srikandi 1, Sungai Raya, Kubu Raya, Kalimantan Barat 78121</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg><a href="https://wa.me/6285393679454" target="_blank">0853-9367-9454 (telepon / WhatsApp)</a></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><a href="https://www.instagram.com/wabisabiliving.pontianak/" target="_blank">@wabisabiliving.pontianak</a></div>
+    </div>
+    <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=-0.0963863,109.353082&z=16&output=embed" title="Peta Wabi Sabi Living"></iframe></div>
+  </div>
+  <form id="bf">
+    <h3>Book appointment</h3>
+    <div class="seg" id="sg"><button type="button" class="on" data-m="a">Kunjungan</button><button type="button" data-m="c">Proyek custom</button></div>
+    <div class="row"><div><label>Nama</label><input id="bn" required placeholder="Nama Anda"></div><div><label>Untuk</label><select id="bu"><option>Rumah</option><option>Kafe / restoran</option><option>Kantor</option><option>Lainnya</option></select></div></div>
+    <div class="only-a"><div class="row"><div><label>Tanggal kunjungan</label><input id="bd" type="date"></div><div><label>Perkiraan jam</label><input id="bt" type="time"></div></div></div>
+    <div class="only-c"><label>Furnitur yang dibutuhkan</label><input id="bf2" placeholder="Mis. meja makan 6 kursi"><label>Ukuran ruang / furnitur</label><input id="bs" placeholder="Mis. meja 180 x 90 cm"></div>
+    <label>Catatan</label><textarea id="bc" rows="3" placeholder="Referensi, warna, atau pertanyaan lain"></textarea>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Kirim ke WhatsApp</button>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--linen)">Wabi Sabi Living</b> · Handmade furniture · Pontianak</div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6285393679454?text=Halo%20Wabi%20Sabi%20Living%2C%20saya%20mau%20bertanya." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+const f=document.getElementById('bf');let mode='a';f.classList.add('appt');
+document.querySelectorAll('#sg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#sg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;f.classList.toggle('appt',mode==='a');}));
+f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+  const t=mode==='a'?`Halo Wabi Sabi Living, saya mau buat janji kunjungan.\n\nNama: ${v('bn')}\nUntuk: ${v('bu')}\nTanggal: ${v('bd')||'-'}\nJam: ${v('bt')||'-'}\nCatatan: ${v('bc')||'-'}`
+  :`Halo Wabi Sabi Living, saya mau diskusi proyek custom.\n\nNama: ${v('bn')}\nUntuk: ${v('bu')}\nFurnitur: ${v('bf2')||'-'}\nUkuran: ${v('bs')||'-'}\nCatatan: ${v('bc')||'-'}`;
+  window.open('https://wa.me/6285393679454?text='+encodeURIComponent(t),'_blank');});
+</script>
+<script>window.KL_ANIM={"bar": "#471F06", "hero": [".hero .eyebrow", ".hero h1", ".hero p", ".hero .cta", ".hero .meta", ".art"], "reveal": [[".head", ""], [".cc", "rv-s"], [".steps > div", "rv-s"], [".pj", "rv-s"], [".info", "rv-l"], ["form", "rv-r"]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
