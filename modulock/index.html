@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/modulock/logo.png">
+<title>Modulock — Semi Modular Furniture System · Contoh Website oleh Kulmina Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#DAD9D5;--paper:#F2F1EE;--k:#2E2D2C;--k2:#5F5E5D;--wood:#C69A6D;--wood-d:#9A7148;--line:#C9C7C2;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--k);background:var(--paper);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05}
+  .notice{background:#0A1D3F;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .notice b{color:#F2B233}
+  nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--k)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+  nav img{height:34px}
+  .links{display:flex;gap:24px;font-size:14px;font-weight:700}
+  .links a:hover{text-decoration:underline}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;font-weight:700;font-size:14px;border:2px solid var(--k);cursor:pointer;transition:.15s;font-family:inherit;background:none;border-radius:4px}
+  .btn-k{background:var(--k);color:#fff}.btn-k:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--wood)}
+  .btn-o:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--k)}
+  .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn svg{width:18px;height:18px}
+
+  .hero{background:var(--bg)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:70px 22px 80px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:2px solid var(--k);padding:5px 10px}
+  .hero h1{font-size:64px;margin:18px 0 16px}
+  .hero p{font-size:17px;color:var(--k2);max-width:480px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .open{display:inline-flex;gap:10px;align-items:center;margin-top:24px;font-size:14px;font-weight:700}
+  .dot{width:10px;height:10px;border-radius:50%;background:#2E9E5B}
+  .dot.off{background:#C0453A}
+
+  /* stacking shelf */
+  .shelf{width:100%;max-width:440px;display:block;margin:0 auto}
+  .blk{animation:drop .7s cubic-bezier(.3,1.4,.5,1) both}
+  .blk:nth-of-type(2){animation-delay:.25s}.blk:nth-of-type(3){animation-delay:.5s}.blk:nth-of-type(4){animation-delay:.75s}.blk:nth-of-type(5){animation-delay:1s}.blk:nth-of-type(6){animation-delay:1.25s}
+  @keyframes drop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+  .add{animation:addm 4s ease-in-out 2s infinite}
+  @keyframes addm{0%,20%{transform:translateX(70px);opacity:0}40%,80%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+  @media(prefers-reduced-motion:reduce){.blk,.add{animation:none}}
+
+  section{padding:84px 0}
+  .head{max-width:640px;margin-bottom:36px}
+  .head h2{font-size:44px;margin:10px 0 12px}
+  .head p{color:var(--k2)}
+  .note{font-size:12.5px;color:var(--k2);font-style:italic;margin-top:18px}
+
+  .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .hw{background:#fff;border:2px solid var(--k);padding:26px;position:relative}
+  .hw b{position:absolute;top:-18px;left:20px;background:var(--wood);border:2px solid var(--k);font-family:"Alfa Slab One",serif;font-weight:400;padding:2px 12px}
+  .hw h3{font-size:24px;margin:8px 0 8px}
+  .hw p{font-size:14.5px;color:var(--k2)}
+
+  .cfg{background:var(--bg);border-top:2px solid var(--k);border-bottom:2px solid var(--k)}
+  .cfg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .board{background:var(--paper);border:2px solid var(--k);padding:24px;display:grid;place-items:center;min-height:360px}
+  .grid{display:grid;gap:6px}
+  .cell{width:58px;height:46px;background:var(--wood);border:2px solid var(--k);transition:.2s}
+  .cell.closed{background:repeating-linear-gradient(90deg,var(--wood-d) 0 8px,var(--wood) 8px 16px)}
+  .ctl{background:#fff;border:2px solid var(--k);padding:26px}
+  .ctl h3{font-size:26px;margin-bottom:6px}
+  .ctl label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+  .ctl input[type=range]{width:100%;accent-color:#9A7148}
+  .ctl input[type=text],.ctl textarea,.ctl select{width:100%;padding:11px 13px;border:2px solid var(--line);font:inherit;background:var(--paper)}
+  .sum{margin-top:14px;font-size:14px;background:var(--paper);border:2px dashed var(--line);padding:12px}
+  .ctl .btn{width:100%;margin-top:16px}
+
+  .res .rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .rc{display:block;background:#fff;border:2px solid var(--k);padding:24px;transition:.15s}
+  .rc:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--k)}
+  .rc svg{width:34px;height:34px;color:var(--wood-d)}
+  .rc h3{font-size:22px;margin:12px 0 6px}
+  .rc p{font-size:14px;color:var(--k2)}
+
+  .use .ug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .uc{aspect-ratio:3/4;background:linear-gradient(170deg,#E8E6E1,#CFCCC5);border:2px solid var(--k);display:flex;align-items:flex-end;padding:16px;position:relative;overflow:hidden}
+  .uc svg{position:absolute;top:18%;left:50%;transform:translateX(-50%);width:60%}
+  .uc b{position:relative;font-family:"Alfa Slab One",serif;font-weight:400;font-size:18px}
+
+  .warn{background:#FFF3E8;border:2px solid #C0453A;padding:20px 22px;display:flex;gap:14px;align-items:flex-start;margin-top:30px}
+  .warn svg{width:28px;height:28px;color:#C0453A;flex:none}
+
+  .contact .cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .contact .cl>a,.contact .cl>div{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--k);padding:18px}
+  .contact svg{width:22px;height:22px;flex:none}
+
+  footer{background:var(--k);color:#C9C7C2;padding:28px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer img{height:26px;background:var(--bg);padding:3px 6px}
+  footer a{color:#fff;font-weight:700}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:30px;height:30px;color:#fff}
+
+  @media(max-width:960px){
+    .links{display:none}
+    .hero .wrap,.cfg .wrap{grid-template-columns:minmax(0,1fr)}
+    .how,.res .rg,.contact .cl{grid-template-columns:minmax(0,1fr)}
+    .use .ug{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shelf{max-width:300px}
+  }
+  @media(max-width:520px){
+    .hero h1{font-size:42px}.head h2{font-size:32px}
+    .hero .wrap{padding:40px 22px 56px}
+    .cell{width:44px;height:36px}
+    nav .btn{padding:10px 14px}
+  }
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk Modulock — bukan situs resmi.</div>
+
+<nav><div class="wrap">
+  <a href="#"><img src="/modulock/logo.png" alt="Modulock"></a>
+  <div class="links"><a href="#cara">Cara Kerja</a><a href="#rakit">Rancang Rak</a><a href="#unduh">Katalog &amp; Panduan</a><a href="#kontak">Kontak</a></div>
+  <a class="btn btn-k" href="#rakit">Rancang rakmu</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Semi modular furniture system</span>
+    <h1>Susun rakmu sendiri, sesuai ruangmu.</h1>
+    <p>Sistem rak semi-modular untuk furnitur dan dekorasi rumah. Mulai dari satu kit, lalu tambah, ubah, dan atur ulang kapan saja.</p>
+    <div class="cta">
+      <a class="btn btn-k" href="#rakit">Coba rancang</a>
+      <a class="btn btn-o" href="#unduh">Lihat katalog &amp; harga</a>
+    </div>
+    <div class="open"><span class="dot" id="dot"></span><span id="st">Senin–Jumat 09.00–17.00 · Sabtu 09.00–13.00</span></div>
+  </div>
+  <svg class="shelf" viewBox="0 0 400 380" aria-hidden="true">
+    <rect x="20" y="350" width="360" height="8" fill="#2E2D2C"/>
+    <g class="blk"><rect x="60" y="270" width="90" height="78" fill="#C69A6D" stroke="#2E2D2C" stroke-width="4"/></g>
+    <g class="blk"><rect x="150" y="270" width="90" height="78" fill="#C69A6D" stroke="#2E2D2C" stroke-width="4"/><rect x="168" y="290" width="54" height="40" fill="#9A7148"/></g>
+    <g class="blk"><rect x="60" y="192" width="90" height="78" fill="#C69A6D" stroke="#2E2D2C" stroke-width="4"/><circle cx="105" cy="246" r="14" fill="#5F5E5D"/></g>
+    <g class="blk"><rect x="150" y="192" width="90" height="78" fill="#C69A6D" stroke="#2E2D2C" stroke-width="4"/><rect x="164" y="208" width="10" height="56" fill="#2E2D2C"/><rect x="178" y="214" width="10" height="50" fill="#5F5E5D"/><rect x="192" y="204" width="10" height="60" fill="#2E2D2C"/></g>
+    <g class="blk"><rect x="60" y="114" width="90" height="78" fill="#C69A6D" stroke="#2E2D2C" stroke-width="4"/><path d="M90 186c0-20 30-20 30 0" fill="#7E9B6A"/></g>
+    <g class="blk"><rect x="150" y="114" width="90" height="78" fill="#C69A6D" stroke="#2E2D2C" stroke-width="4"/></g>
+    <g class="add"><rect x="240" y="270" width="90" height="78" fill="#E0BE97" stroke="#2E2D2C" stroke-width="4" stroke-dasharray="10 6"/><text x="285" y="318" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="30" fill="#2E2D2C">+</text></g>
+  </svg>
+</div></header>
+
+<section id="cara"><div class="wrap">
+  <div class="head"><h2>Cara kerjanya sederhana.</h2><p>Tidak perlu tukang — panduan rakit tersedia untuk setiap modul.</p></div>
+  <div class="how">
+    <div class="hw"><b>1</b><h3>Pilih kit</h3><p>Mulai dari kit sesuai kebutuhan ruang dan barangmu.</p></div>
+    <div class="hw"><b>2</b><h3>Rakit sendiri</h3><p>Ikuti panduan rakit, termasuk closed shelves dan vertical metal clamp untuk sekat.</p></div>
+    <div class="hw"><b>3</b><h3>Tambah kapan saja</h3><p>Butuh ruang lebih? Tambahkan modul tanpa mengganti rak lama.</p></div>
+  </div>
+  <p class="note">Pada website final, langkah dan komponen mengikuti panduan resmi Modulock.</p>
+</div></section>
+
+<section id="rakit" class="cfg"><div class="wrap">
+  <div class="board"><div class="grid" id="grid"></div></div>
+  <div class="ctl">
+    <h3>Rancang rakmu</h3>
+    <p style="font-size:14px;color:var(--k2)">Atur jumlah kolom dan baris, pilih sel yang ingin tertutup, lalu kirim ke admin untuk dihitungkan.</p>
+    <label>Kolom: <span id="cv">3</span></label><input type="range" id="cols" min="1" max="6" value="3">
+    <label>Baris: <span id="rv">3</span></label><input type="range" id="rows" min="1" max="5" value="3">
+    <label>Warna (lihat Color Code)</label><input type="text" id="col" placeholder="Mis. warna natural">
+    <label>Nama &amp; kota</label><input type="text" id="nm" placeholder="Mis. Rina, Pontianak">
+    <div class="sum" id="sum"></div>
+    <button class="btn btn-wa" id="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Kirim rancangan ke WhatsApp</button>
+    <p class="note">Ukuran modul, warna, dan harga pada website final mengikuti katalog asli Modulock.</p>
+  </div>
+</div></section>
+
+<section id="unduh" class="res"><div class="wrap">
+  <div class="head"><h2>Katalog, harga &amp; panduan.</h2><p>Semua dokumen penting dalam satu tempat.</p></div>
+  <div class="rg">
+    <a class="rc" href="https://linktr.ee/modulock.id" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h8M9 17h8"/></svg><h3>Full catalog &amp; price list</h3><p>Daftar modul, kit, dan harga terbaru.</p></a>
+    <a class="rc" href="https://linktr.ee/modulock.id" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 6l4 4-8 8H6v-4z"/><path d="M3 21h18"/></svg><h3>Panduan rakit</h3><p>Langkah merakit modul tanpa stres.</p></a>
+    <a class="rc" href="https://linktr.ee/modulock.id" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><h3>Syarat pembelian</h3><p>Ketentuan sebelum memesan.</p></a>
+  </div>
+  <div class="use" style="margin-top:56px">
+    <div class="head" style="margin-bottom:22px"><h2 style="font-size:34px">Dipakai di mana saja.</h2></div>
+    <div class="ug">
+      <div class="uc"><svg viewBox="0 0 60 60"><rect x="5" y="10" width="50" height="40" fill="none" stroke="#2E2D2C" stroke-width="3"/><path d="M5 30h50M30 10v40" stroke="#2E2D2C" stroke-width="3"/></svg><b>Ruang keluarga</b></div>
+      <div class="uc"><svg viewBox="0 0 60 60"><rect x="15" y="5" width="30" height="50" fill="none" stroke="#2E2D2C" stroke-width="3"/><path d="M15 22h30M15 38h30" stroke="#2E2D2C" stroke-width="3"/></svg><b>Kamar &amp; studio</b></div>
+      <div class="uc"><svg viewBox="0 0 60 60"><rect x="5" y="20" width="50" height="30" fill="none" stroke="#2E2D2C" stroke-width="3"/><path d="M22 20v30M38 20v30" stroke="#2E2D2C" stroke-width="3"/></svg><b>Dapur</b></div>
+      <div class="uc"><svg viewBox="0 0 60 60"><rect x="5" y="5" width="50" height="50" fill="none" stroke="#2E2D2C" stroke-width="3"/><path d="M5 22h50M5 38h50M22 5v50M38 5v50" stroke="#2E2D2C" stroke-width="3"/></svg><b>Ruang publik</b></div>
+    </div>
+    <p class="note">Pada website final, isi mengikuti foto asli pelanggan Modulock (tagged &amp; In Public Space).</p>
+  </div>
+  <div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Awas penipuan.</b> Pastikan Anda hanya berbelanja melalui kanal resmi Modulock yang tercantum di halaman ini.</div></div>
+</div></section>
+
+<section id="kontak" class="contact" style="padding:56px 0"><div class="wrap">
+  <div class="cl">
+    <a href="https://wa.me/6281227776839" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp (chat only) 0812-2777-6839</a>
+    <a href="https://www.instagram.com/modulock.id/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@modulock.id</a>
+    <a href="https://linktr.ee/modulock.id" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Belanja di Shopee</a>
+  </div>
+  <p class="note">Pada website final, alamat showroom dan peta ditambahkan sesuai data asli Modulock.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center"><img src="/modulock/logo.png" alt="Modulock"><span>Semi modular furniture system</span></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/6281227776839?text=Halo%20Modulock%2C%20saya%20mau%20bertanya." target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+const $=id=>document.getElementById(id);let closed=new Set();
+function draw(){const c=+$('cols').value,r=+$('rows').value;$('cv').textContent=c;$('rv').textContent=r;const g=$('grid');g.style.gridTemplateColumns=`repeat(${c},auto)`;g.innerHTML='';
+ for(let i=0;i<r*c;i++){const d=document.createElement('div');d.className='cell'+(closed.has(i)?' closed':'');d.title='Klik untuk ubah terbuka/tertutup';d.onclick=()=>{closed.has(i)?closed.delete(i):closed.add(i);draw()};g.appendChild(d)}
+ closed.forEach(i=>{if(i>=r*c)closed.delete(i)});
+ $('sum').innerHTML=`<b>${c} kolom × ${r} baris</b> = ${r*c} sel · ${closed.size} tertutup, ${r*c-closed.size} terbuka`;}
+['cols','rows'].forEach(i=>$(i).addEventListener('input',draw));draw();
+$('send').addEventListener('click',()=>{const c=+$('cols').value,r=+$('rows').value;
+ const t=`Halo Modulock, saya mau konsultasi rancangan rak.\n\nNama/kota: ${$('nm').value||'-'}\nSusunan: ${c} kolom x ${r} baris (${r*c} sel)\nSel tertutup: ${closed.size}\nWarna: ${$('col').value||'-'}\n\nMohon dibantu hitung kebutuhan modul dan harganya.`;
+ window.open('https://wa.me/6281227776839?text='+encodeURIComponent(t),'_blank');});
+(function(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));const d=n.getDay(),m=n.getHours()*60+n.getMinutes();
+ const open=(d>=1&&d<=5&&m>=540&&m<1020)||(d===6&&m>=540&&m<780);$('dot').classList.toggle('off',!open);
+ $('st').textContent=(open?'Sedang buka':'Sedang tutup')+' · Sen–Jum 09.00–17.00 · Sab 09.00–13.00';})();
+</script>
+<script>window.KL_ANIM={"bar": "#C69A6D", "hero": [".hero .tag", ".hero h1", ".hero p", ".hero .cta", ".hero .open", ".shelf"], "reveal": [[".head", ""], [".hw", "rv-s"], [".board", "rv-l"], [".ctl", "rv-r"], [".rc", "rv-s"], [".uc", "rv-s"], [".warn", ""], [".cl", ""]], "float": [".fab"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body>
+</html>
