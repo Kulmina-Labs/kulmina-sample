@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HIPMI Kota Pontianak — Contoh Desain oleh Kulmina Labs</title>
+<link rel="icon" href="/hipmi-pontianak/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F5E100;--y2:#FFF6A8;--g:#17603A;--g2:#0E3F26;--ink:#10201A;--mut:#5B6B63;--bg:#FAFAF4;--line:#E4E8E0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.notice{background:#0A1D3F;color:#F2B233;font-weight:700;font-size:13px;text-align:center;padding:9px 14px}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,250,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.15}
+.brand img{width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid var(--line);padding:3px}
+.brand small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.menu{display:flex;gap:26px;font-weight:600;font-size:15px}.menu a:hover{color:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-y{background:var(--y);color:var(--ink)}.btn-g{background:var(--g);color:#fff}.btn-o{border:1.5px solid var(--ink);background:transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,32,26,.15)}
+.hero{position:relative;overflow:hidden;background:var(--g2);color:#fff;padding:96px 0 110px}
+.hero .net{position:absolute;inset:0;opacity:.35}
+.sun{position:absolute;right:-230px;bottom:-260px;width:560px;height:560px;opacity:.95;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFF27A,var(--y) 60%,#D9C400);box-shadow:0 0 120px rgba(245,225,0,.35);animation:spin 40s linear infinite}
+.sun:after{content:"";position:absolute;inset:60px;border-radius:50%;border:2px dashed rgba(14,63,38,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(245,225,0,.15);color:var(--y);border:1px solid rgba(245,225,0,.4);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.05;margin:18px 0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--y)}
+.hero p.lead{font-size:18px;color:#D6E5DC;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero .btn-o{border-color:#fff;color:#fff}
+.hcard{background:rgba(14,63,38,.82);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:26px;backdrop-filter:blur(6px)}
+.hcard h3{margin:0 0 14px;font-size:16px;color:var(--y)}
+.hcard li{list-style:none;display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
+.hcard ul{margin:0;padding:0}.hcard li:first-child{border:0}
+.ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--y);display:grid;place-items:center;color:var(--g2)}
+section{padding:88px 0}.head{max-width:680px;margin-bottom:40px}
+.kick{color:var(--g);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.01em}
+.mut{color:var(--mut)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .25s,box-shadow .25s}
+.pill:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,32,26,.08)}
+.pill .n{font-size:13px;font-weight:800;color:var(--g);background:var(--y2);display:inline-block;padding:4px 10px;border-radius:8px}
+.pill h3{margin:14px 0 6px;font-size:20px}
+.note{font-size:12.5px;color:var(--mut);background:#F1F3EC;border:1px dashed #C9D1C4;border-radius:10px;padding:8px 12px;margin-top:18px;display:inline-block}
+.agenda{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:90px 1fr auto;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.date{background:var(--g);color:#fff;border-radius:16px;text-align:center;padding:10px 0;font-weight:800;line-height:1.1}
+.date b{display:block;font-size:28px;color:var(--y)}
+.ev h3{margin:0 0 4px;font-size:18px}.tag{font-size:12px;font-weight:700;color:var(--g);background:var(--y2);padding:3px 10px;border-radius:999px;margin-right:8px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--g);border-color:var(--g);color:#fff}
+.dir{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mem{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,box-shadow .25s}
+.mem:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(16,32,26,.08)}
+.mem .av{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--y2),var(--y));display:grid;place-items:center;font-weight:800;color:var(--g2);margin-bottom:12px}
+.mem h4{margin:0;font-size:16px}.mem p{margin:2px 0 12px;font-size:13px;color:var(--mut)}
+.mem a{font-size:13px;font-weight:700;color:var(--g)}
+.join{background:var(--g2);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;overflow:hidden}
+.join:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--y);opacity:.12;left:-90px;bottom:-120px}
+.join h2{color:#fff}.join p{color:#D6E5DC}
+form{display:grid;gap:12px;position:relative}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:15px}
+input::placeholder,textarea::placeholder{color:#AFC4B8}select option{color:#000}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:320px}
+.map iframe{width:100%;height:100%;min-height:320px;border:0}
+footer{background:var(--ink);color:#B9C6BF;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--y)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--y);color:var(--ink);border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.2);display:flex;gap:8px;align-items:center;animation:klPulse 2.4s infinite}
+.burger{display:none}
+@media(max-width:900px){.menu{display:none}.hero .wrap,.join,.contact{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.dir{grid-template-columns:1fr 1fr}.sun{width:300px;height:300px;right:-150px;bottom:-150px}.ev{grid-template-columns:72px 1fr}.ev .btn{display:none}.join{padding:30px}nav .btn{padding:10px 16px;font-size:14px}}
+@media(max-width:480px){.dir{grid-template-columns:1fr}.hero{padding:70px 0 80px}}
+</style>
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+</head><body>
+<div class="notice">Ini adalah contoh desain baru yang dibuat oleh Kulmina Labs untuk HIPMI Kota Pontianak — bukan situs resmi.</div>
+<nav><div class="wrap">
+ <a class="brand" href="#"><img src="/hipmi-pontianak/logo.png" alt="Logo HIPMI"><span>HIPMI Kota Pontianak<small>Badan Pengurus Cabang</small></span></a>
+ <div class="menu"><a href="#tentang">Tentang</a><a href="#agenda">Agenda</a><a href="#anggota">Direktori Anggota</a><a href="#kontak">Kontak</a></div>
+ <a class="btn btn-y" href="#daftar">Daftar Anggota</a>
+</div></nav>
+
+<header class="hero">
+ <svg class="net" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><g stroke="#F5E100" stroke-width="1" fill="#F5E100" id="netg"></g></svg>
+ <div class="sun" aria-hidden="true"></div>
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">HIMPUNAN PENGUSAHA MUDA INDONESIA · BPC KOTA PONTIANAK</span>
+   <h1>Rumah bagi <em>pengusaha muda</em> Kota Pontianak.</h1>
+   <p class="lead">Tempat bertemu, berkolaborasi, dan tumbuh bersama sesama pengusaha muda — dari kuliner, properti, perdagangan, sampai bisnis digital.</p>
+   <div class="cta"><a class="btn btn-y" href="#daftar">Daftar jadi anggota</a><a class="btn btn-o" href="#agenda">Lihat agenda kegiatan</a></div>
+  </div>
+  <div class="hcard">
+   <h3>Kenapa bergabung dengan HIPMI</h3>
+   <ul>
+    <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span><span><b>Koneksi</b> dengan ribuan anggota lintas generasi dan daerah</span></li>
+    <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></span><span><b>Kolaborasi</b> dengan mitra usaha yang tepat</span></li>
+    <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span><b>Akses</b> program peningkatan kapasitas dan mitra permodalan</span></li>
+   </ul>
+  </div>
+ </div>
+</header>
+
+<section id="tentang"><div class="wrap">
+ <div class="head"><div class="kick">Tentang kami</div><h2>Membina pengusaha muda, untuk usahanya dan untuk kotanya.</h2>
+ <p class="mut">HIPMI Kota Pontianak adalah wadah pengusaha muda di Pontianak untuk berjejaring, berbagi pengalaman, dan ikut membangun ekosistem ekonomi daerah. Terbuka untuk pengusaha muda dari bidang apa pun.</p></div>
+ <div class="pillars">
+  <div class="pill"><span class="n">01</span><h3>Koneksi–Solusi</h3><p class="mut">Bertemu ribuan anggota lain lintas generasi dan daerah untuk menyelesaikan tantangan usaha bersama.</p></div>
+  <div class="pill"><span class="n">02</span><h3>Kolaborasi–Kompetisi</h3><p class="mut">Petakan pesaing dan calon mitra, lalu bangun kolaborasi agar usaha anggota makin kuat bersaing.</p></div>
+  <div class="pill"><span class="n">03</span><h3>Aktual–Kapital</h3><p class="mut">Informasi terbaru, program peningkatan kapasitas khusus anggota, dan akses modal lewat mitra-mitra HIPMI.</p></div>
+ </div>
+</div></section>
+
+<section id="agenda" class="agenda"><div class="wrap">
+ <div class="head"><div class="kick">Agenda kegiatan</div><h2>Kegiatan terdekat HIPMI Pontianak</h2><p class="mut">Jadwal diperbarui langsung oleh sekretariat — anggota dan calon anggota bisa langsung mendaftar.</p></div>
+ <div class="ev"><div class="date"><b>—</b>Tgl</div><div><h3>Nama kegiatan (contoh: pertemuan rutin anggota)</h3><span class="tag">Networking</span><span class="mut">Lokasi kegiatan · Pontianak</span></div><a class="btn btn-g" href="#daftar">Daftar hadir</a></div>
+ <div class="ev"><div class="date"><b>—</b>Tgl</div><div><h3>Nama kegiatan (contoh: kelas/coaching untuk anggota)</h3><span class="tag">Kapasitas</span><span class="mut">Lokasi kegiatan · Pontianak</span></div><a class="btn btn-g" href="#daftar">Daftar hadir</a></div>
+ <div class="ev"><div class="date"><b>—</b>Tgl</div><div><h3>Nama kegiatan (contoh: kunjungan atau temu mitra)</h3><span class="tag">Kolaborasi</span><span class="mut">Lokasi kegiatan · Pontianak</span></div><a class="btn btn-g" href="#daftar">Daftar hadir</a></div>
+ <span class="note">Pada website final, agenda diisi kegiatan asli HIPMI Kota Pontianak dan bisa diperbarui sendiri oleh sekretariat.</span>
+</div></section>
+
+<section id="anggota"><div class="wrap">
+ <div class="head"><div class="kick">Direktori anggota</div><h2>Temukan usaha milik anggota HIPMI Pontianak</h2><p class="mut">Setiap anggota tampil dengan bidang usaha dan tautan ke website atau Instagram-nya — memudahkan sesama anggota dan masyarakat mencari mitra lokal.</p></div>
+ <div class="chips" id="chips"><span class="chip on" data-f="all">Semua</span><span class="chip" data-f="kuliner">Kuliner</span><span class="chip" data-f="properti">Properti & Konstruksi</span><span class="chip" data-f="dagang">Perdagangan</span><span class="chip" data-f="jasa">Jasa</span><span class="chip" data-f="digital">Digital</span></div>
+ <div class="dir" id="dir">
+  <div class="mem" data-c="kuliner"><div class="av">A</div><h4>Nama Usaha Anggota</h4><p>Kuliner · Pontianak</p><a href="#">Lihat profil →</a></div>
+  <div class="mem" data-c="properti"><div class="av">B</div><h4>Nama Usaha Anggota</h4><p>Properti & Konstruksi · Pontianak</p><a href="#">Lihat profil →</a></div>
+  <div class="mem" data-c="dagang"><div class="av">C</div><h4>Nama Usaha Anggota</h4><p>Perdagangan · Pontianak</p><a href="#">Lihat profil →</a></div>
+  <div class="mem" data-c="jasa"><div class="av">D</div><h4>Nama Usaha Anggota</h4><p>Jasa · Pontianak</p><a href="#">Lihat profil →</a></div>
+  <div class="mem" data-c="digital"><div class="av">E</div><h4>Nama Usaha Anggota</h4><p>Digital · Pontianak</p><a href="#">Lihat profil →</a></div>
+  <div class="mem" data-c="kuliner"><div class="av">F</div><h4>Nama Usaha Anggota</h4><p>Kuliner · Kubu Raya</p><a href="#">Lihat profil →</a></div>
+  <div class="mem" data-c="jasa"><div class="av">G</div><h4>Nama Usaha Anggota</h4><p>Jasa · Pontianak</p><a href="#">Lihat profil →</a></div>
+  <div class="mem" data-c="dagang"><div class="av">H</div><h4>Nama Usaha Anggota</h4><p>Perdagangan · Pontianak</p><a href="#">Lihat profil →</a></div>
+ </div>
+ <span class="note">Pada website final, direktori berisi data asli anggota HIPMI Kota Pontianak yang bersedia ditampilkan.</span>
+</div></section>
+
+<section id="daftar" style="padding-top:0"><div class="wrap"><div class="join">
+ <div><div class="kick" style="color:var(--y)">Pendaftaran anggota</div><h2>Siap tumbuh bersama pengusaha muda Pontianak?</h2><p>Isi data singkat, sekretariat akan menghubungi Anda untuk langkah selanjutnya.</p></div>
+ <form id="f">
+  <input required name="n" placeholder="Nama lengkap">
+  <input required name="u" placeholder="Nama usaha">
+  <select name="b"><option>Bidang usaha</option><option>Kuliner</option><option>Properti & Konstruksi</option><option>Perdagangan</option><option>Jasa</option><option>Digital</option><option>Lainnya</option></select>
+  <input name="h" placeholder="Nomor WhatsApp">
+  <button class="btn btn-y" type="submit">Kirim pendaftaran</button>
+ </form>
+</div></div></section>
+
+<section id="kontak" style="padding-top:0"><div class="wrap">
+ <div class="head"><div class="kick">Kontak</div><h2>Sekretariat HIPMI Kota Pontianak</h2></div>
+ <div class="contact">
+  <div class="card">
+   <div class="row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>Email</b><br><a href="mailto:hipmipontianak@gmail.com">hipmipontianak@gmail.com</a></div></div>
+   <div class="row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><div><b>Instagram</b><br><a href="https://www.instagram.com/hipmipontianak/" target="_blank" rel="noopener">@hipmipontianak</a></div></div>
+   <div class="row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Alamat sekretariat</b><br><span class="mut">Kota Pontianak, Kalimantan Barat</span></div></div>
+   <span class="note">Pada website final, alamat, nomor WhatsApp sekretariat, dan peta mengikuti data asli HIPMI Kota Pontianak.</span>
+  </div>
+  <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=Kota%20Pontianak&output=embed" title="Peta Kota Pontianak"></iframe></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b style="color:#fff">HIPMI Kota Pontianak</b><br>Himpunan Pengusaha Muda Indonesia · Badan Pengurus Cabang Kota Pontianak</div>
+ <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+<a class="fab" href="#daftar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>Daftar Anggota</a>
+<script>
+(function(){var g=document.getElementById('netg'),pts=[];for(var i=0;i<26;i++)pts.push([Math.random()*1200,Math.random()*600,(Math.random()-.5)*.35,(Math.random()-.5)*.35]);
+function d(){var h='';for(var i=0;i<pts.length;i++){var p=pts[i];p[0]+=p[2];p[1]+=p[3];if(p[0]<0||p[0]>1200)p[2]*=-1;if(p[1]<0||p[1]>600)p[3]*=-1;h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.5"/>';for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p[0]-q[0],dy=p[1]-q[1],dd=dx*dx+dy*dy;if(dd<26000)h+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" opacity="'+(1-dd/26000).toFixed(2)+'"/>';}}g.innerHTML=h;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(d);}d();
+document.querySelectorAll('#chips .chip').forEach(function(c){c.onclick=function(){document.querySelectorAll('#chips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var f=c.dataset.f;document.querySelectorAll('#dir .mem').forEach(function(m){m.style.display=(f==='all'||m.dataset.c===f)?'':'none'})}});
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var d=new FormData(this),b='Halo Sekretariat HIPMI Kota Pontianak, saya ingin mendaftar sebagai anggota.%0A%0ANama: '+encodeURIComponent(d.get('n'))+'%0AUsaha: '+encodeURIComponent(d.get('u'))+'%0ABidang: '+encodeURIComponent(d.get('b'))+'%0AWhatsApp: '+encodeURIComponent(d.get('h'));location.href='mailto:hipmipontianak@gmail.com?subject=Pendaftaran%20Anggota%20HIPMI%20Pontianak&body='+b;};
+})();
+</script>
+<script>window.KL_ANIM={"bar": "#F5E100", "hero": [".hero .wrap > div:first-child", ".hcard"], "reveal": [[".head", ""], [".pill", ""], [".ev", ""], [".chip", "rv-s"], [".mem", "rv-s"], [".join", "rv-s"], [".card", "rv-l"], [".map", "rv-r"], ["footer .wrap > *", ""]], "float": [".eyebrow"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body></html>
