@@ -82,17 +82,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .tugu .ring{transform-origin:100px 58px;animation:spin 18s linear infinite}
 .tugu .arrow{animation:arrowMove 3.5s ease-in-out infinite}
 @keyframes arrowMove{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
-.kapuas{position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1}
+.kapuas{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;z-index:3;overflow:hidden}
 .kapuas path{animation:flow 9s linear infinite}.kapuas .w2{animation-duration:13s;animation-direction:reverse}
-@keyframes flow{to{transform:translateX(-600px)}}
+@keyframes flow{to{transform:translateX(-1800px)}}
 .coord{display:inline-flex;gap:8px;align-items:center;margin-left:10px;font-size:12px;font-weight:700;color:#CFE3D6;letter-spacing:.06em}
 .coord i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(245,225,0,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(245,225,0,0)}100%{box-shadow:0 0 0 0 rgba(245,225,0,0)}}
 .word{display:inline-block;color:var(--y);min-width:5ch}
 .word span{display:inline-block;animation:wordIn .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes wordIn{from{opacity:0;transform:translateY(60%) rotateX(60deg)}to{opacity:1;transform:none}}
-.insang{height:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18'%3E%3Cpath d='M0 9 Q12 0 24 9 T48 9' fill='none' stroke='%23F5E100' stroke-width='2'/%3E%3Cpath d='M0 15 Q12 6 24 15 T48 15' fill='none' stroke='%2317603A' stroke-width='2'/%3E%3Ccircle cx='24' cy='9' r='2' fill='%23F5E100'/%3E%3C/svg%3E");background-size:48px 18px;animation:insang 6s linear infinite}
-@keyframes insang{to{background-position:48px 0}}
+.insang{height:22px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='22'%3E %3Crect width='56' height='22' fill='%230E3F26'/%3E %3Crect y='0' width='56' height='3' fill='%23F5E100'/%3E%3Crect y='19' width='56' height='3' fill='%23F5E100'/%3E %3Cg stroke='%23F5E100' stroke-width='2.2' stroke-linecap='round'%3E %3Cpath d='M4 17 L8 6 M9 17 L13 6 M14 17 L18 6'/%3E %3Cpath d='M42 17 L38 6 M47 17 L43 6 M52 17 L48 6'/%3E%3C/g%3E %3Cpath d='M28 7 L32 11 L28 15 L24 11Z' fill='%23C9A227'/%3E %3Cpath d='M28 9.5 L29.5 11 L28 12.5 L26.5 11Z' fill='%230E3F26'/%3E %3C/svg%3E");background-size:56px 22px;animation:insang 8s linear infinite}
+@keyframes insang{to{background-position:56px 0}}
 .marq{background:var(--y);color:var(--g2);overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .marq div{display:inline-block;padding:14px 0;animation:marq 32s linear infinite}
 .marq span{margin:0 22px}.marq b{color:var(--g)}
@@ -155,9 +155,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <g class="ring" fill="none" stroke="#0B2E1C" stroke-width="5"><circle cx="100" cy="58" r="34"/><ellipse cx="100" cy="58" rx="34" ry="12" stroke-width="3" opacity=".7"/></g>
  <g class="arrow" fill="#0B2E1C"><rect x="40" y="55" width="110" height="6" rx="3"/><path d="M150 50 l18 8 -18 8z"/></g>
 </svg>
-<svg class="kapuas" viewBox="0 0 1800 90" preserveAspectRatio="none" aria-hidden="true">
- <path d="M0 40 Q75 20 150 40 T300 40 T450 40 T600 40 T750 40 T900 40 T1050 40 T1200 40 T1350 40 T1500 40 T1650 40 T1800 40 T1950 40 T2100 40 T2250 40 T2400 40 V90 H0Z" fill="rgba(245,225,0,.10)"/>
- <path class="w2" d="M0 58 Q75 42 150 58 T300 58 T450 58 T600 58 T750 58 T900 58 T1050 58 T1200 58 T1350 58 T1500 58 T1650 58 T1800 58 T1950 58 T2100 58 T2250 58 T2400 58 V90 H0Z" fill="#FAFAF4"/>
+<svg class="kapuas" viewBox="0 0 1800 90" preserveAspectRatio="none" overflow="visible" aria-hidden="true">
+ <path d="M-1800 40 Q-1725 20 -1650 40 T-1500 40 T-1350 40 T-1200 40 T-1050 40 T-900 40 T-750 40 T-600 40 T-450 40 T-300 40 T-150 40 T0 40 T150 40 T300 40 T450 40 T600 40 T750 40 T900 40 T1050 40 T1200 40 T1350 40 T1500 40 T1650 40 T1800 40 T1950 40 T2100 40 T2250 40 T2400 40 T2550 40 T2700 40 T2850 40 T3000 40 T3150 40 T3300 40 T3450 40 T3600 40 V120 H-1800Z" fill="rgba(245,225,0,.10)"/>
+ <path class="w2" d="M-1800 58 Q-1725 42 -1650 58 T-1500 58 T-1350 58 T-1200 58 T-1050 58 T-900 58 T-750 58 T-600 58 T-450 58 T-300 58 T-150 58 T0 58 T150 58 T300 58 T450 58 T600 58 T750 58 T900 58 T1050 58 T1200 58 T1350 58 T1500 58 T1650 58 T1800 58 T1950 58 T2100 58 T2250 58 T2400 58 T2550 58 T2700 58 T2850 58 T3000 58 T3150 58 T3300 58 T3450 58 T3600 58 V120 H-1800Z" fill="#FAFAF4"/>
 </svg>
  <div class="wrap">
   <div>
@@ -215,7 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <span class="note">Pada website final, direktori berisi data asli anggota HIPMI Kota Pontianak yang bersedia ditampilkan.</span>
 </div></section>
 
-<section id="daftar" style="padding-top:0"><div class="wrap"><div class="join"><div class="insang" style="position:absolute;left:0;right:0;top:0;opacity:.6" aria-hidden="true"></div>
+<section id="daftar" style="padding-top:0"><div class="wrap"><div class="join"><div class="insang" style="position:absolute;left:0;right:0;top:0;opacity:.9" aria-hidden="true"></div>
  <div><div class="kick" style="color:var(--y)">Pendaftaran anggota</div><h2>Siap tumbuh bersama pengusaha muda Pontianak?</h2><p>Isi data singkat, sekretariat akan menghubungi Anda untuk langkah selanjutnya.</p></div>
  <form id="f">
   <input required name="n" placeholder="Nama lengkap">
