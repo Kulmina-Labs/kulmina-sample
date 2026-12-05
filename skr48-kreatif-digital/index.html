@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SKR48 Kreatif Digital — Contoh Desain oleh Kulmina Labs</title>
+<link rel="icon" href="/skr48-kreatif-digital/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#2EB2FF;--b2:#0B8FE0;--bl:#E6F5FF;--t:#7CE6D7;--y:#F7DC69;--p:#E684C3;--ink:#0F2236;--mut:#5A6B7D;--bg:#F7FBFF;--line:#E1ECF5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.notice{background:#0A1D3F;color:#F2B233;font-weight:700;font-size:13px;text-align:center;padding:9px 14px}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,251,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.15}
+.brand img{height:40px;width:auto}
+.brand small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.menu{display:flex;gap:24px;font-weight:600;font-size:15px}.menu a:hover{color:var(--b2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-b{background:var(--b);color:#fff}.btn-w{background:#fff;color:var(--ink)}.btn-o{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0F2236 0%,#123a5c 100%);color:#fff;padding:80px 0 110px}
+.tri{position:absolute;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:58px solid var(--y);opacity:.9;border-radius:6px}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(46,178,255,.15);color:#9BDBFF;border:1px solid rgba(46,178,255,.45);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
+h1{font-family:'Fredoka',sans-serif;font-size:clamp(38px,5.6vw,66px);line-height:1.03;margin:18px 0;letter-spacing:-.01em;font-weight:700}
+h1 .c1{color:var(--b)}h1 .c2{color:var(--y)}h1 .c3{color:var(--p)}
+.hero p.lead{font-size:18px;color:#C9DBEA;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero .btn-o{border-color:#fff;color:#fff}
+.stack{position:relative;height:400px}
+.card{position:absolute;background:#fff;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.3);width:270px}
+.card .row{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.card h4{margin:0;font-size:15px}.card p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.bd{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--bl);color:var(--b2)}
+.bd.y{background:#FFF6CF;color:#8a6d00}.bd.p{background:#FCE7F4;color:#a23d7f}.bd.t{background:#E3FAF6;color:#137a6c}
+section{padding:80px 0}.head{max-width:700px;margin-bottom:40px}
+.kick{color:var(--b2);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-family:'Fredoka',sans-serif;font-size:clamp(30px,3.8vw,44px);line-height:1.1;margin:8px 0 10px;font-weight:700}
+.mut{color:var(--mut)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,box-shadow .25s}
+.sv:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,34,54,.08)}
+.sv .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+.sv h3{margin:0 0 6px;font-size:18px}.sv p{margin:0;color:var(--mut);font-size:14.5px}
+.note{font-size:12.5px;color:var(--mut);background:#EEF5FB;border:1px dashed #BCD3E6;border-radius:10px;padding:8px 12px;margin-top:18px;display:inline-block}
+.brands{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:mq 38s linear infinite}
+.bchip{padding:14px 24px;border-radius:16px;border:1.5px solid var(--line);font-weight:700;white-space:nowrap;background:var(--bg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.calls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.call{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.call:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,34,54,.08)}
+.call .st{font-size:12px;font-weight:800;color:#137a6c;background:#E3FAF6;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.call h3{margin:0;font-size:19px}.call .meta{font-size:14px;color:var(--mut)}
+.call .fee{font-weight:800;color:var(--b2)}
+.call .btn{margin-top:auto;justify-content:center}
+.join{background:linear-gradient(160deg,#E6F5FF,#FDF2F9)}
+.jgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.steps li{list-style:none;display:flex;gap:14px;margin-bottom:18px}
+.steps ul{padding:0;margin:0}
+.steps .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--b);color:#fff;font-weight:800;display:grid;place-items:center}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(15,34,54,.06)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:14.5px;background:#FBFDFF}
+input:focus,select:focus{outline:none;border-color:var(--b)}
+.full{grid-column:1/-1}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:500}
+.chk input{width:auto;margin-top:3px}
+.ok{display:none;background:#E3FAF6;border:1px solid #9fe3d8;color:#137a6c;border-radius:14px;padding:16px;font-weight:600;margin-top:14px}
+.db{background:#0F2236;color:#fff}
+.db .kick{color:var(--t)}.db .mut{color:#A9BDD0}
+.panel{background:#fff;color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ptop b{font-size:17px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters select{width:auto;min-width:150px;padding:10px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:22px;font-family:'Fredoka',sans-serif}.stat span{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px;border-bottom:1.5px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}
+tr.hide{display:none}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.mini{font-size:12.5px;padding:8px 14px}
+.tscroll{overflow-x:auto}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hw{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.hw .num{font-family:'Fredoka',sans-serif;font-size:40px;font-weight:700;line-height:1}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.cbox.dark{background:var(--b);color:#fff;border:0}
+.cbox h3{margin:0 0 8px;font-size:22px;font-family:'Fredoka',sans-serif}
+.cbox .btn{margin-top:16px}
+footer{background:#0A1626;color:#A9BDD0;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:34px;background:#fff;border-radius:10px;padding:4px 8px}
+footer a{color:#fff;text-decoration:underline}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+@media(max-width:980px){.hero .wrap,.jgrid,.contact{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.calls,.how{grid-template-columns:1fr}.stack{height:360px;max-width:420px}.menu{display:none}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc,.fgrid{grid-template-columns:1fr}.hero{padding:56px 0 80px}.card{width:240px}.nav-cta{display:none}}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@keyframes triSpin{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(14deg)}100%{transform:translateY(0) rotate(0)}}.tri{animation:triSpin 7s ease-in-out infinite}.tri:nth-of-type(2){animation-duration:9s}.tri:nth-of-type(3){animation-duration:11s}tbody tr{transition:background .2s}tbody tr:hover{background:#F2F9FF}@media (prefers-reduced-motion:reduce){.tri,.track{animation:none!important}}</style></head><body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk SKR48 Kreatif Digital — bukan situs resmi.</div>
+<nav><div class="wrap">
+  <a href="#" class="brand"><img src="/skr48-kreatif-digital/logo.png" alt="SKR48"><span><small style="font-size:13px">Kreatif Digital</small></span></a>
+  <div class="menu"><a href="#layanan">Layanan</a><a href="#portofolio">Portofolio</a><a href="#campaign">Campaign Aktif</a><a href="#talent">Gabung Talent</a><a href="#database">Database</a></div>
+  <a href="#kontak" class="btn btn-b nav-cta">Ajukan Campaign</a>
+</div></nav>
+
+<header class="hero">
+  <span class="tri" style="left:6%;top:14%;border-bottom-color:var(--t);transform:rotate(-18deg)"></span>
+  <span class="tri" style="left:46%;bottom:10%;transform:rotate(22deg)"></span>
+  <span class="tri" style="right:5%;top:10%;border-bottom-color:var(--p);transform:rotate(12deg)"></span>
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow">Digital Agency &amp; Influencer Management</span>
+      <h1>Connecting <span class="c1">Brands</span> with the <span class="c2">Right</span> <span class="c3">Talent.</span></h1>
+      <p class="lead">SKR48 membantu brand dan agency menjalankan endorsement, influencer campaign, dan brand collaboration — dari memilih KOL yang tepat sampai campaign selesai dieksekusi.</p>
+      <div class="cta"><a href="#kontak" class="btn btn-b">Ajukan Campaign untuk Brand</a><a href="#talent" class="btn btn-o">Gabung Jadi Talent</a></div>
+    </div>
+    <div class="stack">
+      <div class="card fl" style="left:0;top:10px"><div class="row"><div class="av" style="background:var(--b)">NA</div><div><h4>Nadia A.</h4><p>Surabaya · Kuliner &amp; Lifestyle</p></div></div><div class="badges"><span class="bd">IG 18,2 rb</span><span class="bd y">Mikro</span><span class="bd t">Tersedia</span></div></div>
+      <div class="card fl" style="right:0;top:130px"><div class="row"><div class="av" style="background:var(--p)">RS</div><div><h4>Rizky S.</h4><p>Jakarta · Sport &amp; Running</p></div></div><div class="badges"><span class="bd">IG 64 rb</span><span class="bd p">Makro</span><span class="bd t">Tersedia</span></div></div>
+      <div style="position:absolute;bottom:-6px;right:0;font-size:12px;color:#9fb6cb">Contoh tampilan profil talent</div>
+      <div class="card fl" style="left:30px;top:255px"><div class="row"><div class="av" style="background:#10b5a0">DM</div><div><h4>Dewi M.</h4><p>Makassar · Family &amp; Mom</p></div></div><div class="badges"><span class="bd">TikTok 22 rb</span><span class="bd y">Mikro</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="layanan"><div class="wrap">
+  <div class="head"><span class="kick">Layanan</span><h2>Satu partner untuk talent dan campaign</h2><p class="mut">Disusun dari profil dan postingan SKR48: talent management yang fokus pada endorsement, influencer campaign, dan brand collaboration.</p></div>
+  <div class="svc">
+    <div class="sv"><div class="ic" style="background:var(--bl)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B8FE0" stroke-width="2"><path d="M3 11l18-7-7 18-2-8-9-3z"/></svg></div><h3>Endorsement</h3><p>Promosi produk lewat KOL yang sesuai target pasar brand.</p></div>
+    <div class="sv"><div class="ic" style="background:#FCE7F4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a23d7f" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 4-4.5s3 1.5 3 4.5"/></svg></div><h3>Influencer Campaign</h3><p>Campaign multi-kota dengan puluhan KOL, dari brief sampai laporan.</p></div>
+    <div class="sv"><div class="ic" style="background:#FFF6CF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a6d00" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div><h3>Talent Photo &amp; Video</h3><p>Talent untuk photoshoot dan videoshoot brand, sesuai karakter produk.</p></div>
+    <div class="sv"><div class="ic" style="background:#E3FAF6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#137a6c" stroke-width="2"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Brand Collaboration</h3><p>Menghubungkan brand dan agency dengan talent untuk kolaborasi jangka panjang.</p></div>
+  </div>
+</div></section>
+
+<div class="brands" id="portofolio"><div class="wrap">
+  <div class="head" style="margin-bottom:24px"><span class="kick">Portofolio</span><h2>Campaign yang pernah ditangani</h2></div>
+  <div class="marq"><div class="track">
+    <span class="bchip">Green SM Taxi</span><span class="bchip">Kecap Sedaap</span><span class="bchip">Kuliner Sedaap</span><span class="bchip">Samsung</span><span class="bchip">Advan</span><span class="bchip">Belfoods</span><span class="bchip">Tubbees</span><span class="bchip">Temoean Resto</span><span class="bchip">Visit Kemayoran</span><span class="bchip">FIFA U-17</span><span class="bchip">Find My Kids</span><span class="bchip">Gmeelan</span>
+    <span class="bchip">Green SM Taxi</span><span class="bchip">Kecap Sedaap</span><span class="bchip">Kuliner Sedaap</span><span class="bchip">Samsung</span><span class="bchip">Advan</span><span class="bchip">Belfoods</span><span class="bchip">Tubbees</span><span class="bchip">Temoean Resto</span><span class="bchip">Visit Kemayoran</span><span class="bchip">FIFA U-17</span><span class="bchip">Find My Kids</span><span class="bchip">Gmeelan</span>
+  </div></div>
+  <div class="note">Nama diambil dari highlight Instagram @skr48.official. Pada website final, tiap campaign bisa punya halaman studi kasus dengan foto dan hasil asli.</div>
+</div></div>
+
+<section id="campaign"><div class="wrap">
+  <div class="head"><span class="kick">Campaign Aktif</span><h2>Panggilan talent, semuanya di satu halaman</h2><p class="mut">Tidak perlu lagi membagikan link form berbeda untuk setiap campaign. Talent cukup buka halaman ini, baca SOW, lalu daftar.</p></div>
+  <div class="calls">
+    <div class="call"><span class="st">● Dibuka</span><h3>Promosi Layanan Taksi</h3><div class="meta">Surabaya · Makassar · Gresik<br>Instagram · KOL mikro &amp; makro</div><div class="fee">Fee mulai Rp1 jt</div><a href="#talent" class="btn btn-b mini">Lihat SOW &amp; daftar</a></div>
+    <div class="call"><span class="st">● Dibuka</span><h3>Photoshoot Brand Apparel Sport</h3><div class="meta">Jakarta<br>Talent gym / running / olahraga</div><div class="fee">Open rate</div><a href="#talent" class="btn btn-b mini">Lihat SOW &amp; daftar</a></div>
+    <div class="call"><span class="st">● Dibuka</span><h3>Campaign Transportasi Online</h3><div class="meta">Padang · Banjarmasin · Banjarbaru<br>Termasuk order taksi</div><div class="fee">Fee Rp700 rb</div><a href="#talent" class="btn btn-b mini">Lihat SOW &amp; daftar</a></div>
+  </div>
+  <div class="note">Contoh diambil dari postingan Threads SKR48. Pada website final, tim SKR48 menambah dan menutup campaign sendiri dari panel admin.</div>
+</div></section>
+
+<section class="join" id="talent"><div class="wrap jgrid">
+  <div class="steps">
+    <span class="kick">Gabung Talent</span><h2>Daftar sekali, dapat tawaran campaign terus</h2>
+    <p class="mut">Data kamu masuk ke database talent SKR48. Setiap ada campaign yang cocok dengan kota, niche, dan jumlah followers kamu, tim SKR48 akan menghubungi lewat WhatsApp.</p>
+    <ul><li><span class="n">1</span><div><b>Isi data sekali</b><br><span class="mut">Akun, followers, domisili, dan niche konten.</span></div></li>
+    <li><span class="n">2</span><div><b>Masuk database SKR48</b><br><span class="mut">Profil kamu bisa ditemukan tim untuk campaign yang cocok.</span></div></li>
+    <li><span class="n">3</span><div><b>Terima tawaran campaign</b><br><span class="mut">Fee, SOW, dan jadwal dikirim langsung ke WhatsApp.</span></div></li></ul>
+  </div>
+  <form id="f" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.querySelector('button').disabled=true;">
+    <div class="fgrid">
+      <div><label>Nama lengkap</label><input required placeholder="Nama sesuai KTP"></div>
+      <div><label>Nama panggilan</label><input required></div>
+      <div><label>Gender</label><select><option>Wanita</option><option>Pria</option></select></div>
+      <div><label>Domisili (kota)</label><input required placeholder="mis. Surabaya"></div>
+      <div><label>Email</label><input type="email" required></div>
+      <div><label>Nomor WhatsApp</label><input required placeholder="08xx"></div>
+      <div><label>Username Instagram</label><input required placeholder="@username"></div>
+      <div><label>Followers Instagram</label><input required inputmode="numeric" placeholder="mis. 12500"></div>
+      <div><label>Username TikTok</label><input placeholder="@username"></div>
+      <div><label>Followers TikTok</label><input inputmode="numeric"></div>
+      <div><label>Niche konten utama</label><select><option>Kuliner</option><option>Lifestyle</option><option>Sport &amp; fitness</option><option>Beauty</option><option>Family &amp; mom</option><option>Tech &amp; gadget</option><option>Otomotif</option><option>Lainnya</option></select></div>
+      <div><label>Rate card (opsional)</label><input placeholder="mis. Rp500 rb / reels"></div>
+      <div class="full"><label>Foto terbaik untuk profil talent</label><input type="file" accept="image/*"></div>
+      <label class="chk full"><input type="checkbox" required> Saya bersedia mengikuti syarat &amp; ketentuan SKR48 Management dan bertanggung jawab menjalankan job jika lolos.</label>
+      <button class="btn btn-b full" style="justify-content:center">Kirim data talent</button>
+    </div>
+    <div class="ok" id="ok">✓ Terima kasih! Data kamu sudah masuk ke database talent SKR48. (Contoh — pada sampel ini data tidak dikirim ke mana pun.)</div>
+    <div class="note">Isian mengikuti form "Data Talent SKR48 Management" yang dipakai sekarang, ditambah niche dan rate card agar talent mudah disaring.</div>
+  </form>
+</div></section>
+
+<section class="db" id="database"><div class="wrap">
+  <div class="head"><span class="kick">Untuk tim SKR48</span><h2>Database talent yang bisa langsung disaring</h2><p class="mut">Semua pendaftar dari website terkumpul di satu tempat. Saat brand minta "KOL mikro kuliner di Surabaya", tim cukup pilih filter dan kirim tawaran.</p></div>
+  <div class="panel">
+    <div class="ptop"><b>Database Talent SKR48</b><div style="display:flex;gap:8px"><button class="btn btn-o mini" type="button">Ekspor ke Sheet</button><button class="btn btn-b mini" type="button">Kirim tawaran via WA</button></div></div>
+    <div class="filters">
+      <select id="fk"><option value="">Semua kota</option><option>Surabaya</option><option>Jakarta</option><option>Makassar</option><option>Banjarmasin</option><option>Padang</option></select>
+      <select id="fn"><option value="">Semua niche</option><option>Kuliner</option><option>Sport</option><option>Lifestyle</option><option>Family</option><option>Tech</option></select>
+      <select id="ft"><option value="">Semua tier</option><option>Nano</option><option>Mikro</option><option>Makro</option></select>
+    </div>
+    <div class="stats"><div class="stat"><b id="sc">10</b><span>talent cocok</span></div><div class="stat"><b>5</b><span>kota</span></div><div class="stat"><b>3</b><span>campaign dibuka</span></div><div class="stat"><b>24 jam</b><span>pendaftar baru tampil</span></div></div>
+    <div class="tscroll"><table id="tb">
+      <thead><tr><th>Talent</th><th>Kota</th><th>Niche</th><th>Instagram</th><th>TikTok</th><th>Tier</th></tr></thead>
+      <tbody>
+      <tr data-k="Surabaya" data-n="Kuliner" data-t="Mikro"><td><b>Nadia A.</b></td><td>Surabaya</td><td>Kuliner</td><td>18,2 rb</td><td>9 rb</td><td><span class="tag" style="background:#FFF6CF;color:#8a6d00">Mikro</span></td></tr>
+      <tr data-k="Jakarta" data-n="Sport" data-t="Makro"><td><b>Rizky S.</b></td><td>Jakarta</td><td>Sport</td><td>64 rb</td><td>31 rb</td><td><span class="tag" style="background:#FCE7F4;color:#a23d7f">Makro</span></td></tr>
+      <tr data-k="Makassar" data-n="Family" data-t="Mikro"><td><b>Dewi M.</b></td><td>Makassar</td><td>Family</td><td>12 rb</td><td>22 rb</td><td><span class="tag" style="background:#FFF6CF;color:#8a6d00">Mikro</span></td></tr>
+      <tr data-k="Surabaya" data-n="Lifestyle" data-t="Nano"><td><b>Bagas P.</b></td><td>Surabaya</td><td>Lifestyle</td><td>4,8 rb</td><td>2 rb</td><td><span class="tag" style="background:#E3FAF6;color:#137a6c">Nano</span></td></tr>
+      <tr data-k="Banjarmasin" data-n="Kuliner" data-t="Nano"><td><b>Sari W.</b></td><td>Banjarmasin</td><td>Kuliner</td><td>7,1 rb</td><td>3,4 rb</td><td><span class="tag" style="background:#E3FAF6;color:#137a6c">Nano</span></td></tr>
+      <tr data-k="Jakarta" data-n="Tech" data-t="Mikro"><td><b>Kevin L.</b></td><td>Jakarta</td><td>Tech</td><td>27 rb</td><td>40 rb</td><td><span class="tag" style="background:#FFF6CF;color:#8a6d00">Mikro</span></td></tr>
+      <tr data-k="Padang" data-n="Kuliner" data-t="Mikro"><td><b>Fitri R.</b></td><td>Padang</td><td>Kuliner</td><td>15 rb</td><td>11 rb</td><td><span class="tag" style="background:#FFF6CF;color:#8a6d00">Mikro</span></td></tr>
+      <tr data-k="Makassar" data-n="Lifestyle" data-t="Makro"><td><b>Andi F.</b></td><td>Makassar</td><td>Lifestyle</td><td>82 rb</td><td>120 rb</td><td><span class="tag" style="background:#FCE7F4;color:#a23d7f">Makro</span></td></tr>
+      <tr data-k="Jakarta" data-n="Sport" data-t="Mikro"><td><b>Laras K.</b></td><td>Jakarta</td><td>Sport</td><td>21 rb</td><td>8 rb</td><td><span class="tag" style="background:#FFF6CF;color:#8a6d00">Mikro</span></td></tr>
+      <tr data-k="Surabaya" data-n="Kuliner" data-t="Makro"><td><b>Yoga H.</b></td><td>Surabaya</td><td>Kuliner</td><td>55 rb</td><td>70 rb</td><td><span class="tag" style="background:#FCE7F4;color:#a23d7f">Makro</span></td></tr>
+      </tbody></table></div>
+    <div class="note">Nama dan angka di tabel ini adalah data contoh untuk peragaan. Pada website final, isinya otomatis dari pendaftar asli dan tersimpan di Google Sheet milik SKR48.</div>
+  </div>
+</div></section>
+
+<section id="brand"><div class="wrap">
+  <div class="head"><span class="kick">Untuk Brand &amp; Agency</span><h2>Dari brief sampai campaign jalan</h2></div>
+  <div class="how">
+    <div class="hw"><div class="num" style="color:var(--b)">01</div><h3>Kirim brief</h3><p class="mut">Ceritakan produk, kota, target audiens, dan budget lewat form atau WhatsApp.</p></div>
+    <div class="hw"><div class="num" style="color:#d3a900">02</div><h3>Pilih talent</h3><p class="mut">SKR48 menyiapkan shortlist KOL dari database sesuai kota, niche, dan tier.</p></div>
+    <div class="hw"><div class="num" style="color:var(--p)">03</div><h3>Campaign dieksekusi</h3><p class="mut">Talent dikelola SKR48 sampai konten tayang dan laporan dikirim.</p></div>
+  </div>
+</div></section>
+
+<section id="kontak" style="padding-top:0"><div class="wrap contact">
+  <div class="cbox dark"><h3>Punya campaign?</h3><p>Ceritakan kebutuhan brand kamu, tim SKR48 siapkan rekomendasi talent.</p><a class="btn btn-w" href="https://linktr.ee/skr48.official" target="_blank">Hubungi via WhatsApp</a></div>
+  <div class="cbox"><h3>Mau jadi talent?</h3><p class="mut">Gratis. Daftar sekali dan tunggu tawaran campaign yang cocok.</p><a class="btn btn-b" href="#talent">Gabung Talent SKR48</a><p class="mut" style="font-size:14px;margin-top:16px">Instagram <a href="https://www.instagram.com/skr48.official/" target="_blank"><b>@skr48.official</b></a> · Threads <b>@purona.official</b></p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;align-items:center;gap:12px"><img src="/skr48-kreatif-digital/logo.png" alt="SKR48"><span>SKR48 Kreatif Digital — Connecting Brands with the Right Talent.</span></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+<a class="fab" href="https://linktr.ee/skr48.official" target="_blank" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script>
+(function(){var fk=document.getElementById('fk'),fn=document.getElementById('fn'),ft=document.getElementById('ft'),sc=document.getElementById('sc');
+function run(){var n=0;[].forEach.call(document.querySelectorAll('#tb tbody tr'),function(r){var ok=(!fk.value||r.dataset.k==fk.value)&&(!fn.value||r.dataset.n==fn.value)&&(!ft.value||r.dataset.t==ft.value);r.classList.toggle('hide',!ok);if(ok)n++;});sc.textContent=n;}
+[fk,fn,ft].forEach(function(s){s.addEventListener('change',run)});})();
+</script>
+<script>window.KL_ANIM={"bar":"#2EB2FF","hero":[".hero-text"],"reveal":[[".sv",""],[".call","rv-s"],[".steps","rv-l"],["form","rv-r"],[".panel",""],[".hw",""],[".cbox",""],[".head",""]],"float":[".fl"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body></html>
