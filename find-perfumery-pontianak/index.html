@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FIND Perfumery — Contoh Desain oleh Kulmina Labs</title>
+<link rel="icon" href="/find-perfumery-pontianak/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#410908;--m2:#2A0605;--o:#E0743A;--o2:#F3A05F;--cr:#F6EEE4;--cr2:#EBDDCB;--ink:#2B1412;--mut:#7A615C;--line:#E6D7C6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:hidden}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--cr);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.notice{background:#0A1D3F;color:#F2B233;font-weight:700;font-size:13px;text-align:center;padding:9px 14px}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,238,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand img{height:46px;width:46px;border-radius:10px;display:block}
+.menu{display:flex;gap:26px;font-weight:600;font-size:14.5px}.menu a:hover{color:var(--o)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-m{background:var(--m);color:var(--cr)}.btn-o{background:var(--o);color:#fff}.btn-l{border:1.5px solid currentColor;background:transparent}
+.serif{font-family:'Cormorant Garamond',serif}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 20%,#E0743A 0%,#9C2E18 38%,#410908 70%,#2A0605 100%);color:var(--cr);padding:84px 0 96px}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(243,160,95,.55),rgba(243,160,95,0) 70%);right:8%;top:-80px;filter:blur(10px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:700;color:#FFD3AE}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(46px,7vw,92px);line-height:.95;margin:14px 0 20px}
+h1 i{color:#FFD3AE}
+.lead{font-size:18px;max-width:520px;color:#F3DCCB}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn-l{color:var(--cr)}
+.bottle{position:relative;justify-self:center;width:min(380px,90%);aspect-ratio:2/3;border-radius:200px 200px 24px 24px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.bottle img{width:100%;height:100%;object-fit:cover}
+.tagline{position:absolute;left:-30px;bottom:40px;background:var(--cr);color:var(--m);padding:14px 18px;border-radius:16px;font-weight:700;font-size:14px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.tagline small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+section{padding:88px 0}
+.head{max-width:680px;margin-bottom:36px}
+.kick{color:var(--o);font-weight:800;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}
+h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.6vw,58px);line-height:1.02;margin:8px 0 12px;color:var(--m)}
+.mut{color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);background:#EFE3D4;border:1px dashed #CDB59A;border-radius:10px;padding:8px 12px;margin-top:18px;display:inline-block}
+.wheel{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.2s}
+.chip.on,.chip:hover{background:var(--m);border-color:var(--m);color:var(--cr)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(65,9,8,.14)}
+.pc .ph{aspect-ratio:4/5;overflow:hidden}.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pc:hover .ph img{transform:scale(1.06)}
+.pc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fam{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.pc h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1;color:var(--m)}
+.notes{font-size:13px;color:var(--mut)}
+.pc .ask{margin-top:auto;font-size:13px;font-weight:700;color:var(--m);border-top:1px solid var(--line);padding-top:10px}
+.pc.hide{display:none}
+.price{background:var(--m);color:var(--cr)}
+.price h2{color:var(--cr)}.price .mut{color:#D9BFB0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:28px}
+.pt h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:32px}
+.pt .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.2);font-size:16px}
+.pt .row b{color:#FFD3AE}
+.pers{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.pers .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5}.pers .ph img{width:100%;height:100%;object-fit:cover}
+.steps{display:grid;gap:14px;margin-top:20px}
+.st{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.st .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:grid;place-items:center}
+.wed{background:linear-gradient(180deg,#EBDDCB,#F6EEE4)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s,box-shadow .3s}
+.tier:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(65,9,8,.1)}
+.tier h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--m)}
+.tier .ps{margin:10px 0;font-size:15px}.tier .ps div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+.tier .sc{font-size:13px;color:var(--mut)}
+.wform{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;background:var(--m);color:var(--cr);border-radius:28px;padding:36px}
+.wform h3{font-family:'Cormorant Garamond',serif;font-size:38px;margin:0 0 8px;line-height:1}
+.wform ul{padding-left:18px;color:#E8D2C4}
+form .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12.5px;font-weight:700;display:block;margin-bottom:5px;color:#FFD3AE}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:12px;font:inherit;font-size:14.5px;background:rgba(255,255,255,.08);color:var(--cr)}
+select option{color:#000}
+.full{grid-column:1/-1}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.store{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.store iframe{width:100%;height:230px;border:0;display:block;filter:sepia(.25)}
+.store .in{padding:22px}.store h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--m)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.sh{background:var(--m);color:var(--cr);border-radius:18px;padding:20px 22px;font-weight:700;display:flex;justify-content:space-between;align-items:center;transition:transform .25s,background .25s}
+.sh:hover{transform:translateY(-4px);background:#5c110f}.sh small{display:block;font-weight:500;color:#D9BFB0;font-size:12.5px}
+footer{background:var(--m2);color:#D9BFB0;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:44px;border-radius:8px}footer a{color:#fff;text-decoration:underline}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+@media(max-width:980px){.hero .wrap,.pers,.wform,.pgrid,.stores{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.tiers,.shop{grid-template-columns:1fr}.menu{display:none}.tagline{left:0}}
+@media(max-width:560px){.hero{padding:56px 0 70px}form .fg{grid-template-columns:1fr}.nav-cta{display:none}.wform{padding:24px}.grid{gap:12px}.pc h3{font-size:22px}}
+</style>
+
+<style id="kl-anim">
+  /* Animasi — Kulmina Labs */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{transform:translateX(-36px)} .rv-r{transform:translateX(36px)} .rv-s{transform:scale(.94)}
+  .rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+  .hero-in>*{opacity:0;transform:translateY(22px);animation:klUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes klUp{to{opacity:1;transform:none}}
+  @keyframes klFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+  @keyframes klShine{from{left:-60%}to{left:130%}}
+  .fab{animation:klPulse 2.2s infinite}
+  .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none;opacity:0}
+  .btn:hover:after{opacity:1;animation:klShine .8s ease}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .kl-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;transition:width .1s linear}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.hero-in>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .fab,.float{animation:none!important}
+  }
+</style>
+<style>@keyframes glowMove{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,40px) scale(1.15)}}.glow{animation:glowMove 12s ease-in-out infinite}.bottle img{animation:slowZoom 18s ease-in-out infinite alternate}@keyframes slowZoom{to{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.glow,.bottle img{animation:none!important}}</style></head><body>
+<div class="notice">Ini adalah <b>contoh desain</b> yang dibuat oleh Kulmina Labs untuk FIND Perfumery — bukan situs resmi.</div>
+<nav><div class="wrap">
+  <a href="#" class="brand"><img src="/find-perfumery-pontianak/logo.jpg" alt="FIND"></a>
+  <div class="menu"><a href="#koleksi">Thematic Perfume</a><a href="#personalize">Personalize</a><a href="#wedding">Wedding &amp; Event</a><a href="#toko">Toko</a><a href="#belanja">Belanja Online</a></div>
+  <a href="https://wa.me/62895405427518" target="_blank" class="btn btn-m nav-cta">Chat Admin</a>
+</div></nav>
+
+<header class="hero"><div class="glow"></div><div class="wrap">
+  <div class="hero-text">
+    <span class="eyebrow">Thematic &amp; Personalize Perfume · Pontianak</span>
+    <h1>Find <i>another side</i> of yourself.</h1>
+    <p class="lead">14 parfum thematic yang disusun dari Wheel of Fragrance, scent stylist yang membantu kamu menemukan aroma sesuai karakter, dan souvenir parfum untuk momen spesial.</p>
+    <div class="cta"><a href="#koleksi" class="btn btn-o">Jelajahi 14 aroma</a><a href="#personalize" class="btn btn-l">Konsultasi scent stylist</a></div>
+  </div>
+  <div class="bottle"><img src="/find-perfumery-pontianak/nap-time.jpg" alt="Nap Time"><div class="tagline">Free ongkir<small>ke seluruh Indonesia</small></div></div>
+</div></header>
+
+<section id="koleksi"><div class="wrap">
+  <div class="head"><span class="kick">Fragrance of Wheel</span><h2>14 parfum thematic, pilih dari keluarga aromanya</h2><p class="mut">Floral, oriental, woody, atau fresh. Pilih keluarga aroma favoritmu, lalu tanya stok langsung ke admin.</p></div>
+  <div class="wheel" id="wheel"><button class="chip on" data-f="">Semua</button><button class="chip" data-f="Floral">Floral</button><button class="chip" data-f="Oriental">Oriental</button><button class="chip" data-f="Woody">Woody</button><button class="chip" data-f="Fresh">Fresh</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="note">Nama, foto, dan notes diambil dari Katalog Thematic Perfume FIND. Pada website final, tiap aroma bisa punya halaman sendiri.</div>
+</div></section>
+
+<section class="price"><div class="wrap">
+  <div class="head"><span class="kick" style="color:#F3A05F">Pricelist</span><h2>Satu aroma, dua konsentrasi</h2><p class="mut">Harga berlaku untuk semua parfum thematic.</p></div>
+  <div class="pgrid">
+    <div class="pt"><h3>Eau de Perfume</h3><p class="mut" style="margin:0 0 8px">Ringan untuk dipakai setiap hari</p><div class="row"><span>30 ml</span><b>Rp159.900</b></div><div class="row"><span>50 ml</span><b>Rp279.900</b></div><div class="row"><span>100 ml</span><b>Rp385.900</b></div></div>
+    <div class="pt"><h3>Extrait de Perfume</h3><p class="mut" style="margin:0 0 8px">Konsentrasi lebih tinggi, lebih tahan lama</p><div class="row"><span>30 ml</span><b>Rp199.900</b></div><div class="row"><span>50 ml</span><b>Rp305.900</b></div><div class="row"><span>100 ml</span><b>Rp479.900</b></div></div>
+  </div>
+  <div class="note" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#D9BFB0">Harga dari katalog FIND. Pada website final, harga mengikuti data terbaru dari tim FIND.</div>
+</div></section>
+
+<section id="personalize"><div class="wrap pers">
+  <div class="ph rv-l"><img src="/find-perfumery-pontianak/dt-1993.jpg" alt="Personalize perfume"></div>
+  <div>
+    <span class="kick">Personalize Perfume</span><h2>Parfum yang dibuat sesuai karaktermu</h2>
+    <p class="mut">Scent stylist FIND membantu kamu memilih atau meracik aroma yang paling sesuai dengan karakter dan preferensimu.</p>
+    <div class="steps">
+      <div class="st"><span class="n">1</span><div><b>Ceritakan karaktermu</b><br><span class="mut">Aroma yang kamu suka, suasana yang ingin kamu bawa.</span></div></div>
+      <div class="st"><span class="n">2</span><div><b>Coba bersama scent stylist</b><br><span class="mut">Di store Uray Bawadi atau Ayani Mega Mall.</span></div></div>
+      <div class="st"><span class="n">3</span><div><b>Bawa pulang parfummu sendiri</b><br><span class="mut">Diracik khusus untukmu.</span></div></div>
+    </div>
+    <div class="cta"><a class="btn btn-m" target="_blank" href="https://wa.me/62895405427518?text=Halo%20FIND%2C%20saya%20ingin%20jadwalkan%20sesi%20personalize%20perfume.">Jadwalkan sesi di store</a></div>
+  </div>
+</div></section>
+
+<section class="wed" id="wedding"><div class="wrap">
+  <div class="head"><span class="kick">Wedding &amp; Event</span><h2>Souvenir parfum dan Perfume Bar untuk momen spesial</h2><p class="mut">Untuk wedding, engagement, corporate gift, hingga hampers. Aroma, ukuran, label, dan packaging bisa disesuaikan dengan tema acara. Minimal pemesanan 100 pcs.</p></div>
+  <div class="tiers">
+    <div class="tier"><h3>Tier A</h3><div class="ps"><div><span>10 ml</span><b>Rp40 rb</b></div><div><span>20 ml</span><b>Rp75 rb</b></div><div><span>30 ml</span><b>Rp120 rb</b></div></div><div class="sc">Forever Yours · Ever After · The One &amp; Only · His Forever · Lucky in Love</div></div>
+    <div class="tier"><h3>Tier B</h3><div class="ps"><div><span>10 ml</span><b>Rp25 rb</b></div><div><span>20 ml</span><b>Rp35 rb</b></div><div><span>30 ml</span><b>Rp55 rb</b></div></div><div class="sc">Forever Mine · Love Notes · Sweet Promise · Endless Love · The Groom</div></div>
+    <div class="tier"><h3>Tier C</h3><div class="ps"><div><span>10 ml</span><b>Rp15 rb</b></div><div><span>20 ml</span><b>Rp25 rb</b></div><div><span>30 ml</span><b>Rp45 rb</b></div></div><div class="sc">His Promise · First Kiss · Blushing Bride · Forever Us · Our Story</div></div>
+  </div>
+  <div class="wform">
+    <div><h3>Minta penawaran untuk acaramu</h3><p style="color:#E8D2C4">Isi detail acara, tim FIND akan membalas lewat WhatsApp dengan rekomendasi aroma dan harga.</p>
+      <ul><li>Custom label &amp; desain eksklusif</li><li>Perfume Bar didampingi scent stylist</li><li>Gratis booth untuk pembelian mulai Rp3,5 jt</li></ul></div>
+    <form id="wf"><div class="fg">
+      <div><label>Nama</label><input id="w1" required></div>
+      <div><label>Jenis acara</label><select id="w2"><option>Wedding</option><option>Engagement</option><option>Corporate gift</option><option>Hampers</option><option>Lainnya</option></select></div>
+      <div><label>Tanggal acara</label><input id="w3" type="date"></div>
+      <div><label>Jumlah souvenir</label><input id="w4" inputmode="numeric" placeholder="min. 100 pcs"></div>
+      <div><label>Pilihan tier</label><select id="w5"><option>Tier A</option><option>Tier B</option><option>Tier C</option><option>Belum tahu</option></select></div>
+      <div><label>Perfume Bar?</label><select id="w6"><option>Ya, tertarik</option><option>Tidak</option></select></div>
+      <div class="full"><label>Catatan (tema, warna, packaging)</label><textarea id="w7" rows="2"></textarea></div>
+      <button class="btn btn-o full">Kirim ke WhatsApp FIND</button>
+    </div></form>
+  </div>
+  <div class="note">Harga dan nama aroma dari brosur Wedding FIND. Pada website final, foto souvenir dan dokumentasi event mengikuti materi asli FIND.</div>
+</div></section>
+
+<section id="toko"><div class="wrap">
+  <div class="head"><span class="kick">Kunjungi Store</span><h2>Dua store di Pontianak</h2></div>
+  <div class="stores">
+    <div class="store"><iframe loading="lazy" src="https://maps.google.com/maps?q=Jl.%20Uray%20Bawadi%2016A%20Pontianak&z=16&output=embed"></iframe><div class="in"><h3>Store Uray Bawadi</h3><p class="mut">Jl. Uray Bawadi No. 16A, Pontianak Kota</p><a class="btn btn-m" target="_blank" href="https://maps.app.goo.gl/ADJVhRKkJQfj7HKC7">Petunjuk arah</a></div></div>
+    <div class="store"><iframe loading="lazy" src="https://maps.google.com/maps?q=Ayani%20Mega%20Mall%20Pontianak&z=16&output=embed"></iframe><div class="in"><h3>Store Ayani Mega Mall</h3><p class="mut">Ayani Mega Mall, Lantai 1, Pontianak</p><a class="btn btn-m" target="_blank" href="https://maps.google.com/?q=Ayani%20Mega%20Mall%20Pontianak">Petunjuk arah</a></div></div>
+  </div>
+  <div id="belanja" class="shop">
+    <a class="sh" target="_blank" href="http://shopee.co.id/fyp.perfumery"><span>Shopee Indonesia<small>Free ongkir seluruh Indonesia</small></span>→</a>
+    <a class="sh" target="_blank" href="https://shopee.com.my/fyp.perfumery.my"><span>Shopee Malaysia<small>Shipping across Malaysia</small></span>→</a>
+    <a class="sh" target="_blank" href="https://www.tiktok.com/@fyp.perfumery"><span>TikTok Shop<small>@fyp.perfumery</small></span>→</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;align-items:center;gap:14px"><img src="/find-perfumery-pontianak/logo.jpg" alt="FIND"><span>FIND Perfumery · Every scent tells your story.<br>Instagram <a href="https://www.instagram.com/findperfumery/" target="_blank">@findperfumery</a></span></div>
+  <div>Contoh desain oleh <a href="https://kulminalabs.com">Kulmina Labs</a> · PT Kulmina Sinergi Indonesia · <a href="https://kulminalabs.com">kulminalabs.com</a>.</div>
+</div></footer>
+<a class="fab" href="https://wa.me/62895405427518" target="_blank" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script>
+(function(){
+var P=[["DT 1993","Floral","Pink peony · Apricot · Magnolia","dt-1993"],["Aku, Kamu, Kita","Floral","Orange blossom · Virginia cedar · Rose","aku-kamu-kita"],["Flawless Girl","Floral","Lotus · White musk · Vanilla","flawless-girl"],["Nap Time","Floral","Warm amber · Luxurious floral · Freesia","nap-time"],["Marry Me","Oriental","Damask rose · Blackcurrant · Cedar","marry-me"],["Nostalgia","Oriental","Warm amber · Luxurious floral · Freesia","nostalgia"],["Pop Culture","Oriental","Caramel · Praline · Milk","pop-culture"],["Man Demon","Woody","Agarwood · Rose · Leather","man-demon"],["Move On","Woody","Mint · Nutmeg · Dry cedarwood","move-on"],["Kenangan Manis","Fresh","Melon · Turkish rose · Vetiver","kenangan-manis"],["Garden Party","Fresh","Earl Grey tea · Violet leaf · Vanilla","garden-party"],["Malam Biru","Fresh","Sea salt · Seaweed · Oranges","malam-biru"],["Dancing Queen","Fresh","Bergamot · Apple · Ember","dancing-queen"],["Look at Me","Fresh","Lavender · Peach · Patchouli","look-at-me"]];
+var g=document.getElementById('grid');
+g.innerHTML=P.map(function(p){return '<a class="pc" data-f="'+p[1]+'" target="_blank" href="https://wa.me/62895405427518?text='+encodeURIComponent('Halo FIND, saya mau tanya stok parfum '+p[0]+'.')+'"><div class="ph"><img loading="lazy" src="/find-perfumery-pontianak/'+p[3]+'.jpg" alt="'+p[0]+'"></div><div class="bd"><span class="fam">'+p[1]+'</span><h3>'+p[0]+'</h3><span class="notes">'+p[2]+'</span><span class="ask">Tanya stok via WhatsApp →</span></div></a>';}).join('');
+document.getElementById('wheel').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});[].forEach.call(g.children,function(c){c.classList.toggle('hide',!!b.dataset.f&&c.dataset.f!==b.dataset.f)});});
+document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();var v=function(i){return document.getElementById(i).value};var t='Halo FIND, saya ingin penawaran souvenir parfum.\nNama: '+v('w1')+'\nAcara: '+v('w2')+'\nTanggal: '+v('w3')+'\nJumlah: '+v('w4')+'\nTier: '+v('w5')+'\nPerfume Bar: '+v('w6')+'\nCatatan: '+v('w7');window.open('https://wa.me/62895405427518?text='+encodeURIComponent(t),'_blank');});
+})();
+</script>
+<script>window.KL_ANIM={"bar":"#E0743A","hero":[".hero-text"],"reveal":[[".pc","rv-s"],[".pt",""],[".st","rv-r"],[".tier",""],[".wform",""],[".store",""],[".sh",""],[".head",""]],"float":[".tagline"]};</script>
+
+<script id="kl-anim-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = window.KL_ANIM || {};
+  // progress bar
+  var bar = document.createElement('div'); bar.className='kl-progress'; bar.style.background = cfg.bar || '#F2B233'; document.body.appendChild(bar);
+  var nav = document.querySelector('nav');
+  function onScroll(){
+    var h = document.documentElement; var p = h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width = (p*100)+'%';
+    if(nav) nav.classList.toggle('scrolled', h.scrollTop>10);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // hero entrance (staggered)
+  (cfg.hero||[]).forEach(function(sel){
+    var el = document.querySelector(sel); if(!el) return; el.classList.add('hero-in');
+    [].forEach.call(el.children, function(c,i){ c.style.animationDelay = (0.12+i*0.12)+'s'; });
+  });
+  if(reduce) return;
+  // scroll reveal with stagger per group
+  (cfg.reveal||[]).forEach(function(group){
+    var sel=group[0], kind=group[1]||'';
+    [].forEach.call(document.querySelectorAll(sel), function(el,i){
+      el.classList.add('rv'); if(kind) el.classList.add(kind);
+      el.style.transitionDelay = ((i%4)*0.09)+'s';
+    });
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+  // floating elements
+  (cfg.float||[]).forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el,i){ el.classList.add('float'); el.style.animation='klFloat '+(4+i*0.7)+'s ease-in-out '+(i*0.4)+'s infinite'; }); });
+  // subtle parallax on hero background layer
+  if(cfg.parallax){ var pl=document.querySelector(cfg.parallax); if(pl){ window.addEventListener('scroll',function(){ pl.style.backgroundPosition='0 '+(window.scrollY*0.25)+'px'; },{passive:true}); } }
+})();
+</script>
+</body></html>
